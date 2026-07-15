@@ -1,0 +1,17 @@
+flowchart TD
+  START([Document reçu]) --> ENR[Enregistrement]
+  ENR -->|historique| MEA[Mise en action]
+  MEA -->|historique| AFF[Affectation]
+  AFF -->|historique| TRT[Traitement]
+  TRT -->|historique| TRS[Transmission]
+  TRS -->|historique| ATT[Demande de validation]
+  ATT --> DEC{Décision}
+  DEC -->|Validation| VAL[Validé]
+  DEC -->|Retour| RET[Retour pour correction]
+  DEC -->|Rejet| REJ[Rejeté]
+  DEC -->|Blocage| BLQ[Bloqué]
+  RET --> TRT
+  VAL --> CLO[Clôture]
+  REJ --> CLO
+  BLQ -. reprise .-> TRT
+  CLO -->|historique| FIN([Parcours reconstituable])

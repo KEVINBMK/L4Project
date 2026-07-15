@@ -3,6 +3,28 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
+# Fichiers temporaires LaTeX (compilation)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Archives Overleaf et exports ZIP du projet LaTeX
+memoire_systra/Mon_memoire.zip
+
 # Éditeurs / IDE
 .idea/
 .vscode/

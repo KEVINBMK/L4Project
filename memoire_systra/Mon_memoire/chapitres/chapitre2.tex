@@ -1,0 +1,1067 @@
+% ============================================================
+% CHAPITRE II
+% ANALYSE DE L’EXISTANT ET CONCEPTION DE LA SOLUTION
+% Projet SYSTRA
+% ============================================================
+
+\chapter{Analyse de l’existant et conception de la solution}
+\label{chap:analyse-conception}
+
+% ============================================================
+% INTRODUCTION
+% ============================================================
+
+\section{Introduction du chapitre}
+
+Le chapitre précédent a présenté les notions, les travaux scientifiques et les solutions techniques liés à la traçabilité administrative. Le présent chapitre porte sur l’étude du fonctionnement observé à la DANTIC et sur la conception de la solution proposée.
+
+L’objectif est de transformer les informations recueillies sur le terrain en éléments utilisables pour la réalisation du système. Il s’agit notamment d’identifier les acteurs, les documents, les tâches, les validations, les responsabilités, les blocages et les règles qui organisent le passage d’une étape à une autre.
+
+La démarche adoptée s’appuie sur le Processus Unifié. Dans ce chapitre, les travaux correspondent principalement aux phases d’inception et d’élaboration. La phase d’inception permet de comprendre le problème, de délimiter le système et d’étudier sa faisabilité. La phase d’élaboration permet de préciser les besoins, les règles métier, les données et l’organisation générale de la solution.
+
+Les diagrammes UML, le modèle de données et les schémas d’architecture seront ajoutés progressivement après la validation de cette analyse.
+
+% ============================================================
+% DÉMARCHE DE TRAVAIL
+% ============================================================
+
+\section{Démarche de travail adoptée}
+
+\subsection{Choix du Processus Unifié}
+
+Le Processus Unifié est une démarche de développement itérative et progressive. Il permet de partir d’un problème réel, de préciser les besoins, de concevoir la solution, puis de construire et de tester le système par étapes.
+
+Cette démarche comprend quatre phases principales :
+
+\begin{itemize}
+    \item l’inception, consacrée à la compréhension du problème et à la définition du périmètre ;
+    \item l’élaboration, consacrée à la précision des besoins et à la conception ;
+    \item la construction, consacrée au développement du système ;
+    \item la transition, consacrée au déploiement et à la mise à disposition de la solution.
+\end{itemize}
+
+Dans le présent chapitre, seules les phases d’inception et d’élaboration sont développées. La construction, les tests et le déploiement seront présentés dans le troisième chapitre.
+
+Le Processus Unifié a été retenu parce qu’il convient à un projet web dont les besoins doivent être clarifiés progressivement. Il permet aussi d’utiliser UML pour représenter les acteurs, les cas d’utilisation, les activités, les interactions et les changements d’état.
+
+La méthode Merise complète cette démarche pour l’organisation et la modélisation des données.
+
+\subsection{Techniques de collecte utilisées}
+
+La compréhension du fonctionnement administratif s’est appuyée sur une collecte d’informations réalisée pendant une période de deux semaines.
+
+Les principales techniques utilisées ont été :
+
+\begin{itemize}
+    \item l’observation de certaines activités administratives ;
+    \item l’examen des registres, cahiers, annotations et autres supports disponibles ;
+    \item les échanges avec des agents, le secrétariat et certains responsables hiérarchiques ;
+    \item la reconstitution de quelques circuits à partir des explications obtenues.
+\end{itemize}
+
+Cette collecte n’avait pas pour objectif de réaliser un audit complet du Ministère du Plan. Elle visait principalement à comprendre un circuit administratif suffisamment représentatif pour concevoir un prototype fonctionnel.
+
+\subsection{Limites de la collecte}
+
+La durée limitée de la collecte n’a pas permis d’observer toutes les activités de la DANTIC ni tous les types de documents traités.
+
+Certaines informations ont été obtenues oralement et n’étaient pas accompagnées de statistiques détaillées. Il n’a donc pas été possible de déterminer avec précision le nombre moyen de dossiers traités, la durée moyenne de chaque validation ou la fréquence exacte des blocages.
+
+Le travail se concentre ainsi sur les éléments qui ont pu être compris de manière suffisante :
+
+\begin{itemize}
+    \item les principaux acteurs ;
+    \item les étapes générales du traitement ;
+    \item les supports utilisés ;
+    \item les difficultés de suivi ;
+    \item les informations nécessaires pour reconstituer le parcours d’un dossier.
+\end{itemize}
+
+Ces limites sont prises en compte dans la conception. Le prototype reste volontairement simple et pourra être ajusté après une utilisation plus longue sur le terrain.
+
+% ============================================================
+% PHASE D’INCEPTION
+% ============================================================
+
+\section{Phase d’inception}
+
+\subsection{Présentation du cadre d’étude}
+
+La Direction des Archives et des Nouvelles Technologies de l’Information et de la Communication, en sigle DANTIC, est une direction du Ministère du Plan située à Kinshasa.
+
+Ses activités concernent notamment les archives, les applications informatiques, les réseaux, les systèmes, la maintenance des équipements et l’appui informatique aux services du ministère.
+
+La DANTIC comprend plusieurs bureaux organisés au sein de divisions. Le présent travail ne couvre pas toutes ses missions. Il porte uniquement sur le suivi des documents et des tâches qui circulent entre le secrétariat, les agents et les responsables hiérarchiques.
+
+Le système proposé doit pouvoir être utilisé dans plusieurs bureaux, mais le premier prototype est centré sur un circuit commun : le traitement d’une note administrative ou d’un dossier nécessitant plusieurs niveaux de vérification et de validation.
+
+\subsection{Acteurs administratifs concernés}
+
+Les informations recueillies ont permis d’identifier les acteurs suivants :
+
+\begin{table}[htbp]
+\centering
+\caption{Acteurs administratifs concernés par le circuit étudié}
+\label{tab:acteurs-administratifs}
+
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{3.5cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Acteur} & \textbf{Rôle dans le circuit administratif} \\
+\midrule
+
+Secrétariat DANTIC
+&
+Reçoit certains documents, enregistre les premières informations et les transmet au responsable concerné.
+\\
+
+Agent
+&
+Exécute les tâches qui lui sont confiées, prépare les dossiers, produit les documents demandés et transmet le résultat à son responsable.
+\\
+
+Chef de bureau
+&
+Crée ou affecte certaines tâches, vérifie le travail réalisé par les agents et décide de sa transmission ou de son retour pour correction.
+\\
+
+Chef de division
+&
+Contrôle les dossiers transmis par les bureaux, donne des orientations et intervient dans le processus de validation.
+\\
+
+Secrétaire de direction
+&
+Facilite la transmission des dossiers vers la directrice et assure certaines opérations de secrétariat liées à leur circulation.
+\\
+
+Directrice
+&
+Intervient au niveau supérieur du circuit et prend certaines décisions finales de validation, de retour ou d’orientation.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ces rôles présentent le fonctionnement général retenu pour la conception. Selon le type de dossier, certaines étapes peuvent être absentes ou réalisées par un acteur différent.
+
+\subsection{Description du fonctionnement actuel}
+
+Lorsqu’un document arrive à la DANTIC, il peut d’abord être reçu par le secrétariat. Certaines informations sont alors inscrites dans un registre ou sur un autre support disponible.
+
+Le document est ensuite transmis à un responsable. Selon son contenu, une tâche peut être créée puis confiée à un bureau ou directement à un agent.
+
+L’agent réalise le travail demandé. Il peut, par exemple, préparer une réponse, analyser une demande, rédiger un document, compléter un dossier ou effectuer une opération informatique.
+
+Après le traitement, le résultat est transmis au chef de bureau. Celui-ci vérifie le travail réalisé. Lorsque le résultat est acceptable, le dossier peut être envoyé au chef de division. Dans le cas contraire, il est retourné à l’agent pour correction.
+
+Le chef de division peut à son tour vérifier le dossier, donner une orientation, demander une modification ou le transmettre à la direction.
+
+La directrice intervient lorsque le dossier exige une validation ou une décision de son niveau. Après cette étape, le document peut être clôturé, transmis à une autre structure ou retourné pour un nouveau traitement.
+
+Toutes les tâches ne sont pas connues à l’avance. Une tâche peut apparaître à la suite :
+
+\begin{itemize}
+    \item d’une nouvelle instruction ;
+    \item d’une annotation portée sur un document ;
+    \item d’un retour pour correction ;
+    \item d’une demande urgente ;
+    \item d’un besoin constaté pendant le traitement.
+\end{itemize}
+
+Le système doit donc permettre la création de tâches supplémentaires pendant le parcours d’un dossier.
+
+\subsection{Circuit administratif de référence}
+
+Le circuit principal retenu pour le prototype est celui d’une note administrative ou d’un dossier devant être traité puis validé.
+
+Son déroulement général peut être résumé comme suit :
+
+\begin{enumerate}
+    \item réception et enregistrement du document ;
+    \item orientation vers le responsable ou le bureau concerné ;
+    \item création d’une tâche ;
+    \item affectation de la tâche à un agent ;
+    \item traitement de la tâche par l’agent ;
+    \item vérification par le chef de bureau ;
+    \item contrôle ou validation par le chef de division ;
+    \item validation finale ou décision de la direction ;
+    \item clôture du dossier.
+\end{enumerate}
+
+À chaque étape, le dossier peut également être retourné, rejeté ou déclaré bloqué.
+
+Le retour signifie qu’une correction ou une information supplémentaire est attendue. Le rejet signifie que le travail ou le dossier ne peut pas être accepté dans son état actuel. Le blocage signifie que le traitement ne peut plus continuer temporairement en raison d’un problème identifié.
+
+% Diagramme du circuit administratif actuel à insérer ultérieurement.
+
+\subsection{Supports actuellement utilisés}
+
+Le suivi des documents repose sur plusieurs supports qui ne sont pas toujours reliés entre eux.
+
+\begin{table}[htbp]
+\centering
+\caption{Supports observés dans le fonctionnement actuel}
+\label{tab:supports-actuels}
+
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{3.2cm}
+    >{\raggedright\arraybackslash}p{5cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Support} &
+\textbf{Utilisation principale} &
+\textbf{Limite constatée} \\
+\midrule
+
+Registre
+&
+Enregistrement de certaines entrées et sorties de documents.
+&
+Conserve surtout le début ou la fin du parcours, sans détailler toutes les actions intermédiaires.
+\\
+
+Cahier ou carnet
+&
+Prise de notes, suivi personnel ou rappel de certaines tâches.
+&
+Les informations ne sont pas accessibles à tous les responsables concernés.
+\\
+
+Annotation manuscrite
+&
+Transmission d’une instruction, demande de correction ou orientation.
+&
+Le motif peut devenir difficile à retrouver lorsque le document change de bureau.
+\\
+
+Échange oral
+&
+Transmission rapide d’une instruction ou explication d’un problème.
+&
+L’information peut être oubliée ou interprétée différemment.
+\\
+
+Fichier local
+&
+Rédaction et conservation de certains documents numériques.
+&
+Le fichier peut rester sur un seul ordinateur sans historique partagé.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Critique de l’existant}
+
+\subsubsection{Aspects positifs}
+
+Le fonctionnement actuel présente certains éléments qu’il convient de conserver.
+
+La hiérarchie administrative est connue par les agents. Les documents suivent généralement un ordre de traitement et de validation. Les responsables vérifient le travail avant sa transmission au niveau supérieur.
+
+L’utilisation des annotations permet également de donner rapidement une instruction ou de demander une correction. Les registres offrent une première trace de réception ou de transmission.
+
+Le système proposé ne doit donc pas remplacer entièrement ces pratiques. Il doit plutôt les compléter par une trace numérique structurée.
+
+\subsubsection{Aspects à améliorer}
+
+La principale limite est la dispersion des informations entre plusieurs supports. Il peut être nécessaire de consulter un registre, un cahier, un fichier local et plusieurs personnes pour comprendre le parcours d’un même dossier.
+
+Le statut réel d’un dossier n’est pas toujours visible. Un document peut avoir été transmis sans que le responsable sache immédiatement s’il est en traitement, en attente de validation ou bloqué.
+
+Les motifs de retour et de rejet ne sont pas systématiquement conservés. Cette situation peut conduire à répéter les mêmes corrections ou à ne plus comprendre la décision prise.
+
+Le suivi des responsabilités présente aussi une difficulté. Le responsable officiel d’une tâche et la personne qui l’exécute réellement peuvent être différents. Sans trace de cette différence, l’historique ne représente pas fidèlement le travail accompli.
+
+Enfin, le fonctionnement actuel ne permet pas de produire facilement des indicateurs sur :
+
+\begin{itemize}
+    \item les dossiers en attente ;
+    \item les tâches bloquées ;
+    \item les retours pour correction ;
+    \item les délais de validation ;
+    \item les dossiers traités par bureau ou par période.
+\end{itemize}
+
+\subsection{Synthèse du problème constaté}
+
+L’analyse montre que le problème principal ne vient pas seulement de l’utilisation des documents papier.
+
+Il vient surtout de l’absence d’un outil commun permettant de conserver les actions réalisées pendant leur circulation.
+
+Le besoin peut être résumé par les questions suivantes :
+
+\begin{quote}
+Où se trouve le dossier ? Quelle action a été réalisée ? Qui devait la réaliser ? Qui l’a réellement réalisée ? Quelle décision a été prise ? Pourquoi le dossier a-t-il été retourné ou bloqué ?
+\end{quote}
+
+La réponse proposée consiste à enregistrer une quantité limitée d’informations autour du document, sans obliger les utilisateurs à numériser tout son contenu.
+
+% Diagramme de contexte à insérer ultérieurement.
+
+% ============================================================
+% ÉTUDE DE FAISABILITÉ
+% ============================================================
+
+\section{Étude de faisabilité}
+
+\subsection{Faisabilité opérationnelle}
+
+La solution proposée reprend les principales étapes déjà présentes dans le fonctionnement administratif. Elle n’impose donc pas une réorganisation complète de la DANTIC.
+
+Le secrétariat continue à recevoir les documents. Les agents continuent à traiter les tâches. Les chefs de bureau et les chefs de division continuent à vérifier les travaux. La direction conserve son rôle de décision.
+
+La principale modification consiste à enregistrer dans l’application les actions importantes réalisées pendant le traitement.
+
+L’utilisation de SYSTRA demandera néanmoins :
+
+\begin{itemize}
+    \item une courte formation des utilisateurs ;
+    \item une clarification des rôles et des permissions ;
+    \item une discipline minimale dans l’enregistrement des actions ;
+    \item la désignation d’un responsable de l’administration du système.
+\end{itemize}
+
+La faisabilité opérationnelle est donc jugée acceptable, à condition que la solution reste simple et que les écrans correspondent au vocabulaire utilisé par les agents.
+
+\subsection{Faisabilité technique}
+
+SYSTRA est conçu comme une application web. Les utilisateurs pourront y accéder à partir d’un navigateur installé sur un ordinateur connecté au réseau prévu pour le système.
+
+L’application devra comprendre :
+
+\begin{itemize}
+    \item une interface web ;
+    \item un serveur applicatif ;
+    \item une base de données ;
+    \item un mécanisme d’authentification ;
+    \item une gestion des rôles et des permissions ;
+    \item un journal des actions ;
+    \item un mécanisme de sauvegarde.
+\end{itemize}
+
+La solution n’exige pas de scanner, de dispositif biométrique ou de matériel spécialisé. Cette limitation réduit les besoins matériels du premier prototype.
+
+Les technologies retenues pour la réalisation sont disponibles et peuvent fonctionner sur un ordinateur de développement ordinaire. La faisabilité technique est donc acceptable pour le prototype.
+
+Le déploiement réel dans l’administration devra cependant prendre en compte la disponibilité du réseau, l’alimentation électrique, les sauvegardes et la maintenance.
+
+\subsection{Faisabilité financière}
+
+Le prototype sera développé avec des technologies dont l’utilisation ne nécessite pas l’achat immédiat de licences logicielles.
+
+Les coûts du premier prototype concernent principalement :
+
+\begin{itemize}
+    \item la connexion Internet utilisée pendant le développement ;
+    \item l’hébergement éventuel de l’application ;
+    \item la sauvegarde des données ;
+    \item la formation des utilisateurs ;
+    \item la maintenance future.
+\end{itemize}
+
+L’absence de numérisation obligatoire évite également l’achat immédiat de scanners ou de solutions avancées de gestion électronique des documents.
+
+Aucun budget détaillé de déploiement institutionnel n’a été établi à ce stade. Une estimation plus précise devra être réalisée avant une installation réelle à grande échelle.
+
+\subsection{Contraintes et risques}
+
+Les principales contraintes identifiées sont :
+
+\begin{itemize}
+    \item la durée limitée de la collecte d’informations ;
+    \item l’absence de statistiques détaillées sur les délais actuels ;
+    \item la possible résistance de certains utilisateurs au changement ;
+    \item les coupures d’électricité ou les problèmes de connexion ;
+    \item les erreurs de saisie ;
+    \item l’enregistrement tardif ou incomplet de certaines actions ;
+    \item les risques d’accès non autorisé aux informations.
+\end{itemize}
+
+Pour réduire ces risques, le prototype devra proposer des formulaires simples, des champs obligatoires limités, des contrôles de saisie, des rôles clairement définis et une conservation automatique de l’historique.
+
+% ============================================================
+% PROPOSITION DE LA SOLUTION
+% ============================================================
+
+\section{Proposition de la solution}
+
+\subsection{Présentation générale de SYSTRA}
+
+SYSTRA signifie \textbf{Système de Traçabilité Administrative}.
+
+Il s’agit d’une application web destinée à enregistrer les principales actions réalisées sur les documents et les tâches administratives.
+
+Le système ne remplace pas nécessairement le document papier. Celui-ci peut continuer à circuler physiquement. SYSTRA conserve sa trace numérique à travers des métadonnées et des événements.
+
+Pour chaque dossier, le système doit permettre de retrouver :
+
+\begin{itemize}
+    \item son identification ;
+    \item son type ;
+    \item son objet ;
+    \item son bureau courant ;
+    \item son statut ;
+    \item les tâches créées ;
+    \item les personnes concernées ;
+    \item les validations réalisées ;
+    \item les retours, rejets et blocages ;
+    \item l’historique complet des actions.
+\end{itemize}
+
+\subsection{Principe de fonctionnement}
+
+Le fonctionnement de SYSTRA repose sur le principe suivant :
+
+\begin{quote}
+une action administrative importante produit un événement, cet événement peut entraîner un changement de statut, puis les deux sont conservés dans l’historique.
+\end{quote}
+
+Par exemple, lorsqu’un chef de bureau affecte une tâche à un agent :
+
+\begin{itemize}
+    \item l’affectation est enregistrée ;
+    \item le responsable officiel est identifié ;
+    \item le statut de la tâche est mis à jour ;
+    \item une ligne est ajoutée à l’historique.
+\end{itemize}
+
+Lorsqu’un dossier est retourné pour correction, le motif devient obligatoire. Il reste conservé même après la correction et la poursuite du traitement.
+
+\subsection{Périmètre du prototype}
+
+Le prototype couvre principalement le circuit d’une note administrative ou d’un dossier à valider.
+
+Il prend en charge :
+
+\begin{itemize}
+    \item l’enregistrement d’un document ;
+    \item la création d’une tâche ;
+    \item l’affectation à un bureau ou à un agent ;
+    \item le traitement d’une tâche ;
+    \item la transmission au niveau supérieur ;
+    \item les validations hiérarchiques ;
+    \item le retour pour correction ;
+    \item le rejet ;
+    \item le blocage ;
+    \item la clôture ;
+    \item la consultation de l’historique.
+\end{itemize}
+
+L’accusé de réception et la demande de stage pourront être configurés comme des variantes plus simples.
+
+Le prototype ne couvre pas :
+
+\begin{itemize}
+    \item la numérisation obligatoire des documents ;
+    \item la reconnaissance automatique du contenu ;
+    \item la signature électronique avancée ;
+    \item l’intelligence artificielle ;
+    \item la gestion complète des archives physiques ;
+    \item toutes les activités du Ministère du Plan.
+\end{itemize}
+
+% ============================================================
+% PHASE D’ÉLABORATION
+% ============================================================
+
+\section{Phase d’élaboration}
+
+\subsection{Identification des acteurs du système}
+
+Les acteurs fonctionnels prévus dans SYSTRA sont :
+
+\begin{itemize}
+    \item l’agent ;
+    \item le chef de bureau ;
+    \item le chef de division ;
+    \item le personnel du secrétariat ;
+    \item la secrétaire de direction ;
+    \item la directrice ;
+    \item l’administrateur du système.
+\end{itemize}
+
+Chaque acteur dispose de fonctions correspondant à son rôle.
+
+L’administrateur du système est un acteur technique. Il gère notamment les utilisateurs, les rôles, les bureaux, les types de documents et certains paramètres du système. Il ne doit pas pouvoir modifier librement l’historique des actions administratives.
+
+% Diagramme global des cas d’utilisation à insérer ultérieurement.
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels définissent les opérations que le système doit permettre de réaliser.
+
+\begin{longtable}{
+    >{\raggedright\arraybackslash}p{1.7cm}
+    >{\raggedright\arraybackslash}p{5cm}
+    >{\raggedright\arraybackslash}p{7.2cm}
+}
+\caption{Besoins fonctionnels de SYSTRA}
+\label{tab:besoins-fonctionnels}
+\\
+
+\toprule
+\textbf{Code} &
+\textbf{Besoin} &
+\textbf{Description} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Code} &
+\textbf{Besoin} &
+\textbf{Description} \\
+\midrule
+\endhead
+
+BF01
+&
+Authentifier les utilisateurs
+&
+Le système doit permettre à chaque utilisateur de se connecter avec un compte personnel.
+\\
+
+BF02
+&
+Gérer les utilisateurs et les rôles
+&
+L’administrateur doit pouvoir créer les comptes et attribuer les rôles autorisés.
+\\
+
+BF03
+&
+Enregistrer un document
+&
+Le secrétariat ou l’acteur autorisé doit pouvoir créer la trace d’un document à partir de ses informations essentielles.
+\\
+
+BF04
+&
+Créer une tâche
+&
+Un responsable autorisé doit pouvoir créer une tâche à partir d’un document ou d’une instruction.
+\\
+
+BF05
+&
+Affecter une tâche
+&
+Une tâche doit pouvoir être affectée à un bureau ou à un agent.
+\\
+
+BF06
+&
+Enregistrer le traitement
+&
+L’agent doit pouvoir indiquer qu’il a commencé ou terminé le travail demandé.
+\\
+
+BF07
+&
+Transmettre un dossier
+&
+Un dossier doit pouvoir être transmis au niveau hiérarchique suivant.
+\\
+
+BF08
+&
+Valider un dossier
+&
+Les responsables autorisés doivent pouvoir enregistrer leur validation.
+\\
+
+BF09
+&
+Retourner pour correction
+&
+Un responsable doit pouvoir retourner une tâche en précisant obligatoirement le motif.
+\\
+
+BF10
+&
+Rejeter un dossier
+&
+Un utilisateur autorisé doit pouvoir rejeter un dossier avec un motif.
+\\
+
+BF11
+&
+Déclarer un blocage
+&
+Le système doit permettre d’enregistrer un blocage et sa cause.
+\\
+
+BF12
+&
+Clôturer un dossier
+&
+Un dossier terminé doit pouvoir être clôturé par un utilisateur autorisé.
+\\
+
+BF13
+&
+Consulter l’historique
+&
+Les utilisateurs autorisés doivent pouvoir consulter les actions réalisées sur un dossier.
+\\
+
+BF14
+&
+Rechercher un dossier
+&
+Le système doit permettre une recherche par référence, objet, statut, bureau, acteur ou période.
+\\
+
+BF15
+&
+Consulter les dossiers en attente
+&
+Chaque acteur doit pouvoir voir les dossiers ou tâches qui nécessitent son intervention.
+\\
+
+BF16
+&
+Produire des notifications
+&
+Le système doit informer les acteurs lorsqu’une tâche leur est affectée ou lorsqu’une action est attendue.
+\\
+
+BF17
+&
+Produire des indicateurs
+&
+Les responsables doivent pouvoir consulter des informations simples sur les dossiers en cours, bloqués, rejetés ou clôturés.
+\\
+
+\bottomrule
+
+\end{longtable}
+
+\subsection{Besoins non fonctionnels}
+
+Les besoins non fonctionnels définissent les qualités attendues du système.
+
+\begin{table}[htbp]
+\centering
+\caption{Besoins non fonctionnels de SYSTRA}
+\label{tab:besoins-non-fonctionnels}
+
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{1.7cm}
+    >{\raggedright\arraybackslash}p{3.3cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Code} &
+\textbf{Besoin} &
+\textbf{Description} \\
+\midrule
+
+BNF01
+&
+Simplicité
+&
+Les interfaces doivent rester compréhensibles pour des utilisateurs ayant des niveaux informatiques différents.
+\\
+
+BNF02
+&
+Sécurité
+&
+L’accès aux fonctions et aux données doit dépendre du rôle de l’utilisateur.
+\\
+
+BNF03
+&
+Traçabilité
+&
+Toute action importante doit être enregistrée avec son auteur et sa date.
+\\
+
+BNF04
+&
+Intégrité
+&
+Les changements de statut doivent respecter les transitions prévues.
+\\
+
+BNF05
+&
+Disponibilité
+&
+Le système doit rester accessible pendant les heures de travail lorsque l’infrastructure est disponible.
+\\
+
+BNF06
+&
+Performance
+&
+Les principales pages doivent s’afficher dans un délai acceptable pour une utilisation administrative normale.
+\\
+
+BNF07
+&
+Maintenabilité
+&
+Le système doit être organisé de manière à faciliter les corrections et les évolutions.
+\\
+
+BNF08
+&
+Sauvegarde
+&
+Les données doivent pouvoir être sauvegardées et restaurées en cas de problème.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Règles métier}
+
+Les règles métier définissent les conditions que le système doit respecter.
+
+\begin{longtable}{
+    >{\raggedright\arraybackslash}p{1.7cm}
+    >{\raggedright\arraybackslash}p{12cm}
+}
+\caption{Principales règles métier de SYSTRA}
+\label{tab:regles-metier}
+\\
+
+\toprule
+\textbf{Code} & \textbf{Règle métier} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Code} & \textbf{Règle métier} \\
+\midrule
+\endhead
+
+RM01
+&
+Toute action administrative doit être réalisée par un utilisateur authentifié.
+\\
+
+RM02
+&
+Un utilisateur ne peut exécuter que les actions autorisées pour son rôle.
+\\
+
+RM03
+&
+Chaque document doit posséder une référence permettant de l’identifier.
+\\
+
+RM04
+&
+Un document peut être enregistré sans que son contenu complet soit numérisé.
+\\
+
+RM05
+&
+Chaque action importante doit produire une nouvelle entrée dans l’historique.
+\\
+
+RM06
+&
+Une ancienne entrée de l’historique ne doit pas être remplacée par une nouvelle action.
+\\
+
+RM07
+&
+Une tâche doit conserver le responsable officiel désigné lors de l’affectation.
+\\
+
+RM08
+&
+Lors du traitement, le système doit aussi conserver l’identité de l’exécutant réel.
+\\
+
+RM09
+&
+Le responsable officiel et l’exécutant réel peuvent être la même personne ou deux personnes différentes.
+\\
+
+RM10
+&
+Un changement de statut doit correspondre à une transition autorisée.
+\\
+
+RM11
+&
+Le retour pour correction, le rejet et le blocage exigent un motif.
+\\
+
+RM12
+&
+Une tâche retournée pour correction doit pouvoir être reprise sans perdre les actions réalisées auparavant.
+\\
+
+RM13
+&
+Une nouvelle tâche peut être créée pendant le traitement d’un dossier.
+\\
+
+RM14
+&
+La validation doit respecter les niveaux hiérarchiques définis pour le circuit.
+\\
+
+RM15
+&
+Le dossier ne peut être clôturé que lorsque les actions obligatoires du circuit sont terminées.
+\\
+
+RM16
+&
+La suppression d’un document ne doit pas entraîner la disparition silencieuse de son historique.
+\\
+
+RM17
+&
+Les opérations sensibles d’administration doivent être enregistrées dans un journal d’audit.
+\\
+
+\bottomrule
+
+\end{longtable}
+
+\subsection{Niveaux de validation du circuit principal}
+
+Le circuit principal prévoit trois niveaux de contrôle ou de validation après le traitement effectué par l’agent.
+
+Le premier niveau est assuré par le chef de bureau. Il vérifie le travail réalisé par l’agent et peut le transmettre ou le retourner pour correction.
+
+Le deuxième niveau est assuré par le chef de division. Il contrôle le dossier transmis par le bureau, donne une orientation et décide de sa transmission vers la direction.
+
+Le troisième niveau correspond à la décision de la directrice. Selon le dossier, elle peut valider, retourner, rejeter ou demander une nouvelle action.
+
+Le système doit conserver séparément chacune de ces décisions. Une validation d’un niveau ne remplace pas celle du niveau précédent.
+
+% Diagramme de séquence des validations à insérer ultérieurement.
+
+\subsection{Événements administratifs retenus}
+
+Le système repose sur neuf événements principaux :
+
+\begin{enumerate}
+    \item la réception ;
+    \item la mise en action ;
+    \item l’affectation ;
+    \item le traitement ;
+    \item la transmission ;
+    \item la validation ;
+    \item le rejet ;
+    \item le blocage ;
+    \item la clôture.
+\end{enumerate}
+
+Le retour pour correction sera enregistré comme une action spécifique associée au traitement ou à la validation. Il devra conserver le motif, l’auteur et le niveau à partir duquel le dossier a été retourné.
+
+Chaque événement doit permettre de déterminer :
+
+\begin{itemize}
+    \item le dossier concerné ;
+    \item l’action réalisée ;
+    \item l’acteur ;
+    \item la date et l’heure ;
+    \item l’ancien état ;
+    \item le nouvel état ;
+    \item le motif éventuel.
+\end{itemize}
+
+\subsection{Données principales à gérer}
+
+Les données principales identifiées sont présentées dans le tableau suivant. Leur structure détaillée sera définie lors de la réalisation du modèle conceptuel de données.
+
+\begin{table}[htbp]
+\centering
+\caption{Principaux objets de données de SYSTRA}
+\label{tab:objets-donnees}
+
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{3.3cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Objet} & \textbf{Informations principales} \\
+\midrule
+
+Document
+&
+Référence, type, objet, date de réception, bureau courant, statut et informations d’identification.
+\\
+
+Tâche
+&
+Intitulé, description, priorité, date de création, échéance éventuelle et statut.
+\\
+
+Affectation
+&
+Tâche concernée, bureau, responsable officiel, date d’affectation et auteur de l’affectation.
+\\
+
+Utilisateur
+&
+Identité, compte de connexion, bureau, rôle et état du compte.
+\\
+
+Rôle
+&
+Nom du rôle et permissions accordées.
+\\
+
+Bureau
+&
+Nom du bureau, division d’appartenance et responsable.
+\\
+
+Statut
+&
+Nom du statut, type d’objet concerné et ordre éventuel dans le cycle.
+\\
+
+Transition
+&
+Statut de départ, action, statut d’arrivée, rôle autorisé et conditions.
+\\
+
+Historique
+&
+Action, acteur, date, ancien statut, nouveau statut, motif et objet concerné.
+\\
+
+Notification
+&
+Destinataire, message, date, état de lecture et action associée.
+\\
+
+Journal d’audit
+&
+Utilisateur, opération technique, date, ressource concernée et informations de contrôle.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Principe des statuts et des transitions}
+
+Le statut représente la situation actuelle d’un document ou d’une tâche.
+
+Le document et la tâche ne seront pas obligatoirement soumis au même cycle. Le document représente le dossier administratif dans son ensemble, tandis que la tâche représente un travail particulier réalisé pendant son parcours.
+
+Pour une tâche, le cycle général envisagé comprend notamment :
+
+\begin{quote}
+\texttt{CRÉÉE}
+$\rightarrow$
+\texttt{EN\_COURS}
+$\rightarrow$
+\texttt{EN\_VALIDATION}
+$\rightarrow$
+\texttt{VALIDÉE}, \texttt{REJETÉE} ou \texttt{BLOQUÉE}
+$\rightarrow$
+\texttt{CLÔTURÉE}.
+\end{quote}
+
+Le détail des statuts du document et de la tâche sera précisé dans le diagramme d’états-transitions.
+
+Une transition doit indiquer :
+
+\begin{itemize}
+    \item le statut de départ ;
+    \item l’action réalisée ;
+    \item le statut d’arrivée ;
+    \item le rôle autorisé ;
+    \item les conditions à respecter.
+\end{itemize}
+
+Cette organisation empêche un utilisateur de choisir librement n’importe quel statut.
+
+% Diagramme d’états-transitions à insérer ultérieurement.
+
+\subsection{Architecture fonctionnelle envisagée}
+
+SYSTRA sera organisé autour de plusieurs ensembles fonctionnels.
+
+Le premier ensemble concerne l’authentification, les utilisateurs, les rôles et les permissions.
+
+Le deuxième concerne les structures administratives, notamment les divisions et les bureaux.
+
+Le troisième concerne les documents, leurs types et leurs informations de suivi.
+
+Le quatrième concerne les tâches, les affectations, les traitements et les validations.
+
+Le cinquième concerne les événements, les statuts, les transitions et l’historique.
+
+Le sixième concerne les notifications, les retards, les recherches et les indicateurs.
+
+Enfin, un journal d’audit doit conserver certaines opérations techniques et administratives sensibles.
+
+Cette séparation vise à garder une solution compréhensible et à éviter de regrouper toutes les fonctions dans un seul module.
+
+% Schéma de l’architecture fonctionnelle à insérer ultérieurement.
+
+% ============================================================
+% ÉLÉMENTS DE MODÉLISATION À AJOUTER
+% ============================================================
+
+\section{Éléments de modélisation prévus}
+
+La conception détaillée sera complétée par les représentations suivantes :
+
+\begin{itemize}
+    \item le diagramme de contexte ;
+    \item le diagramme global des cas d’utilisation ;
+    \item les fiches textuelles des principaux cas d’utilisation ;
+    \item le diagramme d’activité du circuit actuel ;
+    \item le diagramme d’activité du circuit proposé ;
+    \item les diagrammes de séquence ;
+    \item le diagramme d’états-transitions ;
+    \item le diagramme de classes ;
+    \item le modèle conceptuel de données ;
+    \item le modèle logique de données ;
+    \item le schéma de l’architecture fonctionnelle.
+\end{itemize}
+
+Ces modèles seront réalisés à partir des acteurs, des besoins et des règles métier définis dans le présent chapitre.
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+
+\section{Conclusion partielle}
+
+Ce chapitre a présenté le fonctionnement administratif retenu pour la conception de SYSTRA.
+
+L’analyse de l’existant a montré que les documents suivent déjà un circuit hiérarchique, mais que les informations liées à leurs traitements restent dispersées entre plusieurs supports. Cette situation rend difficiles la localisation des dossiers, la consultation des décisions, la compréhension des retours et l’identification des responsabilités réelles.
+
+L’étude de faisabilité montre qu’une application web légère peut compléter le fonctionnement actuel sans imposer une numérisation complète des documents.
+
+La phase d’élaboration a permis de préciser les acteurs, le périmètre du prototype, les besoins fonctionnels, les besoins non fonctionnels, les règles métier, les événements administratifs et les principales données du système.
+
+Les diagrammes et les modèles détaillés permettront ensuite de représenter visuellement le fonctionnement de la solution avant sa réalisation.
+
+Le chapitre suivant présentera la construction du prototype, les technologies utilisées, les fonctionnalités implémentées, les tests et les résultats obtenus.

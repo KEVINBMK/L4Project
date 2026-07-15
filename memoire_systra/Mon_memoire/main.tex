@@ -1,0 +1,253 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ==================================================
+% ENCODAGE ET LANGUE
+% ==================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+
+% ==================================================
+% POLICE ET MISE EN PAGE
+% ==================================================
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+
+% Microtype désactivé pour éviter le problème
+% « Command \showhyphens has changed »
+% \usepackage{microtype}
+
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Présentation des paragraphes
+\setlength{\parindent}{1.2cm}
+\setlength{\parskip}{0pt}
+
+% Aide LaTeX à mieux répartir le texte
+\emergencystretch=3em
+
+% Éviter les lignes isolées
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Éviter les grands espaces verticaux
+\raggedbottom
+
+% ==================================================
+% IMAGES, TABLEAUX ET FIGURES
+% ==================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+% Grands tableaux et schémas en paysage
+\usepackage{pdflscape}
+\usepackage{rotating}
+
+\graphicspath{{images/}{diagrammes/}}
+
+% Présentation des légendes
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+% ==================================================
+% TABLE DES MATIÈRES
+% ==================================================
+\usepackage{tocloft}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\listfigurename}{Liste des figures}
+\renewcommand{\listtablename}{Liste des tableaux}
+
+% Espacement avant et après les titres
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{1cm}
+
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{1cm}
+
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{1cm}
+
+% Titres centrés
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\LARGE}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\LARGE}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\LARGE}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% Écriture normale dans la table des matières
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+
+% Pointillés pour les chapitres
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+% Espacement entre les entrées
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+
+% Alignement des entrées
+\setlength{\cftchapindent}{0cm}
+\setlength{\cftchapnumwidth}{2.5em}
+
+\setlength{\cftsecindent}{0.7cm}
+\setlength{\cftsecnumwidth}{3em}
+
+\setlength{\cftsubsecindent}{1.4cm}
+\setlength{\cftsubsecnumwidth}{3.5em}
+
+% Profondeur de la table des matières
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% ==================================================
+% CITATIONS ET BIBLIOGRAPHIE
+% ==================================================
+\usepackage[
+    backend=biber,
+    style=apa,
+    sorting=nyt
+]{biblatex}
+
+\addbibresource{bibliographie/references.bib}
+
+% ==================================================
+% LIENS
+% ==================================================
+% hyperref reste après biblatex et tocloft
+\usepackage[
+    colorlinks=false,
+    hidelinks
+]{hyperref}
+
+% ==================================================
+% DÉBUT DU DOCUMENT
+% ==================================================
+\begin{document}
+
+% --------------------------------------------------
+% PAGE DE GARDE
+% --------------------------------------------------
+\singlespacing
+\input{page_de_garde}
+
+% Interligne du mémoire
+\onehalfspacing
+
+% --------------------------------------------------
+% PAGES PRÉLIMINAIRES
+% Numérotation romaine en majuscules
+% --------------------------------------------------
+\clearpage
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\input{pages_preliminaires/dedicace}
+
+\clearpage
+\input{pages_preliminaires/epigraphe}
+
+\clearpage
+\input{pages_preliminaires/remerciements}
+
+\clearpage
+\input{pages_preliminaires/resume}
+
+\clearpage
+\input{pages_preliminaires/abstract}
+
+% --------------------------------------------------
+% TABLE DES MATIÈRES
+% --------------------------------------------------
+\clearpage
+\tableofcontents
+
+% --------------------------------------------------
+% LISTE DES ABRÉVIATIONS
+% --------------------------------------------------
+\clearpage
+\input{pages_preliminaires/abreviations}
+
+% --------------------------------------------------
+% LISTE DES FIGURES
+% --------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoffigures
+
+% --------------------------------------------------
+% LISTE DES TABLEAUX
+% --------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\listoftables
+
+% --------------------------------------------------
+% CORPS DU MÉMOIRE
+% Numérotation arabe
+% --------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% --------------------------------------------------
+% INTRODUCTION GÉNÉRALE
+% --------------------------------------------------
+\input{chapitres/introduction_generale}
+
+% --------------------------------------------------
+% CHAPITRE I
+% --------------------------------------------------
+\input{chapitres/chapitre1}
+
+% --------------------------------------------------
+% CHAPITRES SUIVANTS
+% --------------------------------------------------
+\input{chapitres/chapitre2}
+% \input{chapitres/chapitre3}
+
+% --------------------------------------------------
+% BIBLIOGRAPHIE
+% --------------------------------------------------
+\clearpage
+\printbibliography[
+    heading=bibintoc,
+    title={Bibliographie}
+]
+
+% --------------------------------------------------
+% ANNEXES
+% --------------------------------------------------
+% \clearpage
+% \appendix
+% \input{annexes/annexe1}
+
+\end{document}

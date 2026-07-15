@@ -1,0 +1,21 @@
+flowchart TD
+  subgraph ASIS [AS-IS — circuit actuel]
+    A1[Document reçu] --> A2[Enregistrement partiel]
+    A2 --> A3[Traitement agent]
+    A3 --> A4[Validation hiérarchique]
+    A4 --> A5[Clôture]
+    A2 -. rupture .-> AR[Pas de trace complète]
+    A3 -. rupture .-> AR
+    A4 -. rupture .-> AR
+  end
+
+  subgraph TOBE [TO-BE — avec SYSTRA]
+    B1[Document reçu] --> B2[Enregistrement + référence]
+    B2 --> B3[Affectation + traitement]
+    B3 --> B4[Transmission + validation]
+    B4 --> B5[Clôture]
+    B2 --> HIST[Historique à chaque étape]
+    B3 --> HIST
+    B4 --> HIST
+    B5 --> HIST
+  end

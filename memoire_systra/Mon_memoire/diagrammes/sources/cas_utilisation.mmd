@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph Acteurs
+    SEC[Secrétaire]
+    AGT[Agent]
+    CB[Chef de bureau]
+    CD[Chef de division]
+    DIR[Directrice]
+    ADM[Administrateur]
+  end
+
+  subgraph SYSTRA
+    UC1((Se connecter))
+    UC2((Enregistrer document))
+    UC3((Affecter tâche))
+    UC4((Traiter tâche))
+    UC5((Transmettre dossier))
+    UC6((Valider))
+    UC7((Rejeter / retourner))
+    UC8((Déclarer blocage))
+    UC9((Consulter historique))
+    UC10((Rechercher document))
+    UC11((Tableau de bord))
+    UC12((Administrer référentiels))
+    UCH((Historiser))
+  end
+
+  SEC --> UC1 & UC2 & UC5 & UC8 & UC9 & UC10 & UC11
+  AGT --> UC1 & UC4 & UC5 & UC8 & UC9 & UC10 & UC11
+  CB --> UC1 & UC3 & UC5 & UC6 & UC7 & UC8 & UC9 & UC11
+  CD --> UC1 & UC3 & UC5 & UC6 & UC7 & UC8 & UC9 & UC11
+  DIR --> UC1 & UC3 & UC6 & UC7 & UC8 & UC9 & UC10 & UC11
+  ADM --> UC1 & UC12
+
+  UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 -. include .-> UCH

@@ -1,0 +1,12 @@
+flowchart LR
+  DOC[Document papier] --> SEC[Secrétariat]
+  SEC --> REG[Registre / cahier]
+  SEC --> BUR[Bureau]
+  BUR --> AGT[Agent]
+  AGT --> POST[Post-it / oral]
+  AGT --> CB[Chef de bureau]
+  CB --> CD[Chef de division]
+  CD --> DIR[Directrice]
+  REG -. trace partielle .-> MEM[Mémoire dispersée]
+  POST -. trace volatile .-> MEM
+  MEM --> PROB[Perte, blocage, retard non mesurable]

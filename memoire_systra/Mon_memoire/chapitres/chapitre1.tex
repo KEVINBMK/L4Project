@@ -1,0 +1,522 @@
+% ============================================================
+% CHAPITRE I : REVUE DE LA LITTÉRATURE
+% Projet SYSTRA
+% ============================================================
+
+\chapter{Revue de la littérature}
+\label{chap:revue-litterature}
+
+% ============================================================
+% INTRODUCTION
+% ============================================================
+
+\section{Introduction du chapitre}
+
+Ce chapitre présente les travaux, les notions et les solutions techniques qui se rapprochent du problème traité dans ce mémoire. Il ne décrit pas encore en détail le fonctionnement de la DANTIC, cette analyse étant réservée au chapitre suivant.
+
+La revue porte principalement sur la traçabilité des processus, les journaux d’événements, les workflows, le suivi des responsabilités et la gestion documentaire. Elle permet de dégager les éléments utiles à la conception de SYSTRA et de préciser la position du système proposé par rapport aux solutions existantes.
+
+Le chapitre comprend une revue de la littérature empirique, une revue théorique des principales notions, une comparaison des solutions techniques existantes et une synthèse du positionnement de SYSTRA.
+
+% ============================================================
+% REVUE EMPIRIQUE
+% ============================================================
+
+\section{Revue de la littérature empirique}
+
+\subsection{Critères de sélection des travaux}
+
+Les travaux retenus ont été choisis selon leur proximité avec le problème étudié. Ils abordent au moins l’un des éléments suivants :
+
+\begin{itemize}
+    \item la transformation numérique des activités administratives ;
+    \item l’enregistrement des événements d’un processus ;
+    \item l’organisation des données de traçabilité ;
+    \item la responsabilité et l’audit des actions ;
+    \item l’exploitation des historiques pour comprendre un processus.
+\end{itemize}
+
+Une attention particulière est accordée aux travaux récents. Toutefois, le corpus utilisé à ce stade comprend des articles scientifiques, des chapitres d’ouvrage et certaines prépublications. Le statut de chaque source doit donc être pris en compte dans l’interprétation de ses résultats.
+
+\subsection{Présentation des travaux retenus}
+
+\clearpage
+\begin{landscape}
+
+\begin{table}[p]
+\centering
+\caption{Synthèse des travaux retenus}
+\label{tab:travaux-scientifiques}
+
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{3.2cm}
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}p{4.1cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+
+\textbf{Travail} &
+\textbf{Nature} &
+\textbf{Problème étudié} &
+\textbf{Apport pour le présent travail} &
+\textbf{Limite par rapport à SYSTRA} \\
+
+\midrule
+
+\textcite{kim2024public}
+&
+Prépublication
+&
+Transformation des pratiques de travail à travers une plateforme numérique utilisée dans le secteur public.
+&
+Le travail montre qu’une plateforme peut regrouper plusieurs étapes et rendre certaines pratiques plus visibles et plus uniformes.
+&
+Le contexte étudié concerne des services publics différents de la DANTIC et une plateforme destinée aussi aux usagers externes.
+\\
+
+\midrule
+
+\textcite{koschmider2024process}
+&
+Prépublication
+&
+Utilisation de données non structurées pour analyser le déroulement des processus.
+&
+Les auteurs montrent qu’une trace exploitable doit notamment relier un cas, une activité et une date. Ils soulignent aussi les difficultés causées par les données manquantes.
+&
+Le travail porte principalement sur l’analyse automatique des processus, alors que SYSTRA doit d’abord produire des traces simples et fiables.
+\\
+
+\midrule
+
+\textcite{bosmans2024dynamic}
+&
+Prépublication
+&
+Organisation des événements lorsqu’un processus concerne plusieurs objets liés.
+&
+Le travail montre qu’un événement peut concerner plusieurs éléments d’un même processus. Cette idée est utile pour distinguer document, tâche, affectation et validation.
+&
+La structure proposée est plus complexe que celle nécessaire pour le premier prototype de SYSTRA.
+\\
+
+\midrule
+
+\textcite{naja2022knowledge}
+&
+Article scientifique
+&
+Collecte et organisation des informations nécessaires à la responsabilité et à l’audit.
+&
+L’étude insiste sur la conservation des acteurs, des décisions, de la provenance des informations et des relations entre les actions.
+&
+Le travail concerne surtout la responsabilité des systèmes d’intelligence artificielle et utilise des graphes de connaissances.
+\\
+
+\midrule
+
+\textcite{mehdiyev2021explainable}
+&
+Chapitre d’ouvrage
+&
+Exploitation des journaux de processus pour analyser et expliquer le déroulement des activités.
+&
+Le travail montre que les traces enregistrées peuvent servir à comprendre un processus et à produire des explications sur son évolution.
+&
+L’approche poursuit un objectif prédictif et repose sur des techniques plus avancées que celles prévues dans le prototype.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{landscape}
+\clearpage
+
+\subsection{Synthèse des apports}
+
+Les travaux analysés montrent qu’une procédure ne devient pas automatiquement traçable parce qu’elle est informatisée. La qualité du suivi dépend principalement des données enregistrées pendant l’exécution du processus.
+
+Une date seule ne permet pas de connaître la personne responsable. Le nom d’un utilisateur sans indication sur l’action ne permet pas de comprendre ce qu’il a réalisé. Une action non rattachée à un dossier ne peut pas être replacée dans un parcours administratif.
+
+Une trace utile doit donc relier au minimum :
+
+\begin{quote}
+un dossier, une action, un acteur, une date et un résultat.
+\end{quote}
+
+Les travaux portant sur les événements orientés objets montrent également qu’un processus peut faire intervenir plusieurs éléments liés. Dans le cadre de SYSTRA, un document, une tâche, une affectation et une validation appartiennent au même circuit, mais ne représentent pas la même information.
+
+Les recherches sur l’audit rappellent enfin que l’historique doit conserver le contexte de l’action. Il ne suffit pas d’enregistrer qu’un statut a changé. Il faut aussi connaître la personne ayant réalisé l’action, la décision prise et, lorsque cela est nécessaire, son motif.
+
+\subsection{Limites des travaux analysés}
+
+Plusieurs travaux étudiés proposent des mécanismes avancés comme les graphes de connaissances, le process mining, l’apprentissage automatique ou l’analyse prédictive.
+
+Ces approches peuvent produire des résultats détaillés, mais elles supposent l’existence d’un volume suffisant de données structurées, complètes et fiables. Or, dans le contexte étudié, la première difficulté consiste justement à créer cette base de traçabilité.
+
+SYSTRA se situe donc en amont de ces approches. Le système doit d’abord enregistrer les événements essentiels et permettre de reconstituer le parcours d’un dossier. Les données obtenues pourront éventuellement être utilisées, dans une évolution future, pour produire des statistiques ou analyser les délais.
+
+% ============================================================
+% REVUE THÉORIQUE
+% ============================================================
+
+\section{Revue de la littérature théorique}
+
+\subsection{Système d’information}
+
+Un système d’information regroupe les personnes, les données, les règles, les procédures et les outils utilisés pour collecter, traiter, conserver et communiquer des informations.
+
+Dans le cadre de ce travail, SYSTRA ne doit pas seulement être considéré comme une application d’enregistrement. Il représente aussi une organisation des actions administratives, des responsabilités, des statuts et des règles de validation.
+
+Les utilisateurs interagissent avec le système selon leur rôle. Les données saisies sont traitées suivant des règles précises, puis conservées afin de permettre la consultation du parcours des dossiers.
+
+\subsection{Document administratif et tâche}
+
+Dans le présent travail, le document désigne l’objet administratif qui circule entre les différents acteurs. Il peut notamment s’agir d’une note, d’un dossier, d’un accusé de réception ou d’une demande de stage.
+
+SYSTRA ne demande pas obligatoirement la numérisation complète du document. Il conserve principalement les métadonnées utiles à son suivi :
+
+\begin{itemize}
+    \item la référence ;
+    \item le type du document ;
+    \item son objet ;
+    \item sa date de réception ;
+    \item le bureau concerné ;
+    \item son statut courant.
+\end{itemize}
+
+La tâche représente le travail demandé à partir du document. Un même document peut produire plusieurs tâches successives. Une note peut, par exemple, entraîner une tâche d’analyse, une tâche de correction puis une tâche de validation.
+
+Cette distinction évite de confondre le document administratif avec les travaux réalisés pendant son traitement.
+
+\subsection{Traçabilité administrative}
+
+La traçabilité consiste à conserver les informations permettant de suivre l’évolution d’un objet ou d’une activité.
+
+Appliquée au contexte administratif, elle doit permettre de répondre à plusieurs questions :
+
+\begin{itemize}
+    \item quel document est concerné ?
+    \item quelle action a été réalisée ?
+    \item qui a réalisé cette action ?
+    \item à quel moment a-t-elle été réalisée ?
+    \item quel résultat ou changement a-t-elle produit ?
+    \item pour quelle raison le dossier a-t-il été retourné, rejeté ou bloqué ?
+\end{itemize}
+
+La traçabilité ne se limite donc pas à l’affichage du statut courant. Elle doit également rendre accessibles les étapes antérieures du parcours.
+
+\subsection{Événement administratif}
+
+Un événement représente une action significative réalisée pendant le traitement d’un dossier.
+
+Pour SYSTRA, les principaux événements retenus sont :
+
+\begin{itemize}
+    \item la réception ;
+    \item la mise en action ;
+    \item l’affectation ;
+    \item le traitement ;
+    \item la transmission ;
+    \item la validation ;
+    \item le rejet ;
+    \item le blocage ;
+    \item la clôture.
+\end{itemize}
+
+Chaque événement doit être rattaché à un document ou à une tâche. Il doit également indiquer l’acteur concerné, la date, le résultat obtenu et, lorsque cela est nécessaire, le motif.
+
+Cette organisation rejoint le principe des journaux d’événements utilisés dans l’analyse des processus \parencite{koschmider2024process}.
+
+\subsection{Processus, workflow et changement de statut}
+
+Un processus représente un ensemble d’activités organisées afin d’atteindre un résultat. Dans un circuit administratif, il peut commencer par la réception d’un document et se terminer par sa validation, son rejet ou sa clôture.
+
+Le workflow représente l’enchaînement prévu des étapes. Dans SYSTRA, cet enchaînement est contrôlé par des statuts, des actions et des transitions autorisées.
+
+Pour une tâche, un cycle simplifié peut être représenté comme suit :
+
+\begin{quote}
+\texttt{CRÉÉE}
+$\rightarrow$
+\texttt{EN\_COURS}
+$\rightarrow$
+\texttt{EN\_VALIDATION}
+$\rightarrow$
+\texttt{VALIDÉE}, \texttt{REJETÉE} ou \texttt{BLOQUÉE}
+$\rightarrow$
+\texttt{CLÔTURÉE}.
+\end{quote}
+
+Une transition représente le passage d’un statut vers un autre. Elle est déclenchée par une action et doit être autorisée pour le rôle de l’utilisateur.
+
+Par exemple, un agent peut terminer le traitement d’une tâche, mais il ne doit pas pouvoir enregistrer une validation réservée à un responsable hiérarchique.
+
+Cette organisation évite les modifications directes et non contrôlées du statut.
+
+\subsection{Responsabilité et exécution des actions}
+
+La traçabilité d’une action suppose que celle-ci puisse être associée à une personne identifiable.
+
+Dans le contexte étudié, une distinction supplémentaire est nécessaire entre :
+
+\begin{itemize}
+    \item le responsable officiel, désigné au moment de l’affectation ;
+    \item l’exécutant réel, qui réalise effectivement le travail.
+\end{itemize}
+
+Cette distinction constitue un choix de modélisation propre à SYSTRA, issu des observations réalisées sur le terrain. Les deux personnes peuvent être identiques, mais elles peuvent aussi être différentes en cas d’absence, de remplacement ou d’instruction hiérarchique.
+
+L’objectif n’est pas d’utiliser le système comme un outil de sanction. Il s’agit de représenter le déroulement réel du travail et d’éviter d’attribuer automatiquement une action à une personne qui ne l’a pas réalisée.
+
+\subsection{Historique et journalisation des actions}
+
+L’historique constitue la mémoire chronologique du système. Chaque action importante doit être ajoutée sans remplacer les actions précédentes.
+
+Une ligne d’historique peut notamment conserver :
+
+\begin{itemize}
+    \item le document ou la tâche concernée ;
+    \item l’action réalisée ;
+    \item l’ancien statut ;
+    \item le nouveau statut ;
+    \item l’utilisateur ayant réalisé l’action ;
+    \item la date et l’heure ;
+    \item le motif ou l’observation éventuelle.
+\end{itemize}
+
+Cette conservation permet de reconstruire le parcours du dossier et de comprendre les décisions prises.
+
+Les travaux consacrés à l’audit et à la responsabilité soulignent également l’importance de relier les actions à leurs auteurs, à leur contexte et aux décisions correspondantes \parencite{naja2022knowledge}.
+
+% ============================================================
+% SOLUTIONS TECHNIQUES
+% ============================================================
+
+\section{Analyse des solutions techniques existantes}
+
+\subsection{Microsoft SharePoint et Power Automate}
+
+Microsoft SharePoint est une plateforme de gestion et de partage des documents. Elle propose notamment l’organisation des fichiers, le contrôle des accès, la gestion des versions et certaines fonctions d’approbation.
+
+Power Automate peut être utilisé avec SharePoint pour déclencher des actions, envoyer des notifications et organiser des circuits d’approbation
+\parencite{microsoft2023sharepoint,microsoft2026powerautomate}.
+
+Cette combinaison répond à plusieurs besoins de gestion documentaire. Elle reste néanmoins dépendante de l’environnement Microsoft et peut nécessiter des licences, une configuration importante et une adaptation du workflow.
+
+Elle est également principalement orientée vers les documents numériques, alors que SYSTRA doit permettre le suivi d’un document papier dont le contenu n’a pas nécessairement été scanné.
+
+\subsection{Camunda}
+
+Camunda est une plateforme d’orchestration de processus reposant notamment sur la modélisation BPMN. Elle permet de représenter des workflows, des tâches humaines et des règles d’exécution.
+
+Son outil de supervision permet de consulter les instances de processus, de détecter certains incidents et de suivre leur exécution
+\parencite{camunda2026operate}.
+
+Camunda offre un contrôle avancé des processus. Sa mise en œuvre est cependant plus complexe que celle nécessaire au premier prototype de SYSTRA. Elle demande également une bonne maîtrise de BPMN et des composants de la plateforme.
+
+\subsection{OpenKM}
+
+OpenKM est une solution de gestion électronique des documents. Elle propose notamment la gestion des métadonnées, la recherche, le contrôle des versions et les workflows.
+
+Certaines éditions disposent également de fonctions de gestion des tâches, de journal d’activité et de suivi du workflow
+\parencite{openkm2026comparison}.
+
+La solution offre un périmètre plus large que celui de SYSTRA. Cette richesse peut devenir une contrainte lorsqu’une organisation souhaite principalement enregistrer quelques informations autour de documents papier.
+
+\subsection{Alfresco}
+
+Alfresco Content Services est une plateforme de gestion des contenus et des documents. Elle propose des fonctionnalités de gestion des fichiers, des rôles, des permissions, des workflows et de l’audit
+\parencite{alfresco2026content}.
+
+La plateforme peut convenir à des organisations ayant des besoins importants de gestion documentaire.
+
+Son architecture et son niveau de configuration dépassent toutefois le périmètre du prototype. SYSTRA recherche une solution plus légère, directement centrée sur le parcours administratif et les responsabilités.
+
+\subsection{Odoo Documents}
+
+Odoo Documents permet d’organiser, de conserver et de partager des fichiers. Il propose des droits d’accès, la gestion des versions, des demandes de documents et certaines règles d’automatisation
+\parencite{odoo2026documents}.
+
+Odoo dispose également de modules consacrés aux tâches, aux signatures et aux validations. Il s’agit toutefois d’un progiciel plus large couvrant plusieurs domaines de gestion.
+
+Une adaptation serait nécessaire pour représenter précisément les niveaux hiérarchiques, la responsabilité officielle, l’exécution réelle et les événements retenus pour SYSTRA.
+
+\subsection{Comparaison des solutions}
+
+\clearpage
+\begin{landscape}
+
+\begin{table}[p]
+\centering
+\caption{Comparaison des solutions techniques avec les besoins de SYSTRA}
+\label{tab:solutions-existantes}
+
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{3cm}
+    >{\centering\arraybackslash}p{2.3cm}
+    >{\centering\arraybackslash}p{2.4cm}
+    >{\centering\arraybackslash}p{2.5cm}
+    >{\centering\arraybackslash}p{2.8cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+
+\textbf{Solution} &
+\textbf{Gestion documentaire} &
+\textbf{Tâches et workflow} &
+\textbf{Historique ou audit} &
+\textbf{Suivi sans numérisation complète} &
+\textbf{Principale limite pour le contexte étudié} \\
+
+\midrule
+
+SharePoint et Power Automate
+&
+Oui
+&
+Oui
+&
+Oui
+&
+Possible avec adaptation
+&
+Dépendance à l’environnement Microsoft, licences et configuration du workflow.
+\\
+
+\midrule
+
+Camunda
+&
+Limitée
+&
+Oui, avancé
+&
+Oui
+&
+Oui
+&
+Solution principalement orientée vers l’orchestration et relativement complexe pour un prototype limité.
+\\
+
+\midrule
+
+OpenKM
+&
+Oui, avancée
+&
+Oui
+&
+Selon l’édition
+&
+Possible
+&
+Plusieurs fonctions de tâches et de journalisation peuvent dépendre de l’édition utilisée.
+\\
+
+\midrule
+
+Alfresco
+&
+Oui, avancée
+&
+Oui
+&
+Oui
+&
+Possible
+&
+Plateforme d’entreprise relativement lourde pour les besoins ciblés d’une seule direction.
+\\
+
+\midrule
+
+Odoo Documents
+&
+Oui
+&
+Oui, avec plusieurs modules
+&
+Partiel
+&
+Possible
+&
+Adaptation nécessaire pour représenter le circuit hiérarchique et la double responsabilité.
+\\
+
+\midrule
+
+SYSTRA
+&
+Métadonnées essentielles
+&
+Oui, circuit ciblé
+&
+Oui, historique administratif
+&
+Oui
+&
+Périmètre volontairement limité au suivi administratif étudié.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{landscape}
+\clearpage
+
+% ============================================================
+% POSITIONNEMENT DE SYSTRA
+% ============================================================
+
+\section{Positionnement de SYSTRA}
+
+L’analyse des travaux scientifiques et des solutions techniques montre qu’il existe déjà plusieurs outils capables de gérer des documents, des workflows et des historiques.
+
+Cependant, ces solutions ne correspondent pas directement à toutes les contraintes observées dans le contexte étudié. Certaines supposent que les documents soient déjà numériques. D’autres demandent des licences, une infrastructure importante ou une configuration complexe.
+
+SYSTRA ne cherche pas à remplacer une plateforme complète de gestion électronique des documents. Il adopte un périmètre plus limité, centré sur la conservation des actions administratives essentielles.
+
+Premièrement, le système doit permettre de créer la trace d’un document à partir d’un nombre réduit d’informations, comme sa référence, son type, son objet, sa date de réception et le bureau concerné.
+
+Deuxièmement, chaque action importante doit produire un événement dans l’historique. Le suivi ne repose donc pas uniquement sur le statut courant.
+
+Troisièmement, les changements de statut doivent être contrôlés selon le rôle de l’utilisateur. Une validation ne peut être enregistrée que par le niveau hiérarchique autorisé.
+
+Quatrièmement, le système distingue le responsable officiel de l’exécutant réel afin de représenter les remplacements et les interventions exceptionnelles.
+
+Cinquièmement, le retour pour correction, le rejet et le blocage sont considérés comme des événements normaux du processus. Ils doivent être conservés avec leur motif.
+
+SYSTRA se présente ainsi comme une application spécialisée dont l’objectif principal est de répondre aux questions suivantes :
+
+\begin{quote}
+Où se trouve le dossier ? Quelle action a été réalisée ? Par qui ? À quel moment ? Avec quel résultat et pour quel motif ?
+\end{quote}
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+
+\section{Conclusion partielle}
+
+Ce chapitre a présenté les travaux, les notions et les solutions techniques liés au problème de traçabilité administrative.
+
+La revue empirique a montré que la qualité du suivi dépend de la précision des événements enregistrés et de la possibilité de relier chaque action à un dossier, un acteur, une date et un résultat.
+
+La revue théorique a permis de préciser les notions de document, de tâche, de traçabilité, de workflow, de statut, de transition, de responsabilité et d’historique.
+
+L’analyse des solutions existantes a montré qu’il existe des plateformes puissantes de gestion documentaire et de processus. Toutefois, leur périmètre, leur complexité ou leurs conditions d’utilisation ne correspondent pas toujours au besoin limité étudié.
+
+SYSTRA retient donc une approche ciblée fondée sur les métadonnées essentielles, les événements administratifs, les transitions contrôlées et la conservation chronologique des actions.
+
+Le chapitre suivant présente l’analyse de l’existant à la DANTIC, les besoins identifiés, les règles métier, l’étude de faisabilité et la conception détaillée de la solution.

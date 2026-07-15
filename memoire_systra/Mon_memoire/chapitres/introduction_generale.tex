@@ -1,0 +1,136 @@
+% ============================================================
+% INTRODUCTION GÉNÉRALE
+% Projet SYSTRA
+% ============================================================
+
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+% ============================================================
+% 0.1. MISE EN CONTEXTE
+% ============================================================
+
+\section*{0.1. Mise en contexte}
+\addcontentsline{toc}{section}{0.1. Mise en contexte}
+
+Avant d’arriver à sa destination finale, un document administratif suit généralement plusieurs étapes. Il est reçu, enregistré, orienté vers un bureau, traité par un agent, vérifié puis transmis à un responsable pour validation. Selon la décision prise, il peut aussi être retourné pour correction, rejeté, bloqué ou clôturé.
+
+Ce parcours produit plusieurs informations utiles : la date de réception, le bureau concerné, la personne chargée du traitement, les transmissions effectuées, le niveau de validation atteint et le motif d’un éventuel retour. Cependant, ces informations ne sont pas toujours conservées au même endroit.
+
+À la Direction des Archives et des Nouvelles Technologies de l’Information et de la Communication, en sigle DANTIC, le suivi de certaines activités repose encore sur des registres, des cahiers, des annotations manuscrites, des fichiers locaux et des échanges oraux. Ces supports permettent d’assurer le travail quotidien, mais ils ne donnent pas toujours une vue complète du parcours suivi par un dossier.
+
+Les informations recueillies ont notamment montré qu’une date de réception peut être disponible alors que les étapes suivantes restent difficiles à retrouver. Un motif de retour peut aussi être communiqué oralement sans être conservé. Dans d’autres situations, la tâche est exécutée par une personne différente de celle prévue au départ, sans qu’une trace claire de ce changement soit enregistrée.
+
+La priorité n’est donc pas de numériser entièrement tous les documents. Elle consiste plutôt à conserver les principales traces produites pendant leur circulation. C’est dans cette perspective que le projet \textbf{SYSTRA} est proposé. Il doit enregistrer les actions importantes réalisées sur un dossier, depuis sa réception jusqu’à sa clôture.
+
+% ============================================================
+% 0.2. PROBLÉMATIQUE
+% ============================================================
+
+\section*{0.2. Problématique}
+\addcontentsline{toc}{section}{0.2. Problématique}
+
+Les responsabilités et les circuits administratifs existent déjà à la DANTIC. La difficulté apparaît surtout lorsque les informations nécessaires au suivi sont réparties entre plusieurs supports ou ne sont plus disponibles après l’action.
+
+Retrouver physiquement un document ne permet donc pas toujours de connaître son état réel. La dernière action réalisée, le niveau de validation atteint, la personne ayant effectivement exécuté la tâche ou la raison d’un blocage peuvent rester difficiles à déterminer.
+
+Une autre difficulté concerne les responsabilités. La personne officiellement chargée d’une tâche n’est pas toujours celle qui l’exécute réellement. Cette situation peut résulter d’une absence, d’une urgence ou d’une instruction hiérarchique. Elle peut être normale dans le fonctionnement du service, mais elle devient difficile à comprendre lorsqu’aucune trace n’est conservée.
+
+\textbf{Le problème traité dans ce travail est l’absence d’une mémoire numérique structurée capable de conserver et de présenter le parcours des documents, des tâches, des validations et des responsabilités dans le circuit administratif étudié.}
+
+La recherche est ainsi guidée par la question suivante :
+
+\begin{quote}
+\textbf{Comment concevoir et réaliser une application web capable de reconstituer le parcours des documents, de suivre les validations et d’identifier les responsabilités ainsi que les blocages à partir d’un nombre limité d’informations, sans imposer la numérisation complète de leur contenu ?}
+\end{quote}
+
+% ============================================================
+% 0.3. HYPOTHÈSE
+% ============================================================
+
+\section*{0.3. Hypothèse}
+\addcontentsline{toc}{section}{0.3. Hypothèse}
+
+L’enregistrement structuré des principales actions administratives dans une application web pourrait améliorer le suivi des dossiers. Il permettrait de conserver les décisions et leurs motifs, de distinguer le responsable officiel de la personne ayant réellement exécuté la tâche et de rendre les blocages plus faciles à repérer.
+
+Cette hypothèse sera vérifiée en examinant si le prototype permet de retrouver les différentes étapes d’un dossier, les acteurs concernés, les changements de statut ainsi que les motifs associés aux retours, aux rejets et aux blocages.
+
+% ============================================================
+% 0.4. MÉTHODOLOGIE
+% ============================================================
+
+\section*{0.4. Méthodologie}
+\addcontentsline{toc}{section}{0.4. Méthodologie}
+
+La compréhension du problème s’est appuyée sur une collecte d’informations menée pendant deux semaines. Celle-ci a principalement consisté à observer le fonctionnement de certains circuits administratifs, à examiner les supports utilisés et à échanger avec des agents, le secrétariat ainsi que certains responsables hiérarchiques.
+
+Les informations recueillies ont permis d’identifier les acteurs, les actions, les responsabilités, les statuts et les données nécessaires au suivi des dossiers.
+
+Pour organiser la conception du système, le travail s’appuie sur le Processus Unifié. UML est utilisé pour représenter les acteurs, les cas d’utilisation, les activités, les interactions et les changements d’état. La méthode Merise complète cette démarche pour la modélisation des données.
+
+Le prototype sera développé progressivement autour du circuit administratif retenu. Les tests porteront sur la gestion des rôles, le contrôle des changements de statut, la conservation de l’historique et la possibilité de reconstituer le parcours d’un dossier.
+
+% ============================================================
+% 0.5. OBJECTIFS DE LA RECHERCHE
+% ============================================================
+
+\section*{0.5. Objectifs de la recherche}
+\addcontentsline{toc}{section}{0.5. Objectifs de la recherche}
+
+L’objectif général de ce travail est de concevoir et de réaliser une application web de traçabilité administrative adaptée au suivi des documents, des tâches, des validations et des responsabilités au sein de la DANTIC.
+
+De manière spécifique, il s’agit de :
+
+\begin{itemize}
+    \item analyser le fonctionnement du circuit administratif retenu ;
+    \item identifier les acteurs, les actions, les responsabilités et les règles de validation ;
+    \item déterminer les informations nécessaires au suivi d’un dossier ;
+    \item modéliser une solution adaptée au fonctionnement observé ;
+    \item développer un prototype capable de conserver l’historique des actions ;
+    \item vérifier si le système permet de reconstituer le parcours d’un dossier et d’identifier les blocages.
+\end{itemize}
+
+% ============================================================
+% 0.6. CONTRIBUTION DE L’ÉTUDE
+% ============================================================
+
+\section*{0.6. Contribution de l’étude}
+\addcontentsline{toc}{section}{0.6. Contribution de l’étude}
+
+La principale contribution de cette étude est pratique. Elle propose une solution légère permettant de suivre un dossier administratif sans imposer la numérisation complète du document papier.
+
+Pour les utilisateurs, SYSTRA doit faciliter la recherche d’un dossier, la consultation de son état et la compréhension des étapes déjà réalisées. Il doit également permettre d’identifier plus facilement les retours, les rejets et les blocages.
+
+Sur le plan informatique, le projet met en place un système fondé sur des rôles, des tâches, des statuts, des transitions et un historique chronologique des actions. Il prend aussi en compte une particularité observée sur le terrain : la différence possible entre la personne officiellement responsable d’une tâche et celle qui l’exécute réellement.
+
+Sur le plan méthodologique, le travail montre comment les informations recueillies sur un circuit administratif peuvent être transformées en besoins, en règles métier, en modèles, en fonctionnalités et en scénarios de test.
+
+% ============================================================
+% 0.7. DÉLIMITATION DE L’ÉTUDE
+% ============================================================
+
+\section*{0.7. Délimitation de l’étude}
+\addcontentsline{toc}{section}{0.7. Délimitation de l’étude}
+
+Sur le plan géographique et organisationnel, l’étude est limitée à la DANTIC du Ministère du Plan à Kinshasa. La collecte d’informations sur le terrain s’est déroulée pendant une période de deux semaines.
+
+Sur le plan fonctionnel, le projet porte principalement sur le circuit d’une note administrative ou d’un dossier soumis à plusieurs niveaux de traitement et de validation. L’accusé de réception et la demande de stage sont considérés comme des variantes plus simples du même fonctionnement.
+
+Le système couvre la réception, la mise en action, l’affectation, le traitement, la transmission, la validation, le retour pour correction, le rejet, le blocage et la clôture.
+
+La solution proposée ne constitue pas une gestion électronique complète des documents. Elle ne comprend pas la numérisation obligatoire, la reconnaissance optique de caractères, la signature électronique avancée, l’intelligence artificielle ni la gestion de l’ensemble des services du Ministère du Plan.
+
+% ============================================================
+% 0.8. CANEVAS DE LA RECHERCHE
+% ============================================================
+
+\section*{0.8. Canevas de la recherche}
+\addcontentsline{toc}{section}{0.8. Canevas de la recherche}
+
+Outre l’introduction et la conclusion générales, ce travail comprend trois chapitres.
+
+Le premier chapitre est consacré à la revue de la littérature. Il présente les travaux scientifiques, les notions et les solutions techniques liés à la traçabilité, aux workflows, aux journaux d’événements et au suivi des responsabilités.
+
+Le deuxième chapitre porte sur l’analyse de l’existant et la conception de la solution. Il présente le cadre d’étude, le fonctionnement observé, la critique de l’existant, les besoins, les règles métier, les diagrammes et la modélisation des données.
+
+Le troisième chapitre est consacré à la réalisation de la solution. Il présente les technologies utilisées, l’implémentation du prototype, les principales fonctionnalités, les tests, les résultats obtenus, les limites du système et les perspectives d’amélioration.
