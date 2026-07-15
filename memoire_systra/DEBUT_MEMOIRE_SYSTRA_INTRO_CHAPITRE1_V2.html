@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>Début de mémoire SYSTRA V2</title><style>
+@page { size: A4; margin: 2.3cm 2.3cm 2.3cm 2.8cm; }
+body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.5;
+       text-align: justify; color: #111; }
+h1 { font-size: 16pt; margin-top: 1em; page-break-before: always; }
+.cover h1, .cover h2 { page-break-before: avoid; }
+h2 { font-size: 14pt; margin-top: 1em; }
+h3 { font-size: 12.5pt; margin-top: 0.9em; }
+h1, h2, h3 { line-height: 1.25; page-break-after: avoid; text-align: left; }
+p { margin: 0.4em 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.7em 0; font-size: 10.5pt; }
+th, td { border: 1px solid #444; padding: 4px 7px; vertical-align: top; }
+th { background: #eee; }
+.cover { text-align: center; }
+.cover p, .cover strong { text-align: center; }
+.cover-logo { width: 90px; margin: 0 auto 1.2em auto; display: block; }
+.logo-placeholder {
+  width: 90px; height: 90px; margin: 0 auto 1.2em auto;
+  border: 1px dashed #aaa; color: #888; font-size: 9pt;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.figure-block { text-align: center; margin: 1em 0; page-break-inside: avoid; }
+.figure-img { width: 96%; max-width: 680px; display: block; margin: 0 auto; }
+.figure-block p { text-align: center; font-size: 11pt; margin-top: 0.4em; }
+.terrain-placeholder {
+  border: 1.5px dashed #888; background: #fafafa; color: #666;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10pt; margin: 0.8em auto; width: 85%; page-break-inside: avoid;
+}
+.page-break { page-break-after: always; }
+</style></head><body><div class="cover">
+<div class="logo-placeholder">[Logo UPC à insérer]</div>
+<p>REPUBLIQUE DEMOCRATIQUE DU CONGO</p>
+<p>UNIVERSITE PROTESTANTE AU CONGO</p>
+<p>FACULTE DES SCIENCES INFORMATIQUES</p>
+<p>Département : à compléter si nécessaire</p>
+<p>&nbsp;</p>
+<p><strong>« Conception et réalisation d'une application web de traçabilité administrative pour le suivi des documents, tâches, validations et responsabilités dans une direction publique : cas de la DANTIC du Ministère du Plan à Kinshasa. »</strong></p>
+<p>&nbsp;</p>
+<p><strong>SYSTRA — Système de Traçabilité Administrative</strong></p>
+<p>&nbsp;</p>
+<p>Mémoire présenté en vue de l'obtention du diplôme de licence en informatique</p>
+<p>Option : Génie Logiciel</p>
+<p>&nbsp;</p>
+<p>Présenté par :</p>
+<p><strong>BITUBISHA MBEMBA Kevin</strong></p>
+<p>Promotion : L4 Informatique</p>
+<p>&nbsp;</p>
+<p>Directeur : à compléter</p>
+<p>Encadreur : à compléter</p>
+<p>&nbsp;</p>
+<p>Année académique : 2025–2026</p>
+</div>
+<div class="page-break"></div>
+
+<h1>Introduction générale</h1>
+<h2>0.1. Contexte</h2>
+<p>Dans plusieurs administrations de Kinshasa, les documents ne disparaissent pas faute de règles. Les circuits existent : un courrier arrive, il est orienté, un agent le traite, un chef vérifie, la direction valide. En revanche, le suivi repose encore largement sur le papier, les cahiers, les post-it, les appels téléphoniques et les échanges informels.</p>
+<p>Les observations menées à la <strong>DANTIC</strong>, direction du Ministère du Plan, montrent que les dossiers circulent et que le travail avance, mais que les informations de suivi restent difficiles à reconstituer. Lorsqu'il s'agit de déterminer où se trouve un document, qui l'a traité, pourquoi il est bloqué ou depuis combien de temps il attend une validation, les réponses demeurent souvent imprécises. On retrouve parfois une date dans un registre, une consigne sur un post-it ou une information transmise à l'oral. Aucun de ces éléments ne constitue, à lui seul, une mémoire fiable et consultable.</p>
+<p>Ce mémoire s'appuie sur ce constat. Il vise la <strong>conception et la réalisation</strong> d'une application web de traçabilité administrative, appelée <strong>SYSTRA</strong>, pour suivre les documents, les tâches, les validations et les responsabilités dans une direction publique.</p>
+<h2>0.2. Problématique</h2>
+<p>Sur le terrain, l'absence de trace structurée produit des conséquences concrètes. Un dossier peut se perdre sans que son parcours soit reconstituable. Une validation peut rester en attente sans que le blocage soit localisable. Un motif de retour peut être communiqué oralement puis oublié. Une tâche peut être exécutée par une autre personne que le titulaire officiel, sans que cet écart soit visible.</p>
+<p>Les pratiques actuelles — registre, cahier, post-it, WhatsApp, fichiers locaux — ne suffisent pas à produire une mémoire administrative exploitable. Une solution de type GED, fondée sur la numérisation complète des documents, n'est pas réaliste dans ce contexte : absence de scanner, budget limité, connectivité instable.</p>
+<p>Il faut donc un système qui enregistre les <strong>événements</strong> du circuit plutôt que le contenu des documents.</p>
+<p><strong>Question principale :</strong> comment concevoir et réaliser une application web permettant de tracer le parcours des documents, tâches, validations et responsabilités afin d'améliorer le contrôle des processus administratifs dans une direction publique telle que la DANTIC ?</p>
+<p><strong>Question secondaire :</strong> quelles données minimales faut-il enregistrer pour rendre les documents reconstituables, les validations suivables et les blocages mesurables sans imposer une numérisation complète des documents ?</p>
+<h2>0.3. Hypothèse</h2>
+<p><strong>Hypothèse générale :</strong> la mise en place d'une application web fondée sur l'enregistrement des événements administratifs essentiels permettrait de rendre les parcours des dossiers plus visibles, de localiser les blocages, de conserver les motifs de décision et d'améliorer le contrôle des processus administratifs.</p>
+<p><strong>Hypothèses secondaires :</strong></p>
+<ul>
+<li><strong>H1 :</strong> les pertes, retards et blocages proviennent principalement des étapes non tracées ;</li>
+<li><strong>H2 :</strong> un ensemble réduit de métadonnées et d'événements suffit à reconstituer le parcours d'un dossier sans numériser son contenu.</li>
+</ul>
+<h2>0.4. Objectifs</h2>
+<p><strong>Objectif général :</strong> concevoir et réaliser une application web de traçabilité administrative permettant de suivre les documents, tâches, validations et responsabilités dans une direction publique, à partir du cas de la DANTIC du Ministère du Plan à Kinshasa.</p>
+<p><strong>Objectifs spécifiques :</strong></p>
+<ol>
+<li>analyser le circuit administratif actuel de la DANTIC ;</li>
+<li>identifier les données minimales nécessaires à la traçabilité ;</li>
+<li>modéliser les acteurs, documents, tâches, validations, statuts et historiques ;</li>
+<li>réaliser un prototype web conforme aux critères de Génie Logiciel L4 ;</li>
+<li>évaluer la capacité du prototype à reconstituer le parcours d'un dossier.</li>
+</ol>
+<h2>0.5. Choix et intérêt du sujet</h2>
+<p>L'intérêt de ce sujet se situe à trois niveaux.</p>
+<p>Sur le plan <strong>pratique</strong>, il répond à un problème réel observé dans une direction publique : retrouver un dossier, comprendre son parcours et localiser un blocage.</p>
+<p>Sur le plan <strong>informatique</strong>, il concerne les données, les statuts, les transitions, les rôles, l'historique, les tableaux de bord et une application web complète. Il s'agit donc d'un problème de système d'information, et non d'un simple sujet administratif.</p>
+<p>Sur le plan <strong>académique</strong>, il permet de mener une étude de cas, de modéliser un système (UML, Merise) et de produire un prototype défendable en Génie Logiciel.</p>
+<h2>0.6. Méthodologie</h2>
+<p>La démarche retenue combine l'observation du terrain, des entretiens avec les acteurs concernés, l'analyse des supports existants (registres, cahiers, pratiques de transmission), la modélisation des processus et des données, puis la réalisation progressive d'un prototype web.</p>
+<p>Les données chiffrées de terrain seront <em>complétées après la collecte terrain</em>. Le prototype est actuellement en phase de conception ; sa réalisation suivra la validation des modèles présentés dans ce mémoire.</p>
+<h2>0.7. Délimitation du travail</h2>
+<p>L'étude porte sur la <strong>DANTIC</strong> du Ministère du Plan à Kinshasa. Le prototype MVP sera centré sur le circuit <strong>note administrative / dossier à valider</strong>.</p>
+<p>Le système ne vise pas une GED complète, ni la signature électronique, ni la gestion de l'ensemble du ministère. Il trace les métadonnées et les événements du circuit, sans numériser le contenu des documents.</p>
+<h2>0.8. Subdivision du travail</h2>
+<p>Le mémoire est organisé en trois chapitres.</p>
+<p>Le <strong>chapitre I</strong> présente le cadre d'étude, le problème observé et les fondements du système proposé.</p>
+<p>Le <strong>chapitre II</strong> développera l'analyse terrain, la conception fonctionnelle, les règles métier et la modélisation complète (MCD, MLD, UML).</p>
+<p>Le <strong>chapitre III</strong> présentera la réalisation du prototype, les résultats, la discussion, les limites et les perspectives.</p>
+<div class="page-break"></div>
+
+<h1>Chapitre I — Cadre d'étude, problème observé et fondements du système proposé</h1>
+<h2>I.1. Présentation du cadre d'étude</h2>
+<p>Le Ministère du Plan est l'une des institutions centrales de la République Démocratique du Congo. Il intervient notamment dans la planification du développement national. <em>(Présentation institutionnelle détaillée à compléter après vérification des textes officiels.)</em></p>
+<p>La <strong>DANTIC</strong> est une direction de ce ministère. Il ne s'agit pas d'un simple service, mais d'une direction composée de plusieurs bureaux, dont le Bureau Archives, le Bureau Réseaux et Systèmes, le Bureau Applications et le Bureau Secrétariat. D'autres bureaux peuvent exister ; leurs attributions exactes seront <em>complétées après vérification des textes officiels</em>.</p>
+<p>La hiérarchie observée suit en général la chaîne suivante : agent, chef de bureau, chef de division, directrice, puis remontée éventuelle vers le Secrétariat Général. Le secrétariat constitue la porte d'entrée des documents.</p>
+<h2>I.2. Fonctionnement administratif observé</h2>
+<p>Lorsqu'un document arrive à la DANTIC, il passe généralement d'abord par le secrétariat. Il peut y être noté dans un registre ou un cahier : date, numéro, désignation, provenance, destination. Ensuite, il est transmis au bureau concerné. Un agent le traite, prépare le dossier ou rédige la réponse, puis le remet à son chef de bureau.</p>
+<p>Le chef vérifie le travail. Si celui-ci n'est pas conforme, il le retourne, parfois avec une mention sur un post-it, parfois à l'oral. Si le travail est correct, il le fait monter vers le chef de division, puis vers la direction. La directrice approuve, rejette ou oriente. Certaines informations remontent ensuite vers le Secrétariat Général.</p>
+<p>Ce circuit existe. Les traces qui l'accompagnent, elles, restent faibles ou dispersées.</p>
+<div class="terrain-placeholder" style="height:6cm">[Image à insérer après anonymisation des documents terrain]</div>
+
+<p><strong>Figure 1 : Extrait anonymisé d'un registre ou cahier administratif.</strong>
+Source : auteur, observations terrain.</p>
+<div class="terrain-placeholder" style="height:5cm">[Image à insérer après anonymisation des documents terrain]</div>
+
+<p><strong>Figure 2 : Exemple anonymisé de post-it accompagnant un dossier.</strong>
+Source : auteur, observations terrain.</p>
+<h2>I.3. Problème central constaté</h2>
+<p>L'observation de ce fonctionnement met en évidence plusieurs difficultés récurrentes. Un document peut être difficile à retrouver. Une validation peut rester longtemps en attente sans localisation précise du blocage. Un motif de retour peut être connu par l'agent concerné, mais ne laisse aucune trace durable. Parfois, le travail est réalisé par une autre personne que celle officiellement responsable, sans que cet écart apparaisse dans les supports existants.</p>
+<p>Le tableau ci-dessous résume les principaux constats issus du terrain.</p>
+<p><strong>Tableau 1 — Principaux problèmes observés</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Problème constaté</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1–P3</td>
+<td>Supports dispersés, pas d'archivage numérique, pas de scanner</td>
+</tr>
+<tr>
+<td>P4–P6</td>
+<td>Absences, tâches hors attribution, responsabilités réelles invisibles</td>
+</tr>
+<tr>
+<td>P7–P8</td>
+<td>Validations lentes, difficulté à savoir qui a fait quoi et pourquoi</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Information éclatée entre papier, oral, WhatsApp et fichiers locaux</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Direction sans vue fiable sur l'avancement des dossiers</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>Absence de données de suivi structurées</td>
+</tr>
+</tbody>
+</table>
+<p>Le problème central n'est donc pas l'absence d'organisation, mais l'<strong>absence de mémoire administrative exploitable</strong> : une mémoire permettant de reconstituer un parcours, de mesurer un délai, de conserver un motif et de localiser un blocage.</p>
+<div class="figure-block">
+
+![Schéma du problème actuel](diagrammes/probleme_actuel.png)
+
+**Figure 3 : Schéma conceptuel du problème actuel — circuit sans mémoire exploitable.**
+Source : auteur, conception SYSTRA à partir des observations terrain.
+
+</div>
+
+<h2>I.4. Le problème de suivi comme problème informatique</h2>
+<p>Ce constat n'est pas seulement administratif. Il constitue également un <strong>problème informatique</strong>.</p>
+<p>Pour qu'un système puisse réellement aider la direction, il faut organiser des <strong>données</strong> : référence du document, type, bureau, acteurs, dates. Il faut gérer des <strong>statuts</strong> : reçu, en traitement, en attente de validation, bloqué, clôturé. Il faut enregistrer un <strong>historique</strong> infalsifiable : qui a fait quoi, quand, avec quelle décision. Il faut définir des <strong>rôles</strong> et des <strong>droits</strong> : la secrétaire enregistre, l'agent traite, le chef valide. Il faut contrôler les <strong>transitions</strong> : un dossier ne peut pas être clôturé s'il n'a pas été validé. Enfin, il faut permettre la <strong>recherche</strong> et produire des <strong>indicateurs</strong> simples.</p>
+<p>Le problème observé sur le terrain appelle ainsi une solution de système d'information, et non seulement une amélioration des habitudes papier.</p>
+<h2>I.5. Limites des supports actuels</h2>
+<p>Les outils utilisés aujourd'hui répondent à des besoins immédiats, mais chacun demeure incomplet.</p>
+<p><strong>Tableau 2 — Limites des pratiques actuelles</strong></p>
+<table>
+<thead>
+<tr>
+<th>Support</th>
+<th>Ce qu'il permet</th>
+<th>Ce qu'il ne permet pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registre papier</td>
+<td>Noter l'arrivée d'un document</td>
+<td>Suivre tout le parcours, rechercher rapidement, mesurer les délais</td>
+</tr>
+<tr>
+<td>Post-it</td>
+<td>Donner une consigne rapide</td>
+<td>Conserver durablement le motif, le relier au dossier</td>
+</tr>
+<tr>
+<td>Appels / WhatsApp</td>
+<td>Transmettre une information urgente</td>
+<td>Produire une preuve structurée et consultable</td>
+</tr>
+<tr>
+<td>Excel / Word dispersés</td>
+<td>Saisir localement</td>
+<td>Donner une vue d'ensemble cohérente</td>
+</tr>
+<tr>
+<td>GED classique</td>
+<td>Archiver numériquement</td>
+<td>Fonctionner sans scanner ni infrastructure lourde</td>
+</tr>
+</tbody>
+</table>
+<p>SYSTRA ne remplace pas le papier. Il complète le circuit en créant une trace numérique structurée des événements importants.</p>
+<div class="figure-block">
+
+![Comparaison AS-IS et TO-BE](diagrammes/as_is_to_be.png)
+
+**Figure 4 : Comparaison AS-IS / TO-BE du circuit note administrative / dossier à valider.**
+Source : auteur, conception SYSTRA.
+
+</div>
+
+<h2>I.6. Principe de la mémoire numérique minimale</h2>
+<p>Plutôt que de numériser tous les documents, SYSTRA enregistre uniquement les <strong>événements importants</strong> du parcours. Le document papier continue de circuler ; c'est sa trace qui devient numérique.</p>
+<p>Concrètement, le système retient notamment :</p>
+<ul>
+<li>qu'un document a été <strong>reçu</strong> ;</li>
+<li>qu'il a été <strong>affecté</strong> à un responsable ;</li>
+<li>qu'il a été <strong>traité</strong> ;</li>
+<li>qu'il a été <strong>transmis</strong> ;</li>
+<li>qu'il a été <strong>validé</strong>, <strong>rejeté</strong>, <strong>retourné pour correction</strong> ou <strong>bloqué</strong> ;</li>
+<li>qu'il a été <strong>clôturé</strong>.</li>
+</ul>
+<p>Chaque événement est daté, associé à son auteur et, si nécessaire, accompagné d'un motif. On parle ici de <strong>mémoire numérique minimale</strong> : un enregistrement suffisant pour reconstituer un parcours, sans exiger la numérisation du contenu.</p>
+<h2>I.7. Données minimales à enregistrer</h2>
+<p>Pour répondre à la question secondaire du mémoire, un ensemble réduit de données suffit.</p>
+<p><strong>Tableau 3 — Données minimales du système SYSTRA</strong></p>
+<table>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Utilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Référence</td>
+<td>Identifier chaque dossier de façon unique</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Distinguer note, demande, accusé de réception, etc.</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Situer l'événement dans le temps</td>
+</tr>
+<tr>
+<td>Provenance / destination</td>
+<td>Savoir d'où vient le dossier et où il va</td>
+</tr>
+<tr>
+<td>Bureau</td>
+<td>Limiter la visibilité et les statistiques par unité</td>
+</tr>
+<tr>
+<td>Responsable officiel</td>
+<td>Titulaire prévu de la tâche</td>
+</tr>
+<tr>
+<td>Exécutant réel</td>
+<td>Personne qui a effectivement traité</td>
+</tr>
+<tr>
+<td>Statut</td>
+<td>État courant du document ou de la tâche</td>
+</tr>
+<tr>
+<td>Motif</td>
+<td>Justifier un retour, un rejet ou un blocage</td>
+</tr>
+<tr>
+<td>Historique</td>
+<td>Reconstituer tout le parcours</td>
+</tr>
+</tbody>
+</table>
+<p>Ces données alimenteront la base PostgreSQL du prototype et les écrans de consultation.</p>
+<h2>I.8. Responsabilité officielle et responsabilité réelle</h2>
+<p>Dans l'administration, deux réalités coexistent souvent.</p>
+<p>La <strong>responsabilité officielle</strong> désigne la personne prévue par les attributions pour traiter une tâche. La <strong>responsabilité réelle</strong> désigne celle qui exécute effectivement le travail. Sur le terrain, l'écart entre les deux est fréquent : un agent peut être absent et un collègue peut assurer le traitement. Le dossier avance, mais cette substitution n'est pas toujours tracée.</p>
+<p>SYSTRA prévoit d'enregistrer les deux champs. L'objectif n'est pas de surveiller les agents individuellement. Il s'agit de rendre visible le <strong>fonctionnement réel du processus</strong> : l'étape où le dossier s'arrête, la durée de l'attente et les motifs de retour en correction.</p>
+<h2>I.9. Premiers choix de conception du système</h2>
+<p>À ce stade, les premiers choix de conception sont les suivants.</p>
+<p>SYSTRA sera une <strong>application web</strong> accessible selon le rôle de l'utilisateur. Chaque personne se connectera avec un compte : secrétaire, agent, chef de bureau, chef de division, directrice, administrateur. Le système gérera des <strong>documents</strong>, des <strong>tâches</strong>, des <strong>statuts</strong>, un <strong>historique</strong> en ajout seul et des <strong>tableaux de bord</strong> simples.</p>
+<p>Le prototype visé sera un <strong>MVP</strong> : le plus petit système capable de démontrer la traçabilité complète d'une note administrative ou d'un dossier à valider. Les autres circuits pourront ensuite être ajoutés comme variantes.</p>
+<p>Les diagrammes ci-dessous présentent les premières propositions de conception.</p>
+<h3>I.9.1. Cas d'utilisation provisoires</h3>
+<div class="figure-block">
+
+![Cas d'utilisation SYSTRA](diagrammes/cas_utilisation.png)
+
+**Figure 5 : Diagramme de cas d'utilisation provisoire du MVP SYSTRA.**
+Source : auteur, conception SYSTRA.
+
+</div>
+
+<h3>I.9.2. Activité du circuit de référence</h3>
+<div class="figure-block">
+
+![Activité du circuit](diagrammes/activite_circuit_reference.png)
+
+**Figure 6 : Diagramme d'activité provisoire — circuit note / dossier à valider.**
+Source : auteur, conception SYSTRA.
+
+</div>
+
+<h2>I.10. Synthèse du chapitre</h2>
+<p>Ce premier chapitre a montré que la DANTIC dispose d'un circuit administratif réel, mais d'une mémoire de suivi très fragile. Les documents circulent ; les traces, elles, restent dispersées. Il ne s'agit pas seulement d'un problème de gestion administrative : il s'agit aussi d'un problème de données, de statuts, d'historique, de rôles et de transitions.</p>
+<p>La solution proposée, SYSTRA, repose sur une idée simple : enregistrer les événements essentiels du parcours sans numériser les contenus. Cette mémoire numérique minimale doit permettre de retrouver un dossier, de comprendre son historique, de conserver les motifs de décision et de donner à la direction une base factuelle pour piloter ses processus.</p>
+<p>Le chapitre II poursuivra ce travail en approfondissant l'analyse terrain, en détaillant les acteurs et les circuits, puis en présentant la modélisation complète du système avant la réalisation du prototype.</p>
+<div class="page-break"></div>
+
+<h1>Éléments à compléter avant la version finale</h1>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>État actuel</th>
+<th>Action à faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo UPC</td>
+<td>absent</td>
+<td>insérer le fichier logo officiel</td>
+</tr>
+<tr>
+<td>Directeur de mémoire</td>
+<td>à compléter</td>
+<td>ajouter le nom après confirmation</td>
+</tr>
+<tr>
+<td>Encadreur</td>
+<td>à compléter</td>
+<td>ajouter le nom après confirmation</td>
+</tr>
+<tr>
+<td>Département exact</td>
+<td>à confirmer</td>
+<td>compléter selon la faculté</td>
+</tr>
+<tr>
+<td>Textes officiels de la DANTIC</td>
+<td>à vérifier</td>
+<td>compléter après consultation des textes officiels</td>
+</tr>
+<tr>
+<td>Période de collecte terrain</td>
+<td>à compléter</td>
+<td>ajouter les dates réelles</td>
+</tr>
+<tr>
+<td>Figure 1 registre/cahier</td>
+<td>à insérer</td>
+<td>photo anonymisée</td>
+</tr>
+<tr>
+<td>Figure 2 post-it</td>
+<td>à insérer</td>
+<td>photo anonymisée</td>
+</tr>
+<tr>
+<td>Données chiffrées terrain</td>
+<td>à compléter</td>
+<td>ajouter après observation</td>
+</tr>
+<tr>
+<td>Diagrammes définitifs</td>
+<td>provisoires</td>
+<td>valider avec l'encadreur</td>
+</tr>
+<tr>
+<td>Chapitre II</td>
+<td>à développer</td>
+<td>analyse, conception, MCD, MLD, UML</td>
+</tr>
+<tr>
+<td>Chapitre III</td>
+<td>à développer</td>
+<td>réalisation, tests, déploiement, résultats</td>
+</tr>
+</tbody>
+</table></body></html>

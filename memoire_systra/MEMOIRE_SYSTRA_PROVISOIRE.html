@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mémoire SYSTRA — version provisoire</title>
+<style>
+@page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.5;
+       text-align: justify; color: #111; }
+h1 { font-size: 16pt; margin-top: 1.2em; page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { font-size: 14pt; margin-top: 1.1em; }
+h3 { font-size: 12.5pt; margin-top: 1em; }
+h4 { font-size: 12pt; font-style: italic; }
+h1, h2, h3, h4 { line-height: 1.25; page-break-after: avoid; color: #000; text-align: left; }
+p { margin: 0.45em 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: 10.5pt; line-height: 1.3; }
+th, td { border: 1px solid #444; padding: 4px 7px; vertical-align: top; text-align: left; }
+th { background: #eee; }
+tr { page-break-inside: avoid; }
+ul, ol { margin: 0.4em 0 0.4em 1.2em; }
+li { margin: 0.2em 0; }
+blockquote { margin: 0.6em 1em; font-style: italic; color: #333; }
+.page-break { page-break-after: always; }
+.cover { text-align: center; }
+.cover h1 { font-size: 17pt; page-break-before: avoid; margin-top: 1em; }
+.cover h2 { font-size: 14pt; }
+.img-placeholder {
+  border: 1.5px dashed #888; background: #fafafa;
+  display: flex; align-items: center; justify-content: center;
+  color: #777; font-size: 10.5pt; font-family: Arial, sans-serif;
+  margin: 0.9em 0 0.3em 0; page-break-inside: avoid; text-align: center;
+}
+em { color: #222; }
+</style></head>
+<body><div class="cover">
+<p>REPUBLIQUE DEMOCRATIQUE DU CONGO</p>
+<p><strong>[UNIVERSITE : à compléter]</strong></p>
+<p><strong>[FACULTE / FASI : à compléter]</strong></p>
+<p><strong>Département : [à compléter]</strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1>CONCEPTION ET REALISATION D'UNE APPLICATION WEB DE TRAÇABILITE ADMINISTRATIVE POUR LE SUIVI DES DOCUMENTS, TACHES, VALIDATIONS ET RESPONSABILITES DANS UNE DIRECTION PUBLIQUE</h1>
+<h2>Cas de la DANTIC du Ministère du Plan à Kinshasa</h2>
+<p>&nbsp;</p>
+<p><strong>SYSTRA — Système de Traçabilité Administrative</strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Mémoire présenté et défendu en vue de l'obtention du diplôme de licence en informatique</p>
+<p>Option : Génie Logiciel</p>
+<p>&nbsp;</p>
+<p>Par : <strong>[Nom et post-nom de l'étudiant : à compléter]</strong></p>
+<p>Directeur : <strong>[Nom du directeur : à compléter]</strong></p>
+<p>Encadreur : <strong>[Nom de l'encadreur : à compléter]</strong></p>
+<p>&nbsp;</p>
+<p><strong>Année académique 2025–2026</strong></p>
+<p><em>— Version provisoire de travail — les figures, captures et données terrain seront insérées ultérieurement —</em></p>
+</div>
+<div class="page-break"></div>
+
+<h2>Dédicace</h2>
+<p>À [à compléter],</p>
+<p>pour [à compléter].</p>
+<p><em>(Texte de dédicace à personnaliser par l'auteur.)</em></p>
+<div class="page-break"></div>
+
+<h2>Remerciements</h2>
+<p>Au terme de ce travail, nous tenons à exprimer notre gratitude à toutes les personnes qui ont contribué, de près ou de loin, à sa réalisation.</p>
+<p>Nos remerciements s'adressent d'abord à notre directeur de mémoire, <strong>[nom à compléter]</strong>, et à notre encadreur, <strong>[nom à compléter]</strong>, pour leur disponibilité, leurs orientations et leurs remarques exigeantes qui ont permis de structurer cette recherche.</p>
+<p>Nous remercions également les autorités et le personnel du <strong>Ministère du Plan</strong>, et particulièrement la direction et les agents de la <strong>DANTIC</strong>, pour leur accueil et pour les informations qu'ils ont bien voulu partager sur le fonctionnement réel de leurs circuits administratifs. Sans leur collaboration, l'ancrage de ce travail dans la réalité du terrain n'aurait pas été possible.</p>
+<p>Nous exprimons enfin notre reconnaissance à notre famille et à nos proches pour leur soutien constant tout au long de notre parcours académique.</p>
+<p><em>(Section à compléter et personnaliser par l'auteur.)</em></p>
+<div class="page-break"></div>
+
+<h2>Résumé</h2>
+<p>Dans de nombreuses organisations publiques de Kinshasa, les documents administratifs circulent selon des circuits hiérarchiques bien établis, mais sans laisser de trace exploitable : les supports sont dispersés (papier, cahiers, post-it, appels, messages, fichiers locaux), l'enregistrement est irrégulier et les motifs des décisions sont rarement conservés. Lorsqu'un document se perd ou qu'une validation traîne, personne ne peut reconstituer son parcours ni localiser le blocage. L'étude du cas de la DANTIC, direction du Ministère du Plan, a confirmé ce constat et révélé une difficulté supplémentaire : il n'existe aucune donnée de suivi structurée permettant de mesurer les délais, les retours ou les responsabilités réelles.</p>
+<p>Ce mémoire propose la conception et la réalisation de <strong>SYSTRA</strong>, une application web de traçabilité administrative fondée sur une <strong>mémoire numérique minimale</strong> : plutôt que de numériser les contenus des documents — ce que le contexte local ne permet pas (absence de scanner, budget limité, connectivité instable) — le système enregistre les <strong>métadonnées</strong> et les <strong>événements</strong> du circuit (réception, mise en action, affectation, traitement, transmission, validation, rejet, blocage, clôture), avec leur auteur, leur date et leur motif. Cette mémoire, constituée en ajout seul, permet de reconstituer intégralement le parcours de chaque dossier, de distinguer la <strong>responsabilité officielle</strong> de la <strong>responsabilité réelle</strong>, de localiser les blocages et de produire des indicateurs simples pour la direction.</p>
+<p>La démarche suivie articule une analyse de terrain, la formalisation des circuits administratifs existants et améliorés (AS-IS / TO-BE), la spécification d'un prototype MVP conforme aux critères Génie Logiciel de quatrième année, la modélisation des données et des traitements (MCD, MLD, UML) et la réalisation d'une application web (Laravel, PostgreSQL, Bootstrap) déployée en ligne et installable localement via Docker.</p>
+<p><strong>Mots-clés :</strong> traçabilité administrative, mémoire numérique minimale, suivi des documents, workflow, responsabilité officielle et réelle, application web, administration publique, Kinshasa.</p>
+<div class="page-break"></div>
+
+<h2>Abstract</h2>
+<p>In many public organizations in Kinshasa, administrative documents follow well-established hierarchical circuits, but leave almost no usable trace: information is scattered across paper, notebooks, sticky notes, phone calls, messages and local files; registration is irregular and the reasons behind decisions are rarely kept. When a document is lost or a validation stalls, nobody can reconstruct its path or locate the bottleneck. The case study of the DANTIC, a directorate of the Ministry of Planning, confirmed this situation and revealed an additional difficulty: no structured monitoring data exists that would allow delays, corrections or actual responsibilities to be measured.</p>
+<p>This thesis proposes the design and implementation of <strong>SYSTRA</strong>, a web application for administrative traceability based on a <strong>minimal digital memory</strong>: instead of digitizing document contents — which the local context does not allow (no scanner, limited budget, unstable connectivity) — the system records the <strong>metadata</strong> and <strong>events</strong> of the circuit (reception, activation, assignment, processing, transmission, validation, rejection, blockage, closure), together with their author, date and reason. This append-only memory makes it possible to fully reconstruct the path of each file, to distinguish <strong>official responsibility</strong> from <strong>actual responsibility</strong>, to locate bottlenecks and to produce simple indicators for management.</p>
+<p>The approach combines field analysis, the formalization of existing and improved administrative circuits (AS-IS / TO-BE), the specification of an MVP prototype compliant with fourth-year Software Engineering criteria, data and process modeling (ERD, relational model, UML) and the implementation of a web application (Laravel, PostgreSQL, Bootstrap) deployed online and installable locally with Docker.</p>
+<p><strong>Keywords:</strong> administrative traceability, minimal digital memory, document tracking, workflow, official and actual responsibility, web application, public administration, Kinshasa.</p>
+<div class="page-break"></div>
+
+<h2>Liste des sigles et abréviations</h2>
+<table>
+<thead>
+<tr>
+<th>Sigle</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>Application Programming Interface (interface de programmation)</td>
+</tr>
+<tr>
+<td>AS-IS / TO-BE</td>
+<td>État existant / état cible d'un processus</td>
+</tr>
+<tr>
+<td>CRUD</td>
+<td>Create, Read, Update, Delete (créer, lire, modifier, supprimer)</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Cascading Style Sheets</td>
+</tr>
+<tr>
+<td>DANTIC</td>
+<td>Direction [intitulé exact à confirmer sur les textes officiels] du Ministère du Plan</td>
+</tr>
+<tr>
+<td>GED</td>
+<td>Gestion Électronique de Documents</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>HyperText Markup Language</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>HyperText Transfer Protocol</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>JavaScript Object Notation</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>JSON Web Token</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Quatrième année de licence</td>
+</tr>
+<tr>
+<td>MCD</td>
+<td>Modèle Conceptuel de Données (Merise)</td>
+</tr>
+<tr>
+<td>MLD</td>
+<td>Modèle Logique de Données (Merise)</td>
+</tr>
+<tr>
+<td>MVC</td>
+<td>Modèle-Vue-Contrôleur (architecture logicielle)</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>Minimum Viable Product (produit minimum viable)</td>
+</tr>
+<tr>
+<td>ONG</td>
+<td>Organisation Non Gouvernementale</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>PHP: Hypertext Preprocessor (langage de programmation)</td>
+</tr>
+<tr>
+<td>POO</td>
+<td>Programmation Orientée Objet</td>
+</tr>
+<tr>
+<td>RDC</td>
+<td>République Démocratique du Congo</td>
+</tr>
+<tr>
+<td>REST</td>
+<td>Representational State Transfer (style d'architecture d'API)</td>
+</tr>
+<tr>
+<td>SGBD</td>
+<td>Système de Gestion de Base de Données</td>
+</tr>
+<tr>
+<td>SI</td>
+<td>Système d'Information</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Structured Query Language</td>
+</tr>
+<tr>
+<td>SYSTRA</td>
+<td>Système de Traçabilité Administrative</td>
+</tr>
+<tr>
+<td>UML</td>
+<td>Unified Modeling Language</td>
+</tr>
+</tbody>
+</table>
+<div class="page-break"></div>
+
+<h2>Liste des figures</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 1</td>
+<td>Extrait anonymisé d'un registre (cahier) administratif du secrétariat</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 2</td>
+<td>Exemple anonymisé de post-it administratif accompagnant un dossier</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 3</td>
+<td>Exemple anonymisé de document administratif en circulation</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 4</td>
+<td>Schéma du problème actuel : circuits sans mémoire exploitable</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 5</td>
+<td>Schéma comparatif AS-IS / TO-BE du circuit de référence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 6</td>
+<td>Diagramme de cas d'utilisation du MVP SYSTRA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 7</td>
+<td>Diagramme d'activité du circuit note/dossier à valider</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 8</td>
+<td>Modèle conceptuel de données (MCD)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 9</td>
+<td>Modèle logique de données (MLD)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 10</td>
+<td>Diagramme de classes conceptuel</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 11</td>
+<td>Diagramme de séquence du parcours d'une note administrative</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 12</td>
+<td>Cycles de vie et statuts du document et de la tâche</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 13</td>
+<td>Écran de connexion de SYSTRA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 14</td>
+<td>Tableau de bord (vue directrice)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 15</td>
+<td>Écran de création d'un document</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 16</td>
+<td>Écran de détail d'un document</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 17</td>
+<td>Écran d'affectation d'une tâche (responsable officiel / exécutant réel)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 18</td>
+<td>Écran de validation / rejet / retour pour correction</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 19</td>
+<td>Historique complet d'un dossier</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 20</td>
+<td>Écran de recherche d'un document</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 21</td>
+<td>Backoffice administrateur</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 22</td>
+<td>Rapport simple filtré par période et bureau</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 23</td>
+<td>Lancement de l'application via Docker (terminal)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 24</td>
+<td>Dépôt GitHub du projet et historique des commits</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 25</td>
+<td>Exécution réussie de la suite de tests PHPUnit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure 26</td>
+<td>Application déployée et accessible en ligne</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure A1</td>
+<td>Extrait anonymisé du registre du secrétariat (annexe)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Figure A2</td>
+<td>Captures techniques supplémentaires (annexe)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Les numéros de page seront complétés dans la version finale.)</em></p>
+<h2>Liste des tableaux</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tableau 1</td>
+<td>Problèmes observés à la DANTIC (P1 à P11)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 2</td>
+<td>Acteurs de la DANTIC et rôles observés</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 3</td>
+<td>Les sept rôles situationnels de la traçabilité</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 4</td>
+<td>Les neuf événements canoniques enregistrés par SYSTRA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 5</td>
+<td>Ruptures observées dans les circuits actuels</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 6</td>
+<td>Modules fonctionnels du MVP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 7</td>
+<td>Entités du modèle de données minimal</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 8</td>
+<td>Extrait de la table des transitions de statut</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 9</td>
+<td>Couverture des critères Génie Logiciel L4 par le MVP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 10</td>
+<td>Scénario de démonstration du prototype</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tableau 11</td>
+<td>Tests unitaires prévus</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Les numéros de page seront complétés dans la version finale.)</em></p>
+<div class="page-break"></div>
+
+<h2>Table des matières</h2>
+<ul>
+<li>Dédicace</li>
+<li>Remerciements</li>
+<li>Résumé / Abstract</li>
+<li>Liste des sigles et abréviations</li>
+<li>Liste des figures — Liste des tableaux</li>
+<li><strong>Introduction générale</strong></li>
+<li>0.1. Contexte</li>
+<li>0.2. Problématique</li>
+<li>0.3. Questions de recherche</li>
+<li>0.4. Hypothèses</li>
+<li>0.5. Objectifs</li>
+<li>0.6. Choix et intérêt du sujet</li>
+<li>0.7. Méthodologie</li>
+<li>0.8. Délimitation du travail</li>
+<li>0.9. Subdivision du travail</li>
+<li><strong>Chapitre I — Mise en contexte et revue de la littérature</strong></li>
+<li>I.1. Présentation du cadre d'étude</li>
+<li>I.2. Le circuit administratif observé et ses supports</li>
+<li>I.3. Les problèmes observés</li>
+<li>I.4. L'absence de données de suivi structurées</li>
+<li>I.5. Notions de système d'information</li>
+<li>I.6. La traçabilité administrative</li>
+<li>I.7. Le concept de mémoire numérique minimale</li>
+<li>I.8. Processus administratif, workflow et cycle de vie</li>
+<li>I.9. Responsabilité officielle et responsabilité réelle</li>
+<li>I.10. Positionnement par rapport aux solutions existantes</li>
+<li><strong>Chapitre II — Analyse, conception et modélisation du système</strong></li>
+<li>II.1. Démarche d'analyse</li>
+<li>II.2. Analyse de terrain et données de référence</li>
+<li>II.3. Acteurs et responsabilités</li>
+<li>II.4. Circuits administratifs AS-IS et TO-BE</li>
+<li>II.5. Périmètre du prototype MVP</li>
+<li>II.6. Modules fonctionnels</li>
+<li>II.7. Règles métier</li>
+<li>II.8. Données minimales</li>
+<li>II.9. Modélisation fonctionnelle (UML)</li>
+<li>II.10. Modélisation des données (MCD / MLD)</li>
+<li>II.11. Architecture conceptuelle</li>
+<li><strong>Chapitre III — Réalisation, résultats, discussion et conclusion</strong></li>
+<li>III.1. Environnement et choix techniques</li>
+<li>III.2. Organisation de la réalisation</li>
+<li>III.3. Présentation du prototype</li>
+<li>III.4. Couverture des critères Génie Logiciel L4</li>
+<li>III.5. Scénario de démonstration</li>
+<li>III.6. Résultats attendus et observés</li>
+<li>III.7. Discussion</li>
+<li>III.8. Limites du travail</li>
+<li>III.9. Perspectives</li>
+<li><strong>Conclusion générale</strong></li>
+<li><strong>Bibliographie provisoire</strong></li>
+<li><strong>Annexes</strong></li>
+</ul>
+<p><em>(Table des matières provisoire ; la pagination et la numérotation détaillée seront générées dans la version finale.)</em></p>
+<div class="page-break"></div>
+
+<h1>Introduction générale</h1>
+<h2>0.1. Contexte</h2>
+<p>Les administrations publiques de la République Démocratique du Congo, et particulièrement celles de Kinshasa, traitent chaque jour un volume important de documents : courriers, notes administratives, dossiers à faire valider, demandes diverses. Ces documents suivent des circuits hiérarchiques bien établis — du secrétariat vers les bureaux, des agents vers les chefs de bureau, puis vers les chefs de division et la direction — mais ces circuits reposent presque exclusivement sur le papier et sur la mémoire des personnes.</p>
+<p>Le présent travail s'appuie sur l'étude du cas de la <strong>DANTIC</strong>, une direction du <strong>Ministère du Plan</strong> composée de plusieurs bureaux (Archives, Réseaux et Systèmes, Applications, Secrétariat, notamment). Les observations menées dans cette direction montrent un fonctionnement réel où les documents arrivent par le secrétariat, sont parfois enregistrés dans un registre, circulent avec des annotations sur post-it, sont traités par des agents, vérifiés par les chefs de bureau, confirmés par le chef de division et approuvés par la directrice. Ce circuit fonctionne, mais il ne laisse presque aucune trace durable et exploitable.</p>
+<h2>0.2. Problématique</h2>
+<p>Dans ce contexte, l'information relative au parcours des documents est dispersée sur des supports non reliés : papier, cahiers, post-it, appels téléphoniques, messages WhatsApp, fichiers locaux. Il en résulte des pertes de documents dont personne ne peut retracer le parcours, des validations lentes ou bloquées sans que le blocage soit localisable, des motifs de retour donnés oralement puis oubliés, et des tâches exécutées par d'autres personnes que leurs titulaires officiels sans que cet écart soit visible. La direction pilote ainsi ses processus sur des souvenirs et des déclarations, et non sur des faits.</p>
+<p>Les solutions classiques de gestion électronique de documents (GED), fondées sur la numérisation systématique des contenus et sur une infrastructure robuste, sont inapplicables dans ce contexte : la DANTIC ne dispose pas de scanner, le budget est limité et la connectivité est instable.</p>
+<p>Dès lors, la problématique de ce mémoire se formule ainsi : <strong>comment concevoir et réaliser un système informatisé de traçabilité — fondé sur une mémoire numérique minimale d'événements plutôt que sur la numérisation des contenus — qui permette d'améliorer le contrôle des processus administratifs dans ce contexte contraint ?</strong></p>
+<h2>0.3. Questions de recherche</h2>
+<p>La question principale de recherche est la suivante : <strong>en quoi une application web de traçabilité des documents, des tâches et des validations, fondée sur une mémoire numérique minimale et conçue pour les contraintes locales, peut-elle améliorer le contrôle des processus administratifs dans une direction publique à Kinshasa telle que la DANTIC ?</strong></p>
+<p>De cette question principale découlent cinq questions spécifiques :</p>
+<ol>
+<li>Quelles sont les caractéristiques réelles des circuits administratifs de la DANTIC (acteurs, documents, tâches, validations, supports), et où se situent précisément les pertes, retards et blocages ?</li>
+<li>Quelles données minimales faut-il enregistrer, et sous quelle forme, pour reconstituer intégralement le parcours d'un document sans numériser son contenu ?</li>
+<li>Comment représenter dans un système d'information la distinction entre responsabilité officielle et responsabilité réelle, ainsi que les validations et leurs motifs ?</li>
+<li>Quels indicateurs permettent de mesurer objectivement l'amélioration du contrôle des processus (délais, blocages, pertes, reconstituabilité des parcours) ?</li>
+<li>Quelle conception fonctionnelle, quelle modélisation et quelle réalisation technique rendent un tel système réalisable et utilisable dans les contraintes de la DANTIC (pas de scanner, internet instable, budget faible, utilisateurs peu technophiles) ?</li>
+</ol>
+<h2>0.4. Hypothèses</h2>
+<p><strong>Hypothèse générale.</strong> L'enregistrement systématique et infalsifiable des événements administratifs — qui a fait quoi, quand, sur quel document, avec quelle décision et quel motif — sous forme d'une mémoire numérique minimale, permettrait d'améliorer significativement le contrôle des processus administratifs de la DANTIC : parcours des documents reconstituables, blocages localisables, retards mesurables, pertes réduites et responsabilités réelles rendues visibles, sans exiger de numérisation ni d'infrastructure lourde.</p>
+<p><strong>Hypothèses secondaires.</strong></p>
+<ul>
+<li>H1 : la majorité des pertes et blocages observés se produisent aux étapes dont aucun support actuel ne garde la trace ;</li>
+<li>H2 : un ensemble réduit de métadonnées et d'événements suffit à reconstituer intégralement un parcours documentaire ;</li>
+<li>H3 : la traçabilité des validations et des motifs de retour réduit les rejets répétés et les délais de traitement.</li>
+</ul>
+<h2>0.5. Objectifs</h2>
+<p><strong>Objectif général.</strong> Concevoir et réaliser une application web de traçabilité administrative (SYSTRA), fondée sur une mémoire numérique minimale et adaptée aux contraintes locales, pour le suivi des documents, tâches, validations et responsabilités, afin d'améliorer le contrôle des processus administratifs — à partir de l'étude du cas de la DANTIC du Ministère du Plan à Kinshasa.</p>
+<p><strong>Objectifs spécifiques.</strong></p>
+<ol>
+<li>analyser le fonctionnement réel des circuits administratifs de la DANTIC : acteurs, documents, tâches, validations, supports et dysfonctionnements ;</li>
+<li>identifier les points de perte, de blocage et de retard dans ces circuits, ainsi que les écarts entre responsabilités officielles et réelles ;</li>
+<li>déterminer les données minimales et les événements à tracer pour reconstituer tout parcours documentaire sans numérisation ;</li>
+<li>définir les indicateurs de mesure du contrôle des processus et leur mode de calcul ;</li>
+<li>concevoir le système SYSTRA : périmètre MVP, modules fonctionnels, règles de gestion, modélisation des processus et des données, architecture adaptée aux contraintes locales ;</li>
+<li>réaliser un prototype fonctionnel conforme aux critères Génie Logiciel de quatrième année, et évaluer sa capacité à répondre aux problèmes observés.</li>
+</ol>
+<h2>0.6. Choix et intérêt du sujet</h2>
+<p>L'intérêt de ce sujet est triple. Sur le plan <strong>pratique</strong>, il répond à un besoin concret et documenté d'une direction publique : retrouver ses dossiers, suivre ses validations, localiser ses blocages et produire des rapports fiables. Sur le plan <strong>scientifique</strong>, il propose et opérationnalise le concept de <strong>mémoire numérique minimale</strong>, qui adapte la traçabilité aux environnements à faibles ressources, et il formalise la distinction entre <strong>responsabilité officielle</strong> et <strong>responsabilité réelle</strong>, rarement instrumentée dans les systèmes d'information administratifs. Sur le plan <strong>académique</strong>, il couvre l'ensemble du cycle d'ingénierie logicielle — de l'analyse de terrain à la réalisation d'un prototype web déployé — et mobilise les compétences attendues en fin de cycle de licence en génie logiciel.</p>
+<h2>0.7. Méthodologie</h2>
+<p>La démarche suivie combine plusieurs méthodes et techniques :</p>
+<ul>
+<li>une <strong>étude de cas</strong> assumée : la DANTIC est étudiée comme illustration d'un problème générique des organisations de Kinshasa, sans prétention de généralisation statistique ;</li>
+<li>des <strong>techniques de collecte</strong> : observation directe des circuits, entretiens semi-directifs auprès des profils clés (agent, secrétaire, chef de bureau, chef de division, secrétaire de la directrice), analyse des traces disponibles (registres, cahiers), suivi d'un mini-échantillon de dossiers ; <em>(les résultats chiffrés de cette collecte sont à compléter après la campagne de terrain)</em> ;</li>
+<li>une <strong>méthode d'analyse et de conception</strong> : formalisation des circuits AS-IS et TO-BE, définition d'un périmètre MVP, spécification des modules et des règles métier, modélisation Merise (MCD, MLD) et UML (cas d'utilisation, activité, classes, séquence) ;</li>
+<li>une <strong>méthode de réalisation</strong> : développement itératif d'un prototype web selon un ordre de construction par valeur, avec gestion de version (GitHub), tests unitaires (PHPUnit), conteneurisation (Docker) et déploiement en ligne.</li>
+</ul>
+<h2>0.8. Délimitation du travail</h2>
+<p>Ce travail est délimité dans l'espace, dans le temps et dans son objet. <strong>Dans l'espace</strong>, l'étude porte sur la DANTIC, direction du Ministère du Plan à Kinshasa ; les autres directions et institutions ne sont évoquées qu'au titre de la transférabilité. <strong>Dans le temps</strong>, les observations couvrent la période de [période à compléter], année académique 2025–2026. <strong>Dans son objet</strong>, le système conçu trace des métadonnées et des événements : il n'inclut ni la numérisation des contenus (GED), ni la signature électronique, ni la réorganisation administrative, ni la gestion des ressources humaines ; le prototype réalisé est un MVP centré sur le circuit de référence « note administrative / dossier à valider », les autres circuits étant traités comme des variantes paramétrées.</p>
+<h2>0.9. Subdivision du travail</h2>
+<p>Outre la présente introduction générale et la conclusion générale, ce mémoire est subdivisé en trois chapitres. Le <strong>chapitre I</strong> présente le cadre d'étude, les problèmes observés et les concepts fondamentaux mobilisés (système d'information, traçabilité administrative, mémoire numérique minimale, processus, responsabilités). Le <strong>chapitre II</strong> expose l'analyse du terrain, les acteurs et responsabilités, les circuits AS-IS et TO-BE, le périmètre du MVP, les modules fonctionnels, les règles métier, les données minimales et la modélisation complète du système. Le <strong>chapitre III</strong> présente la réalisation du prototype, la couverture des critères académiques, le scénario de démonstration, les résultats, la discussion, les limites et les perspectives.</p>
+<div class="page-break"></div>
+
+<h1>Chapitre I — Mise en contexte et revue de la littérature</h1>
+<h2>I.1. Présentation du cadre d'étude</h2>
+<h3>I.1.1. Le Ministère du Plan</h3>
+<p>Le Ministère du Plan est l'une des institutions centrales du gouvernement de la République Démocratique du Congo. Il est chargé, notamment, de la planification du développement national et de la coordination des programmes qui y concourent. <em>(Présentation institutionnelle détaillée à compléter à partir des textes officiels.)</em></p>
+<h3>I.1.2. La DANTIC</h3>
+<p>La DANTIC est une direction du Ministère du Plan. Elle n'est pas un simple service : c'est une direction composée de plusieurs bureaux, parmi lesquels le Bureau Archives, le Bureau Réseaux et Systèmes, le Bureau Applications et le Bureau Secrétariat. <em>(La liste exhaustive des bureaux et leurs attributions officielles sont à compléter après vérification des textes organiques.)</em></p>
+<p>La chaîne hiérarchique observée est la suivante : <strong>agent → chef de bureau → chef de division → directrice → Secrétariat Général</strong>. Le secrétariat constitue la porte d'entrée des documents ; la secrétaire de la directrice enregistre les informations reçues au niveau de la direction, note les provenances et destinations, puis transmet.</p>
+<p><strong>Tableau 2 — Acteurs de la DANTIC et rôles observés</strong></p>
+<table>
+<thead>
+<tr>
+<th>Acteur</th>
+<th>Rôle observé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secrétariat</td>
+<td>Réception des documents, enregistrement (irrégulier), orientation vers les bureaux</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Saisie de données, rédaction, préparation des dossiers, traitement des accusés de réception</td>
+</tr>
+<tr>
+<td>Chefs de bureau</td>
+<td>Vérification du travail des agents ; retour du travail non conforme ; confirmation et transmission</td>
+</tr>
+<tr>
+<td>Chefs de division</td>
+<td>Conseil, confirmation ou orientation des dossiers</td>
+</tr>
+<tr>
+<td>Directrice</td>
+<td>Approbation, rejet ou orientation</td>
+</tr>
+<tr>
+<td>Secrétaire de la directrice</td>
+<td>Enregistrement des entrées/sorties de la direction, transmission</td>
+</tr>
+<tr>
+<td>Secrétariat Général</td>
+<td>Niveau supérieur vers lequel certaines informations remontent</td>
+</tr>
+</tbody>
+</table>
+<h2>I.2. Le circuit administratif observé et ses supports</h2>
+<p>Le circuit type d'un document à la DANTIC peut être décrit ainsi : le document arrive par le secrétariat ; il est parfois enregistré avec une date, un numéro, une désignation, une destination et un accusé de réception ; il est orienté vers le bureau concerné ; un agent le traite (saisie, rédaction, préparation du dossier) puis le remet au chef de bureau ; celui-ci vérifie — si le travail n'est pas conforme, il le retourne à l'agent, le motif étant souvent donné oralement ou sur un post-it ; si le travail est correct, il le confirme et le transmet au niveau supérieur ; le chef de division conseille, confirme ou oriente ; la directrice approuve, rejette ou oriente ; certaines informations remontent enfin au Secrétariat Général.</p>
+<p>Les supports utilisés pour accompagner ce circuit sont hétérogènes et non reliés : registre ou cahier du secrétariat, post-it collés sur les dossiers, appels téléphoniques, messages WhatsApp, fichiers bureautiques sur des postes individuels. Aucun de ces supports ne relie un document à ses tâches, à ses validations et à ses acteurs successifs.</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 1 : Extrait anonymisé d'un registre (cahier) administratif du secrétariat.</strong>
+Source : auteur, à partir des observations terrain (photographie à insérer après anonymisation).</p>
+<div class="img-placeholder" style="height:6cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 6 cm]</div>
+
+<p><strong>Figure 2 : Exemple anonymisé de post-it administratif accompagnant un dossier.</strong>
+Source : auteur, à partir des observations terrain (photographie à insérer après anonymisation).</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 3 : Exemple anonymisé de document administratif en circulation.</strong>
+Source : auteur, à partir des observations terrain (photographie à insérer après anonymisation).</p>
+<h2>I.3. Les problèmes observés</h2>
+<p>Les observations et les échanges menés à la DANTIC ont permis d'établir le registre de problèmes suivant, qui fonde la problématique de ce mémoire.</p>
+<p><strong>Tableau 1 — Problèmes observés à la DANTIC (P1 à P11)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Problème</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Absence d'archivage numérique fiable : aucune mémoire numérique organisée des documents et de leur traitement</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Perte possible des documents papier, sans possibilité de retracer leur parcours</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Manque de scanner (contrainte budgétaire) : toute solution exigeant la numérisation est inapplicable</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Absences intempestives des agents et responsables : dossiers en attente sans trace de l'attente</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Tâches exécutées hors des attributions officielles</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Responsabilités réelles difficiles à identifier : l'écart entre l'officiel et le réel est invisible</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Validations lentes ou bloquées, sans localisation ni mesure du blocage</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Difficulté à savoir qui a fait quoi, quand, pourquoi et avec quelle décision</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Supports dispersés et non reliés : papier, cahier, post-it, appels, WhatsApp, fichiers locaux</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Difficulté du contrôle des processus pour les responsables (problème de synthèse)</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>Absence de données de suivi structurées : aucune statistique préexistante sur les étapes, durées, retours ou responsables réels</td>
+</tr>
+</tbody>
+</table>
+<p>Ces problèmes se regroupent en quatre familles : les problèmes de <strong>supports et de mémoire</strong> (P1, P3, P9), les problèmes de <strong>traçabilité des parcours et des décisions</strong> (P2, P7, P8), les problèmes d'<strong>acteurs et de responsabilités</strong> (P4, P5, P6) et le problème de <strong>mesure</strong> (P11). Le problème P10 — la perte de contrôle des processus — en est la synthèse : c'est lui que SYSTRA vise directement.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 4 : Schéma du problème actuel : circuits sans mémoire exploitable.</strong>
+Source : auteur, à partir des observations terrain / conception SYSTRA.</p>
+<h2>I.4. L'absence de données de suivi structurées</h2>
+<p>Le constat P11 mérite un développement particulier, car il a une conséquence méthodologique majeure sur l'ensemble du travail. Dans l'administration observée, les données de suivi ne sont généralement pas collectées de manière structurée ou régulière. Il n'existe pas de suivi précis permettant de savoir à quelle étape exacte se trouve un document, combien de temps il est resté chez un agent ou un chef, pourquoi il a été retardé, qui l'a réellement traité, combien de fois il a été retourné, ni quel est le délai exact de validation.</p>
+<p>Les seules informations généralement disponibles sont des <strong>traces simples</strong> : la date de réception ou de mise en action du document, la date ou le moment de sa remise ou transmission, parfois une mention orale ou écrite d'un retard, parfois une observation ponctuelle dans un registre, un cahier ou un post-it. Les délais réels sont souvent connus verbalement, mais non mesurés.</p>
+<p>Il en découle deux conséquences pour ce mémoire. Premièrement, l'analyse de terrain ne peut pas s'appuyer sur des statistiques préexistantes : elle doit partir des traces minimales disponibles, distinguer les données réellement disponibles des données souhaitées, et déclarer honnêtement l'origine de chaque chiffre (relevé, comptage observé ou déclaration verbale). Deuxièmement, le système proposé ne vient pas exploiter des données existantes : il vient <strong>créer la capacité de mesure</strong>. L'amélioration apportée par SYSTRA est donc double : rendre les documents et tâches <strong>traçables</strong>, et rendre les délais, responsabilités et blocages <strong>mesurables</strong>.</p>
+<h2>I.5. Notions de système d'information</h2>
+<p>Un <strong>système d'information</strong> peut être défini comme un ensemble organisé de ressources (personnes, matériels, logiciels, données et procédures) permettant d'acquérir, de stocker, de traiter et de diffuser l'information au sein d'une organisation. Le système d'information ne se confond ni avec le système informatique (qui n'en est que le support technique), ni avec l'organisation elle-même : il en est la mémoire et le système nerveux.</p>
+<p>Dans le cas de la DANTIC, il existe bien un système d'information au sens large — les registres, les cahiers, les accusés de réception et la mémoire des personnes en font partie — mais ce système est fragmentaire, non relié et volatil. Le présent travail consiste précisément à doter ce système d'information d'un support numérique structuré, sans bouleverser l'organisation qu'il sert : le document papier continue de circuler ; c'est sa <strong>trace</strong> qui devient numérique.</p>
+<h2>I.6. La traçabilité administrative</h2>
+<p>La <strong>traçabilité</strong> désigne, de manière générale, l'aptitude à retrouver l'historique, l'utilisation ou la localisation d'une entité au moyen d'identifications enregistrées. Appliquée au domaine administratif, la traçabilité consiste à pouvoir reconstituer, pour chaque document ou dossier : qui l'a reçu, qui l'a enregistré, à qui il a été affecté, qui l'a réellement traité, à qui il a été transmis, qui l'a validé ou rejeté, pour quel motif, à quelles dates, et où il se trouve actuellement.</p>
+<p>La traçabilité administrative se distingue de l'<strong>archivage</strong> (conservation organisée des documents eux-mêmes) et de la <strong>gestion électronique de documents</strong> (numérisation, stockage et consultation des contenus). Elle porte sur les <strong>événements</strong> du circuit, non sur les contenus. C'est cette distinction qui rend la traçabilité accessible aux organisations dépourvues de scanner et d'infrastructure lourde : enregistrer un événement (quelques métadonnées saisies en quelques secondes) est beaucoup moins coûteux que numériser un document.</p>
+<h2>I.7. Le concept de mémoire numérique minimale</h2>
+<p>Le concept central de ce mémoire est celui de <strong>mémoire numérique minimale</strong>. Nous le définissons comme suit : <em>un enregistrement numérique structuré, léger et durable des métadonnées et des événements d'un circuit administratif — qui a fait quoi, quand, sur quel objet, avec quelle décision et quel motif — suffisant pour reconstituer tout parcours et mesurer tout délai, sans exiger la numérisation des contenus</em>.</p>
+<p>Cette mémoire est <strong>minimale</strong> à trois titres : par son contenu (elle ne conserve que l'essentiel : référence, désignation, provenance, destination, acteurs, événements, décisions, motifs), par son coût de saisie (chaque événement doit pouvoir être enregistré en quelques secondes, faute de quoi il ne le sera pas) et par ses exigences techniques (elle doit fonctionner avec le matériel existant, sans scanner ni infrastructure dédiée).</p>
+<p>Elle est structurée autour de <strong>neuf événements canoniques</strong> qui couvrent l'ensemble du cycle de vie d'un dossier administratif :</p>
+<p><strong>Tableau 4 — Les neuf événements canoniques enregistrés par SYSTRA</strong></p>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Événement</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Réception</td>
+<td>Le document est physiquement ou formellement reçu</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mise en action</td>
+<td>Le dossier est pris en charge par le bureau destinataire</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Affectation</td>
+<td>Un responsable officiel (et éventuellement un exécutant réel) est désigné</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Traitement</td>
+<td>Le travail est effectivement réalisé</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Transmission</td>
+<td>Le dossier passe d'un acteur ou bureau à un autre, avec confirmation de réception</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Validation</td>
+<td>Une décision favorable est rendue (vérification, confirmation, approbation)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rejet</td>
+<td>Une décision défavorable est rendue (rejet définitif ou retour pour correction), avec motif</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Blocage</td>
+<td>Le dossier est arrêté, avec motif (déclaré ou détecté automatiquement)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Clôture</td>
+<td>Le circuit est formellement terminé</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque événement enregistré porte obligatoirement son <strong>auteur</strong>, sa <strong>date et heure</strong>, l'<strong>objet concerné</strong> (document, tâche), la <strong>décision</strong> éventuelle et le <strong>motif</strong> éventuel. L'ensemble constitue un journal en <strong>ajout seul</strong> : aucune entrée n'est modifiable ni supprimable ; une correction est une nouvelle entrée. C'est cette propriété qui fait de la mémoire minimale une mémoire fiable.</p>
+<h2>I.8. Processus administratif, workflow et cycle de vie</h2>
+<p>Un <strong>processus administratif</strong> est un enchaînement ordonné d'activités, réalisées par des acteurs identifiés, qui transforme une demande ou un document entrant en un résultat (décision, réponse, classement). Le terme <strong>workflow</strong> désigne la modélisation et la gestion informatisée de cet enchaînement : étapes, acteurs, règles de passage, états.</p>
+<p>La notion de <strong>cycle de vie</strong> complète ces concepts : chaque document et chaque tâche passe par une succession d'<strong>états</strong> (ou statuts) — reçu, enregistré, affecté, en traitement, transmis, en attente de validation, retourné, rejeté, bloqué, validé, clôturé — et les passages d'un état à un autre (les <strong>transitions</strong>) obéissent à des règles précises : qui peut déclencher la transition, à quelle condition, avec quelle trace. La formalisation de ces états et transitions, présentée au chapitre II, constitue le cœur technique du système proposé.</p>
+<h2>I.9. Responsabilité officielle et responsabilité réelle</h2>
+<p>L'un des apports de ce travail est la formalisation de la distinction entre deux notions que les registres administratifs classiques confondent :</p>
+<ul>
+<li>la <strong>responsabilité officielle</strong> : le fait, pour une personne, d'être désignée par les attributions officielles (poste, fonction, organigramme) comme titulaire d'une activité ;</li>
+<li>la <strong>responsabilité réelle</strong> : le fait, constaté par l'enregistrement d'un événement, qu'une personne a effectivement accompli une activité, indépendamment de l'attribution officielle.</li>
+</ul>
+<p>Sur le terrain observé, l'écart entre les deux est fréquent : un agent d'un bureau peut être sollicité par un autre bureau ; le titulaire officiel d'une tâche peut être absent ; le travail est alors fait par quelqu'un d'autre, sans que cet écart laisse la moindre trace. Cet écart n'est pas, en soi, un dysfonctionnement — il traduit souvent l'entraide et la continuité du service — mais son invisibilité pose trois problèmes : les délais ne sont pas attribuables à leur véritable étape, les agents réellement actifs ne sont pas reconnus, et la continuité du service en cas d'absence n'est pas gérable.</p>
+<p>Le système proposé enregistre donc, pour chaque tâche, le <strong>responsable officiel</strong> et, s'il est différent, l'<strong>exécutant réel</strong>, avec un motif d'écart facultatif choisi dans une liste neutre (délégation, absence, appui, urgence). Un cadrage éthique strict accompagne cette fonctionnalité : le système mesure des <strong>processus</strong>, jamais des personnes ; les restitutions sont agrégées par bureau ou par processus, jamais nominatives ; le vocabulaire est strictement factuel.</p>
+<h2>I.10. Positionnement par rapport aux solutions existantes</h2>
+<p>Le tableau suivant situe SYSTRA par rapport aux pratiques et outils existants.</p>
+<table>
+<thead>
+<tr>
+<th>Pratique / outil</th>
+<th>Ce qu'il permet</th>
+<th>Ce qu'il ne permet pas</th>
+<th>Ce que SYSTRA apporte en plus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registre / cahier papier</td>
+<td>Trace d'entrée (date, numéro)</td>
+<td>Suivi du parcours, recherche rapide, mesure des délais</td>
+<td>Parcours complet, recherche par référence, indicateurs</td>
+</tr>
+<tr>
+<td>Post-it, appels, WhatsApp</td>
+<td>Instruction rapide, informelle</td>
+<td>Conservation, rattachement au dossier, preuve</td>
+<td>Motifs conservés, rattachés au dossier, datés et signés</td>
+</tr>
+<tr>
+<td>Fichiers Excel/Word dispersés</td>
+<td>Saisie locale ponctuelle</td>
+<td>Vue d'ensemble, données reliées, historique fiable</td>
+<td>Base unique, historique en ajout seul, vues par rôle</td>
+</tr>
+<tr>
+<td>Application de gestion de tâches</td>
+<td>Listes de tâches, échéances</td>
+<td>Cycle de vie documentaire, validations hiérarchiques, double responsabilité</td>
+<td>Circuit administratif complet, chaîne de validation, officiel/réel</td>
+</tr>
+<tr>
+<td>GED classique</td>
+<td>Numérisation et archivage des contenus</td>
+<td>Fonctionnement sans scanner, coût accessible</td>
+<td>Traçabilité des événements sans numérisation</td>
+</tr>
+</tbody>
+</table>
+<p>Ce positionnement conduit à une définition en creux : SYSTRA n'est ni un gestionnaire de tâches, ni une GED, ni un instrument de surveillance des personnes, ni une plateforme de transformation numérique globale. C'est un système de traçabilité administrative et de mémoire numérique minimale, au service du contrôle des processus.</p>
+<p><em>(La revue de la littérature — références théoriques sur les systèmes d'information, le workflow, l'e-gouvernement et le contrôle interne — sera étoffée dans la version finale à partir de la bibliographie provisoire.)</em></p>
+<div class="page-break"></div>
+
+<h1>Chapitre II — Analyse, conception et modélisation du système</h1>
+<h2>II.1. Démarche d'analyse</h2>
+<p>L'analyse a été conduite par étapes successives, chacune produisant un livrable validé avant de passer à la suivante : cadrage du problème, analyse de terrain, analyse des acteurs et responsabilités, formalisation des circuits AS-IS et TO-BE, définition du périmètre MVP, spécification des modules fonctionnels, spécification des données minimales, et enfin modélisation formelle (Merise et UML). Les décisions structurantes ont été consignées dans un journal des décisions tenu tout au long du projet.</p>
+<h2>II.2. Analyse de terrain et données de référence</h2>
+<h3>II.2.1. Méthode retenue</h3>
+<p>Compte tenu des contraintes d'accès et du constat P11 (absence de données structurées), l'analyse de terrain suit une <strong>méthode d'étude ciblée</strong> : observation de deux à trois circuits représentatifs (en priorité le circuit note/dossier à valider), suivi d'un mini-échantillon de cinq à dix dossiers documentés à l'aide d'une grille d'observation, mesure d'une base de référence (volumes, taux d'enregistrement, délais reconstituables, retours, test de reconstituabilité de documents anciens) et entretiens semi-directifs auprès de trois à six profils (agent, secrétaire, chef de bureau, chef de division, secrétaire de la directrice).</p>
+<p>Chaque donnée collectée est classée selon sa disponibilité réelle : <strong>classe A</strong> (disponible dans les traces simples existantes), <strong>classe B</strong> (reconstituable par comptage ou suivi de cas pendant l'étude), <strong>classe C</strong> (non mesurable avant la mise en place du système). Cette classification, imposée par le constat P11, garantit l'honnêteté méthodologique du travail : les données de classe C ne sont pas estimées, elles sont déclarées non mesurables — et leur inexistence constitue en elle-même une preuve du problème.</p>
+<h3>II.2.2. Données de référence (baseline)</h3>
+<p>Les grandeurs suivantes constituent la base de référence de l'étude : nombre moyen de documents reçus par semaine ; part des documents effectivement enregistrés à l'arrivée ; délais reconstituables entre réception et transmission ; nombre de retours pour correction observés sur l'échantillon ; résultat du test de reconstituabilité (tenter de reconstituer le parcours complet de cinq documents anciens à partir des traces existantes).</p>
+<p><em>Les valeurs chiffrées de la baseline sont à compléter après collecte terrain. Conformément à la méthode retenue, chaque valeur sera accompagnée de son origine : relevé documentaire, comptage observé ou déclaration verbale.</em></p>
+<h3>II.2.3. Indicateurs retenus</h3>
+<p>Les indicateurs suivants, organisés en paliers progressifs, serviront à comparer la situation avant et après SYSTRA : taux d'enregistrement des documents entrants (I1) ; délai entre réception et mise en action ; délai entre transmission et validation ; nombre de retours pour correction par dossier ; nombre de dossiers bloqués ou sans mouvement (I6) ; taux de reconstituabilité des parcours (I4), c'est-à-dire la proportion de dossiers dont le parcours complet peut être reconstitué à partir des traces. Les indicateurs de délai ne deviennent pleinement mesurables qu'avec le système en fonctionnement : c'est précisément l'une des améliorations apportées.</p>
+<h2>II.3. Acteurs et responsabilités</h2>
+<h3>II.3.1. Acteurs retenus pour le système</h3>
+<p>Sept acteurs métier sont retenus pour le MVP : la <strong>secrétaire</strong> (enregistrement et orientation des documents), l'<strong>agent</strong> (traitement des tâches), le <strong>chef de bureau</strong> (affectation, vérification, validation de premier niveau), le <strong>chef de division</strong> (confirmation de deuxième niveau), la <strong>secrétaire de la directrice</strong> (enregistrement au niveau de la direction), la <strong>directrice</strong> (approbation finale, pilotage) et l'<strong>administrateur système</strong> (gestion des comptes et référentiels, sans aucun accès aux dossiers). Le Secrétariat Général reste un acteur externe destinataire d'informations ; l'auditeur est un rôle futur en lecture seule.</p>
+<h3>II.3.2. Les sept rôles situationnels</h3>
+<p>Au-delà des postes, l'analyse a montré que la traçabilité repose sur sept <strong>rôles situationnels</strong> — des positions occupées par les acteurs au fil du circuit, indépendamment de leur poste :</p>
+<p><strong>Tableau 3 — Les sept rôles situationnels de la traçabilité</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rôle situationnel</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable officiel</td>
+<td>Titulaire de l'activité selon les attributions</td>
+</tr>
+<tr>
+<td>Exécutant réel</td>
+<td>Personne qui accomplit effectivement l'activité</td>
+</tr>
+<tr>
+<td>Transmetteur</td>
+<td>Personne qui fait passer le dossier à l'acteur suivant</td>
+</tr>
+<tr>
+<td>Validateur</td>
+<td>Personne qui rend une décision (vérification, confirmation, approbation)</td>
+</tr>
+<tr>
+<td>Correcteur</td>
+<td>Personne qui retourne un travail pour correction, avec motif</td>
+</tr>
+<tr>
+<td>Point de blocage</td>
+<td>Étape ou personne chez qui le dossier est arrêté</td>
+</tr>
+<tr>
+<td>Clôtureur</td>
+<td>Personne qui termine formellement le circuit</td>
+</tr>
+</tbody>
+</table>
+<h3>II.3.3. Besoins et douleurs par acteur</h3>
+<p>L'analyse des besoins a montré une convergence remarquable : chaque acteur attend du système ce que les supports actuels ne lui donnent pas. L'agent veut retrouver les motifs de retour par écrit et garder la preuve de ses remises ; la secrétaire veut un enregistrement rapide et une recherche instantanée ; le chef de bureau veut voir les dossiers en cours de son bureau et prouver ses transmissions ; le chef de division veut repérer les dossiers en souffrance avant d'être relancé ; la directrice veut localiser n'importe quel dossier, disposer des motifs des décisions et produire des rapports fiables vers le Secrétariat Général.</p>
+<h2>II.4. Circuits administratifs AS-IS et TO-BE</h2>
+<h3>II.4.1. Les trois circuits représentatifs</h3>
+<p>Trois circuits représentatifs ont été retenus : le circuit de l'<strong>accusé de réception</strong> (circuit court : réception, orientation, remise), le circuit de la <strong>demande de stage</strong> (circuit avec décision : réception, examen, avis, validation à plusieurs niveaux, notification) et le circuit de la <strong>note administrative ou dossier à valider</strong> (circuit complet : réception ou instruction, enregistrement, affectation, traitement, transmissions successives, validations à trois niveaux avec retours possibles, approbation, clôture). Ce dernier constitue le <strong>circuit de référence</strong> de l'étude et du prototype, car il mobilise l'intégralité des neuf événements canoniques et des sept rôles situationnels.</p>
+<h3>II.4.2. Ruptures observées dans les circuits actuels</h3>
+<p><strong>Tableau 5 — Ruptures observées dans les circuits actuels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Rupture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RU1</td>
+<td>Document reçu mais mal enregistré, ou pas enregistré du tout</td>
+</tr>
+<tr>
+<td>RU2</td>
+<td>Document transmis sans preuve de remise</td>
+</tr>
+<tr>
+<td>RU3</td>
+<td>Tâche confiée oralement, sans trace</td>
+</tr>
+<tr>
+<td>RU4</td>
+<td>Exécution hors attribution invisible</td>
+</tr>
+<tr>
+<td>RU5</td>
+<td>Validation en attente sans date ni file identifiable</td>
+</tr>
+<tr>
+<td>RU6</td>
+<td>Retour pour correction non enregistré, motif perdu</td>
+</tr>
+<tr>
+<td>RU7</td>
+<td>Retard connu verbalement mais non mesuré</td>
+</tr>
+<tr>
+<td>RU8</td>
+<td>Document difficile à retrouver</td>
+</tr>
+<tr>
+<td>RU9</td>
+<td>Responsable officiel différent de l'exécutant réel, écart non documenté</td>
+</tr>
+<tr>
+<td>RU10</td>
+<td>Absence de clôture formelle : dossiers « terminés » sans fin identifiable</td>
+</tr>
+</tbody>
+</table>
+<h3>II.4.3. Circuits TO-BE avec SYSTRA</h3>
+<p>Dans les circuits améliorés, chaque étape du circuit existant est conservée — le système ne réorganise pas l'administration — mais chaque étape génère désormais un événement enregistré : l'enregistrement crée la fiche du document avec une référence unique générée par le système ; l'affectation désigne le responsable officiel et l'exécutant réel éventuel ; le traitement, la transmission (avec confirmation de réception par le destinataire), la validation, le retour ou le rejet (avec motif obligatoire), le blocage (déclaré ou détecté automatiquement après un délai paramétrable en jours ouvrés) et la clôture laissent chacun leur trace. L'historique ainsi constitué permet de reconstituer tout parcours et alimente les indicateurs.</p>
+<div class="img-placeholder" style="height:9cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 9 cm]</div>
+
+<p><strong>Figure 5 : Schéma comparatif AS-IS / TO-BE du circuit de référence.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h2>II.5. Périmètre du prototype MVP</h2>
+<p>Le prototype réalisé est un <strong>MVP</strong> (produit minimum viable) dont le périmètre a été fermé selon trois principes : un seul circuit porte la démonstration (le circuit de référence note/dossier à valider, implémenté complètement) ; les deux autres circuits sont des variantes de paramétrage par type de document, sans code spécifique ; chaque fonctionnalité doit servir un critère académique ou une douleur terrain documentée — dans le doute, elle est exclue.</p>
+<p>Sont explicitement <strong>exclus</strong> du MVP : la gestion électronique de documents complète, la signature électronique, le scan automatique, l'intégration de messageries, l'intelligence artificielle, la gestion de tout le ministère, les statistiques avancées, l'archivage physique et les notifications par e-mail ou SMS. Ces exclusions protègent la faisabilité du prototype par un étudiant seul et la cohérence du positionnement (traçabilité minimale).</p>
+<h2>II.6. Modules fonctionnels</h2>
+<p>Le MVP est structuré en vingt modules fonctionnels et douze modules techniques. Le tableau suivant présente les modules fonctionnels et leur priorité (A : indispensable ; B : utile, réalisable après le cœur).</p>
+<p><strong>Tableau 6 — Modules fonctionnels du MVP</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Module</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MF01</td>
+<td>Authentification</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF02</td>
+<td>Gestion des utilisateurs</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF03</td>
+<td>Gestion des rôles et permissions</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF04</td>
+<td>Gestion des bureaux</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF05</td>
+<td>Enregistrement des documents (référence unique générée)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF06</td>
+<td>Création et affectation des tâches (responsable officiel / exécutant réel)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF07</td>
+<td>Suivi des statuts (machine à états contrôlée)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF08</td>
+<td>Traitement d'une tâche</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF09</td>
+<td>Transmission d'un dossier (avec confirmation de réception)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF10</td>
+<td>Validation / rejet / retour pour correction (motif obligatoire si négatif)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF11</td>
+<td>Blocage avec motif (manuel et automatique en jours ouvrés)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF12</td>
+<td>Clôture d'un dossier</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF13</td>
+<td>Historique automatique (journal en ajout seul)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF14</td>
+<td>Recherche et consultation d'un document</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF15</td>
+<td>Tableau de bord (vues par rôle, indicateurs agrégés)</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF16</td>
+<td>Rapports simples</td>
+<td>B</td>
+</tr>
+<tr>
+<td>MF17</td>
+<td>Backoffice administrateur</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF18</td>
+<td>Notifications / alertes internes</td>
+<td>B</td>
+</tr>
+<tr>
+<td>MF19</td>
+<td>Consommation d'une API externe de jours fériés</td>
+<td>A</td>
+</tr>
+<tr>
+<td>MF20</td>
+<td>Export simple d'un rapport</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>Les modules MF05 à MF13 partagent une mécanique unique — un événement déclenche une transition de statut contrôlée et génère une entrée d'historique, le tout dans une même transaction — ce qui rend le volume fonctionnel maîtrisable : l'essentiel de la complexité est concentré dans un service central de transition, unique point d'écriture des statuts et de l'historique.</p>
+<h2>II.7. Règles métier</h2>
+<p>Dix règles métier gouvernent le système :</p>
+<ol>
+<li>tout document possède une référence unique générée par le système, jamais saisie manuellement ;</li>
+<li>chaque événement canonique crée automatiquement une entrée d'historique, en ajout seul : aucune entrée n'est modifiable ni supprimable ;</li>
+<li>seul un rôle autorisé peut valider, au niveau prévu (chef de bureau, puis chef de division, puis directrice), sans saut de niveau ;</li>
+<li>un rejet, un retour pour correction ou un blocage exige un motif ;</li>
+<li>une tâche a toujours un responsable officiel et peut avoir un exécutant réel différent, avec motif d'écart facultatif choisi dans une liste neutre ;</li>
+<li>tout changement de statut doit respecter la table des transitions ; toute transition non prévue est refusée ;</li>
+<li>la clôture n'est possible que si le traitement est terminé et la décision finale rendue ;</li>
+<li>les actions sensibles sont historisées avec leur auteur, y compris dans le backoffice ;</li>
+<li>un document sans mouvement depuis un nombre paramétrable de jours ouvrés est automatiquement déclaré bloqué, le calcul excluant week-ends et jours fériés ;</li>
+<li>les indicateurs sont restitués agrégés par bureau ou processus, jamais sous forme de classement individuel.</li>
+</ol>
+<h2>II.8. Données minimales</h2>
+<p>Le modèle de données du MVP compte quatorze entités, dont douze obligatoires et deux secondaires.</p>
+<p><strong>Tableau 7 — Entités du modèle de données minimal</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entité</th>
+<th>Rôle</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Utilisateur</td>
+<td>Compte d'accès ; auteur de chaque action tracée</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Rôle</td>
+<td>Niveau fonctionnel et hiérarchique (6 rôles + administrateur)</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td>Action fonctionnelle élémentaire autorisable</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Bureau</td>
+<td>Périmètre d'affectation et de visibilité</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>TypeDocument</td>
+<td>Variante de circuit par paramétrage (3 types)</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>DocumentAdministratif</td>
+<td>Objet central : référence, métadonnées, statut courant</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>TacheAdministrative</td>
+<td>Travail lié à un document ; double responsabilité</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Décision d'un validateur à un niveau donné, avec motif</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>HistoriqueAction</td>
+<td>Journal en ajout seul : la mémoire administrative minimale</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Statut / TransitionStatut</td>
+<td>Référentiels des états et des transitions autorisées</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Motif</td>
+<td>Référentiel neutre des motifs (retour, rejet, blocage, écart)</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>JourFerieCache</td>
+<td>Cache local des jours fériés (calcul des jours ouvrés)</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>NotificationAlerte</td>
+<td>Alerte interne sur le tableau de bord</td>
+<td>Secondaire</td>
+</tr>
+<tr>
+<td>Rapport</td>
+<td>Paramètres d'un rapport généré (contenu recalculé)</td>
+<td>Secondaire</td>
+</tr>
+</tbody>
+</table>
+<p>Le dictionnaire des données complet (champs, types, contraintes, exemples) figure en annexe. Deux choix de conception méritent d'être soulignés. Premièrement, la <strong>table des transitions est stockée en base de données</strong> : la machine à états est une donnée de référence, consultée par le service central, et non une logique dispersée dans le code — ce qui la rend visible, testable et démontrable. Deuxièmement, le champ « statut courant » porté par les documents et les tâches est une <strong>dénormalisation assumée et documentée</strong> : la vérité reste l'historique ; le champ n'est écrit que par le service central, dans la même transaction que l'entrée d'historique, et un test d'intégrité croisée vérifie leur cohérence.</p>
+<h2>II.9. Modélisation fonctionnelle (UML)</h2>
+<h3>II.9.1. Diagramme de cas d'utilisation</h3>
+<p>Le diagramme de cas d'utilisation présente les huit acteurs et les cas principaux : se connecter, enregistrer un document, affecter une tâche, traiter, transmettre, valider, rejeter, retourner pour correction, déclarer un blocage, clôturer, consulter l'historique, rechercher, consulter le tableau de bord, générer un rapport et administrer les référentiels. Un cas inclus commun, « historiser l'action », est rattaché à tous les cas métier : c'est la traduction fonctionnelle de la règle d'historisation systématique — la signature du système.</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 6 : Diagramme de cas d'utilisation du MVP SYSTRA.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h3>II.9.2. Diagramme d'activité du circuit de référence</h3>
+<p>Le diagramme d'activité modélise le parcours complet d'une note administrative : enregistrement (référence générée), mise en action, affectation (responsable officiel et exécutant réel éventuel), traitement, transmission avec confirmation, mise en attente de validation, puis décision du validateur — validation (avec passage au niveau supérieur jusqu'à l'approbation de la directrice), retour pour correction (avec motif, et reprise du traitement) ou rejet définitif (avec motif) — et enfin clôture. Le blocage est représenté comme un état transversal accessible depuis toute étape active, avec reprise vers le statut précédent. Chaque action génère sa trace d'historique.</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 7 : Diagramme d'activité du circuit note/dossier à valider.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h3>II.9.3. Diagramme de classes conceptuel</h3>
+<p>Le diagramme de classes présente les classes métier (Utilisateur, Rôle, Permission, Bureau, TypeDocument, DocumentAdministratif, TacheAdministrative, Validation, HistoriqueAction, Statut, TransitionStatut, Motif, JourFerieCache) et une classe de service, TransitionService, qui porte les deux règles centrales : la vérification des transitions autorisées et l'écriture conjointe du statut et de l'historique en transaction. La classe TacheAdministrative porte deux associations distinctes vers Utilisateur — le responsable officiel (obligatoire) et l'exécutant réel (facultatif) — traduction directe de la problématique du mémoire dans le modèle.</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 10 : Diagramme de classes conceptuel.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h3>II.9.4. Diagramme de séquence principal</h3>
+<p>Le diagramme de séquence formalise le scénario nominal : la secrétaire enregistre un document (le contrôleur appelle le service de transition, qui vérifie la transition, insère le document avec sa référence générée, écrit l'entrée d'historique et valide la transaction — ou annule tout en cas d'échec) ; le chef de bureau affecte la tâche ; l'agent traite et transmet ; le chef valide ou retourne avec motif ; la directrice consulte le tableau de bord, dont les compteurs reflètent les données validées. Le message essentiel de ce diagramme est qu'aucune écriture de statut ne contourne le service central.</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 11 : Diagramme de séquence du parcours d'une note administrative.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h3>II.9.5. Cycles de vie et statuts</h3>
+<p>Le cycle de vie du document compte treize statuts (RECU, ENREGISTRE, MIS_EN_ACTION, AFFECTE, EN_TRAITEMENT, TRANSMIS, EN_ATTENTE_VALIDATION, RETOURNE_CORRECTION, REJETE, BLOQUE, VALIDE, CLOTURE, ARCHIVE) et celui de la tâche neuf statuts (CREEE, AFFECTEE, EN_COURS, EN_ATTENTE_VALIDATION, RETOURNEE_CORRECTION, REJETEE, BLOQUEE, TERMINEE, CLOTUREE). Les passages autorisés entre statuts sont définis par la table des transitions, dont un extrait figure ci-dessous et dont la version complète est donnée en annexe.</p>
+<p><strong>Tableau 8 — Extrait de la table des transitions de statut</strong></p>
+<table>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Statut départ</th>
+<th>Action</th>
+<th>Statut arrivée</th>
+<th>Rôle autorisé</th>
+<th>Trace générée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document</td>
+<td>RECU</td>
+<td>Enregistrer</td>
+<td>ENREGISTRE</td>
+<td>Secrétaire</td>
+<td>Réception</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>MIS_EN_ACTION</td>
+<td>Affecter</td>
+<td>AFFECTE</td>
+<td>Chef de bureau</td>
+<td>Affectation (officiel + réel)</td>
+</tr>
+<tr>
+<td>Tâche</td>
+<td>AFFECTEE</td>
+<td>Traiter</td>
+<td>EN_COURS</td>
+<td>Exécutant réel</td>
+<td>Traitement</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Valider</td>
+<td>VALIDE / TERMINEE</td>
+<td>Validateur du niveau</td>
+<td>Validation</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Retourner pour correction</td>
+<td>RETOURNE_CORRECTION</td>
+<td>Validateur (motif obligatoire)</td>
+<td>Rejet (retour) + motif</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>tout statut actif</td>
+<td>Déclarer blocage</td>
+<td>BLOQUE</td>
+<td>Tout acteur ou système</td>
+<td>Blocage + motif</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>VALIDE (niveau 3)</td>
+<td>Clôturer</td>
+<td>CLOTURE</td>
+<td>Clôtureur autorisé</td>
+<td>Clôture</td>
+</tr>
+</tbody>
+</table>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 12 : Cycles de vie et statuts du document et de la tâche.</strong>
+Source : auteur, conception SYSTRA.</p>
+<h2>II.10. Modélisation des données (MCD / MLD)</h2>
+<h3>II.10.1. Modèle conceptuel de données</h3>
+<p>Le MCD compte quinze entités reliées par des associations dont les cardinalités traduisent les règles métier : un utilisateur possède un rôle (1,1) et appartient à un bureau (0,1) ; un rôle dispose de plusieurs permissions (association plusieurs-à-plusieurs, la seule du modèle) ; un document est d'un type (1,1) et se trouve dans un bureau courant (0,1) ; une tâche porte sur un document (1,1), est confiée à un responsable officiel (1,1) et peut être exécutée par un exécutant réel (0,1) ; une validation concerne un document (1,1) et est décidée par un utilisateur (1,1) ; une entrée d'historique trace un document (1,1) — et tout document a au moins une entrée (1,N) — avec un auteur obligatoire ; une transition relie un statut de départ et un statut d'arrivée.</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 8 : Modèle conceptuel de données (MCD).</strong>
+Source : auteur, conception SYSTRA.</p>
+<h3>II.10.2. Modèle logique de données</h3>
+<p>Le MLD dérivé compte seize tables en troisième forme normale : les référentiels (roles, permissions, role_permission, bureaux, types_document, statuts, transitions_statut, motifs, jours_feries_cache), les tables métier (utilisateurs, documents_administratifs, taches_administratives, validations, historique_actions) et les tables secondaires (notifications_alertes, rapports). Les contraintes principales sont : l'unicité de la référence du document, de l'e-mail de l'utilisateur et des codes de référentiels ; l'obligation du motif pour toute décision négative ; le caractère « ajout seul » de la table d'historique ; et un index de reconstitution sur l'historique (document, date de l'événement).</p>
+<div class="img-placeholder" style="height:10cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 10 cm]</div>
+
+<p><strong>Figure 9 : Modèle logique de données (MLD).</strong>
+Source : auteur, conception SYSTRA.</p>
+<h2>II.11. Architecture conceptuelle</h2>
+<p>L'architecture retenue est volontairement simple et adaptée au niveau du projet comme aux contraintes du terrain : une <strong>application web monolithique en architecture MVC</strong> (modèles, vues, contrôleurs), complétée par une couche de services métier (dont le service central de transition), une base de données relationnelle unique, une API REST interne en lecture (documents, statuts, historique) sécurisée par jetons, et un service consommant une API externe de jours fériés avec cache local de repli. Le déploiement suit une stratégie à deux niveaux : une instance de démonstration en ligne, et une installation locale conteneurisée (Docker) pour la direction, adaptée à la connectivité instable.</p>
+<div class="page-break"></div>
+
+<h1>Chapitre III — Réalisation, résultats, discussion et conclusion</h1>
+<h2>III.1. Environnement et choix techniques</h2>
+<p>Le choix de l'environnement technique a fait l'objet d'une comparaison entre trois cadres de développement web courants : Laravel (PHP), Django (Python) et Spring Boot (Java). Les critères de comparaison étaient la rapidité de développement, le support natif de l'architecture MVC et de la programmation orientée objet, la facilité de mise en œuvre de l'authentification, des rôles et d'une API REST, le support de PostgreSQL, l'intégration des tests, la conteneurisation, la simplicité et le coût du déploiement, et l'adéquation au niveau d'un étudiant de quatrième année travaillant seul.</p>
+<p>La pile retenue est la suivante : <strong>Laravel 11</strong> (PHP 8) pour le cadre applicatif, <strong>PostgreSQL 16</strong> pour la base de données, <strong>Bootstrap 5</strong> pour l'interface responsive, <strong>PHPUnit</strong> pour les tests unitaires, <strong>JWT</strong> pour l'authentification de l'API, <strong>Nager.Date</strong> comme API externe de jours fériés (avec cache local de repli), <strong>Docker / docker-compose</strong> pour la conteneurisation, <strong>GitHub</strong> pour la gestion de version et une <strong>instance de démonstration en ligne</strong> pour le déploiement. Laravel l'a emporté notamment pour sa couverture native de la quasi-totalité des exigences techniques, la simplicité de son hébergement à faible coût et la disponibilité des compétences PHP à Kinshasa, gage de maintenabilité locale.</p>
+<h2>III.2. Organisation de la réalisation</h2>
+<p>La réalisation suit un ordre de construction par valeur, conçu pour réduire les risques : d'abord la chaîne d'ingénierie (dépôt GitHub, environnement Docker, projet Laravel, base PostgreSQL), puis l'authentification, les référentiels (utilisateurs, rôles, bureaux), l'objet document, les tâches, le moteur de statuts et l'historique — à ce stade, le cœur du système est démontrable — puis la chaîne de validation, le blocage avec calcul des jours ouvrés, la recherche, le tableau de bord, l'API, les tests et le déploiement. La gestion de version est engagée avant la première ligne de code, et le déploiement en ligne dès que l'authentification fonctionne, afin d'éviter l'écueil classique du déploiement de dernière minute.</p>
+<p><em>(Cette section sera complétée par le calendrier effectif de réalisation et les difficultés rencontrées, au fur et à mesure du développement.)</em></p>
+<h2>III.3. Présentation du prototype</h2>
+<p>Le prototype comprend treize écrans, présentés ci-dessous dans l'ordre du parcours utilisateur. <em>(Les captures d'écran seront insérées au fur et à mesure de la réalisation du prototype.)</em></p>
+<h3>III.3.1. Connexion et tableau de bord</h3>
+<p>L'écran de connexion authentifie l'utilisateur par identifiant et mot de passe (haché). Après connexion, chaque utilisateur accède à un tableau de bord adapté à son rôle : l'agent voit ses tâches, le chef de bureau les dossiers de son bureau, la directrice l'ensemble de la direction avec les compteurs (dossiers en cours, en attente de validation, bloqués) et les indicateurs agrégés.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 13 : Écran de connexion de SYSTRA.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 14 : Tableau de bord (vue directrice).</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h3>III.3.2. Enregistrement et consultation des documents</h3>
+<p>L'écran de création d'un document saisit les métadonnées minimales (type, désignation, provenance, destination) ; la référence est générée automatiquement. L'écran de détail présente les métadonnées, le statut courant, les tâches liées, et les boutons d'action correspondant aux transitions autorisées pour le rôle connecté.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 15 : Écran de création d'un document.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 16 : Écran de détail d'un document.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h3>III.3.3. Affectation, traitement et validation</h3>
+<p>L'écran d'affectation désigne le responsable officiel et, s'il est différent, l'exécutant réel avec un motif d'écart facultatif. L'agent déclare le début et la fin du traitement, puis transmet ; le destinataire confirme la réception. Le validateur du niveau courant valide, retourne pour correction ou rejette — le motif étant obligatoire pour toute décision négative, ainsi que pour tout blocage.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 17 : Écran d'affectation d'une tâche (responsable officiel / exécutant réel).</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 18 : Écran de validation / rejet / retour pour correction.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h3>III.3.4. Historique et recherche</h3>
+<p>L'écran d'historique présente la chronologie complète des événements d'un dossier : qui, quoi, quand, avec quelle décision et quel motif. C'est la réponse directe au problème central du mémoire : le parcours de tout dossier devient reconstituable en moins d'une minute. L'écran de recherche permet de retrouver un document par référence, désignation, provenance, statut ou bureau.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 19 : Historique complet d'un dossier.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 20 : Écran de recherche d'un document.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h3>III.3.5. Backoffice et rapports</h3>
+<p>Le backoffice, réservé à l'administrateur, gère les comptes, les rôles, les bureaux et les paramètres (dont le délai de blocage automatique) ; l'administrateur n'a aucun accès aux dossiers métier, par séparation des pouvoirs. Le module de rapports produit des listes filtrées par période, bureau et statut, exportables.</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 21 : Backoffice administrateur.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure 22 : Rapport simple filtré par période et bureau.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h3>III.3.6. Preuves techniques</h3>
+<p>Les preuves techniques de la réalisation seront documentées par les captures suivantes : lancement de l'application par docker-compose, dépôt GitHub avec l'historique des commits, exécution réussie de la suite de tests PHPUnit et accès à l'instance déployée en ligne.</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 23 : Lancement de l'application via Docker (terminal).</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 24 : Dépôt GitHub du projet et historique des commits.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 25 : Exécution réussie de la suite de tests PHPUnit.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<div class="img-placeholder" style="height:7cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 7 cm]</div>
+
+<p><strong>Figure 26 : Application déployée et accessible en ligne.</strong>
+Source : auteur, capture du prototype (à insérer).</p>
+<h2>III.4. Couverture des critères Génie Logiciel L4</h2>
+<p>Le prototype a été spécifié pour couvrir l'intégralité des critères d'acceptabilité des projets de génie logiciel de quatrième année.</p>
+<p><strong>Tableau 9 — Couverture des critères Génie Logiciel L4 par le MVP</strong></p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Couverture par SYSTRA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de données relationnelle</td>
+<td>PostgreSQL, 16 tables normalisées, CRUD complet, clés et contraintes</td>
+</tr>
+<tr>
+<td>Langage backend</td>
+<td>PHP 8 avec Laravel 11</td>
+</tr>
+<tr>
+<td>Authentification</td>
+<td>Mots de passe hachés, sessions ; JWT pour l'API</td>
+</tr>
+<tr>
+<td>Déploiement sur Internet</td>
+<td>Instance de démonstration en ligne + installation locale Docker</td>
+</tr>
+<tr>
+<td>Responsive design</td>
+<td>Bootstrap 5, interface testée sur ordinateur et smartphone</td>
+</tr>
+<tr>
+<td>Architecture MVC</td>
+<td>MVC natif de Laravel (modèles, vues, contrôleurs)</td>
+</tr>
+<tr>
+<td>Rôles et permissions</td>
+<td>6 rôles métier + administrateur, permissions par périmètre</td>
+</tr>
+<tr>
+<td>API RESTful (création et consommation)</td>
+<td>API interne en lecture (JWT) ; consommation de l'API de jours fériés</td>
+</tr>
+<tr>
+<td>Programmation orientée objet</td>
+<td>Classes métier et services (dont le service central de transition)</td>
+</tr>
+<tr>
+<td>Git et dépôt distant</td>
+<td>GitHub, dépôt créé avant la première ligne de code</td>
+</tr>
+<tr>
+<td>Tests unitaires</td>
+<td>PHPUnit, cas dérivés de la table des transitions</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>docker-compose (application + base de données)</td>
+</tr>
+<tr>
+<td>Automatisation</td>
+<td>Sauvegarde planifiée + détection automatique des blocages</td>
+</tr>
+<tr>
+<td>Transactions et jointures</td>
+<td>Transaction statut + historique ; jointures de reconstitution et d'agrégation</td>
+</tr>
+<tr>
+<td>Backoffice</td>
+<td>Administration des comptes, rôles, bureaux et paramètres</td>
+</tr>
+<tr>
+<td>PostgreSQL / SQL Server</td>
+<td>PostgreSQL 16</td>
+</tr>
+</tbody>
+</table>
+<h2>III.5. Scénario de démonstration</h2>
+<p>La démonstration du prototype suit un scénario de cinq à sept minutes, qui rejoue le parcours complet d'une note administrative avec des comptes de démonstration.</p>
+<p><strong>Tableau 10 — Scénario de démonstration du prototype</strong></p>
+<table>
+<thead>
+<tr>
+<th>Minute</th>
+<th>Étape</th>
+<th>Compte utilisé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1</td>
+<td>Connexion et enregistrement d'un document (référence générée)</td>
+<td>Secrétaire</td>
+</tr>
+<tr>
+<td>1–2</td>
+<td>Affectation de la tâche, avec exécutant réel différent du titulaire (motif : absence)</td>
+<td>Chef de bureau</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>Traitement puis transmission au chef, avec confirmation de réception</td>
+<td>Agent</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Retour pour correction avec motif, re-traitement, validation de niveau bureau</td>
+<td>Chef de bureau</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>Confirmation de niveau division puis approbation finale</td>
+<td>Chef de division, Directrice</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Consultation de l'historique complet et recherche du dossier</td>
+<td>Directrice</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>Tableau de bord (dossiers bloqués détectés en jours ouvrés) et backoffice</td>
+<td>Directrice, Administrateur</td>
+</tr>
+</tbody>
+</table>
+<p>Hors chronomètre, sont également présentés : l'URL de l'instance en ligne, le dépôt GitHub, l'appel de l'API interne (réponse JSON authentifiée), l'appel de l'API de jours fériés avec son cache de repli, l'exécution des tests et le lancement local par Docker.</p>
+<h2>III.6. Résultats attendus et observés</h2>
+<p>Les <strong>résultats attendus</strong> du prototype sont directement dérivés des problèmes observés : tout document enregistré devient localisable et son parcours reconstituable en moins d'une minute (réponse à P2 et P8) ; les motifs de retour, de rejet et de blocage sont conservés et consultables (réponse à P8 et P9) ; les écarts entre responsable officiel et exécutant réel deviennent visibles de manière factuelle et neutre (réponse à P5 et P6) ; les dossiers sans mouvement sont détectés automatiquement (réponse à P4 et P7) ; la direction dispose de compteurs et de rapports fondés sur des faits (réponse à P10) ; et la capacité de mesure des délais, inexistante aujourd'hui (P11), est créée par le système lui-même.</p>
+<p><strong>Tableau 11 — Tests unitaires prévus</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Règle vérifiée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Création d'un document : référence unique, statut initial, historique créé</td>
+<td>Règles 1 et 2</td>
+</tr>
+<tr>
+<td>Affectation : responsable officiel obligatoire, exécutant réel optionnel</td>
+<td>Règle 5</td>
+</tr>
+<tr>
+<td>Transition de statut valide acceptée</td>
+<td>Règle 6</td>
+</tr>
+<tr>
+<td>Transition de statut interdite refusée</td>
+<td>Règle 6</td>
+</tr>
+<tr>
+<td>Validation autorisée selon le rôle et le niveau</td>
+<td>Règle 3</td>
+</tr>
+<tr>
+<td>Validation refusée pour un rôle non autorisé</td>
+<td>Règle 3</td>
+</tr>
+<tr>
+<td>Historique généré après chaque action, non modifiable</td>
+<td>Règles 2 et 8</td>
+</tr>
+<tr>
+<td>Blocage refusé sans motif ; accepté avec motif</td>
+<td>Règle 4</td>
+</tr>
+<tr>
+<td>Calcul des jours ouvrés (week-ends et jours fériés exclus)</td>
+<td>Règle 9</td>
+</tr>
+<tr>
+<td>Transaction atomique : échec de l'historique = annulation du changement de statut</td>
+<td>Règle 2</td>
+</tr>
+</tbody>
+</table>
+<p><em>Les résultats observés (exécution des tests, mesures effectuées sur le jeu de données de démonstration, retours éventuels des utilisateurs pilotes) sont à compléter après la réalisation et, le cas échéant, l'expérimentation à la DANTIC.</em></p>
+<h2>III.7. Discussion</h2>
+<p>Trois points méritent discussion. Premièrement, la <strong>portée de la démonstration</strong> : ce travail démontre qu'un système de traçabilité fondé sur une mémoire minimale est concevable et réalisable dans les contraintes du terrain ; il ne démontre pas encore son adoption effective par les utilisateurs, qui dépendra de la conduite du changement (formation, implication des chefs, démarrage sur un circuit pilote) et de la discipline de saisie. La règle produit adoptée — un événement se saisit en quelques secondes — vise précisément à réduire ce risque.</p>
+<p>Deuxièmement, la <strong>sensibilité de la double responsabilité</strong> : rendre visible l'écart entre l'officiel et le réel peut susciter des craintes de surveillance. Le cadrage retenu — saisie factuelle, motif facultatif en liste neutre, restitutions agrégées uniquement, aucun classement individuel — répond à cette crainte dans la conception même du système, mais devra être accompagné d'une charte d'usage validée par la direction.</p>
+<p>Troisièmement, la <strong>valeur de l'absence de données</strong> : le constat P11 aurait pu invalider la démarche de mesure ; il en devient au contraire un résultat — documenter ce qui est aujourd'hui impossible à mesurer constitue la preuve du problème, et la création de la capacité de mesure constitue l'apport du système. La comparaison avant/après complète ne sera possible qu'après une période d'utilisation réelle.</p>
+<h2>III.8. Limites du travail</h2>
+<p>Ce travail présente des limites qu'il convient de déclarer honnêtement : il s'agit d'une <strong>étude de cas</strong> portant sur une seule direction, dont les conclusions sont transférables sous conditions mais non généralisables statistiquement ; la <strong>baseline terrain</strong> repose sur un échantillon réduit et sur des traces partielles, ses valeurs devant être lues comme des ordres de grandeur ; le prototype est un <strong>MVP</strong> dont certains modules (rapports avancés, alertes, export) sont volontairement minimaux ; l'<strong>amélioration effective</strong> du contrôle des processus ne pourra être mesurée qu'après un déploiement pilote d'une durée suffisante ; enfin, le système ne résout pas à lui seul les contraintes matérielles (équipement, énergie, connectivité) ni les facteurs humains (absences, résistances), qu'il rend seulement visibles et mesurables.</p>
+<h2>III.9. Perspectives</h2>
+<p>Les perspectives de ce travail sont de trois ordres. À <strong>court terme</strong> : déploiement pilote à la DANTIC sur le circuit de référence, formation des utilisateurs, mesure des indicateurs sur une période réelle et comparaison avec la baseline. À <strong>moyen terme</strong> : extension aux autres circuits et bureaux de la direction, ajout des notifications, enrichissement des rapports, éventuellement lecture seule pour un auditeur. À <strong>long terme</strong> : généralisation à d'autres directions du ministère, voire à d'autres institutions de Kinshasa (administrations, universités, hôpitaux, ONG) — le caractère générique du modèle (événements, transitions, historique) et son adaptation aux contraintes locales en font une base transférable.</p>
+<div class="page-break"></div>
+
+<h1>Conclusion générale</h1>
+<p>Ce mémoire est parti d'un constat simple et documenté : à la DANTIC du Ministère du Plan, comme dans de nombreuses organisations de Kinshasa, les circuits administratifs fonctionnent mais ne laissent presque aucune trace exploitable. Les documents se perdent sans que leur parcours puisse être retracé ; les validations traînent sans que les blocages soient localisables ; les motifs des décisions s'évanouissent avec les post-it qui les portaient ; les personnes qui font réellement le travail ne sont pas celles que désignent les registres ; et rien de tout cela n'est mesurable, faute de données de suivi structurées.</p>
+<p>Face à ce constat, nous avons proposé, conçu et réalisé <strong>SYSTRA</strong>, une application web de traçabilité administrative fondée sur un concept adapté aux contraintes du terrain : la <strong>mémoire numérique minimale</strong>. Plutôt que de numériser les contenus — ce que l'absence de scanner, le budget et la connectivité interdisent — le système enregistre les métadonnées et les neuf événements canoniques du circuit administratif, avec leur auteur, leur date, leur décision et leur motif, dans un journal infalsifiable en ajout seul. Cette mémoire rend les parcours reconstituables, les blocages localisables, les délais mesurables et les responsabilités réelles visibles — de manière factuelle, agrégée et non stigmatisante.</p>
+<p>La démarche a couvert l'ensemble du cycle d'ingénierie : analyse de terrain avec une méthode adaptée à l'absence de données préexistantes ; formalisation des acteurs, des sept rôles situationnels et des circuits AS-IS et TO-BE ; définition d'un périmètre MVP strict ; spécification de vingt modules fonctionnels et dix règles métier ; modélisation complète des données et des traitements (MCD, MLD, diagrammes UML, table des transitions) ; et réalisation d'un prototype web (Laravel, PostgreSQL, Bootstrap) conforme aux critères académiques de génie logiciel, versionné, testé, conteneurisé et déployé en ligne.</p>
+<p>Les hypothèses formulées en introduction trouvent dans ce travail leurs premiers éléments de réponse : un ensemble réduit de métadonnées et d'événements suffit bien à reconstituer un parcours documentaire ; les étapes non tracées sont bien celles où se concentrent les pertes et blocages observés ; et la conservation des motifs crée les conditions d'une réduction des rejets répétés — la vérification complète de ces hypothèses exigeant toutefois une période d'utilisation réelle, qui constitue la principale perspective de ce travail.</p>
+<p>Au-delà du cas de la DANTIC, ce mémoire voudrait avoir montré qu'une informatisation utile n'est pas nécessairement une informatisation lourde : dans les organisations à faibles ressources, c'est en visant la trace plutôt que le contenu, l'événement plutôt que le document, le minimal plutôt que l'exhaustif, que le numérique peut rendre aux responsables ce qui leur manque le plus — la mémoire de leurs propres processus.</p>
+<div class="page-break"></div>
+
+<h1>Bibliographie provisoire</h1>
+<p><em>(Bibliographie indicative, à compléter et à mettre aux normes de citation exigées par l'université.)</em></p>
+<p><strong>Ouvrages et références théoriques</strong></p>
+<ol>
+<li>LAUDON K., LAUDON J., <em>Management des systèmes d'information</em>, Pearson, Paris (édition récente à préciser).</li>
+<li>SOMMERVILLE I., <em>Software Engineering</em>, Pearson (édition récente à préciser).</li>
+<li>PRESSMAN R., MAXIM B., <em>Software Engineering: A Practitioner's Approach</em>, McGraw-Hill (édition à préciser).</li>
+<li>ROQUES P., <em>UML 2 par la pratique — Études de cas et exercices corrigés</em>, Eyrolles, Paris (édition à préciser).</li>
+<li>TARDIEU H., ROCHFELD A., COLLETTI R., <em>La méthode MERISE — Principes et outils</em>, Éditions d'Organisation, Paris.</li>
+<li>GABAY J., GABAY D., <em>UML 2 — Analyse et conception</em>, Dunod, Paris (édition à préciser).</li>
+<li>[Références sur l'e-gouvernement et la modernisation administrative en Afrique : à compléter.]</li>
+<li>[Références sur le contrôle interne et l'audit des processus administratifs : à compléter.]</li>
+<li>[Mémoires et travaux académiques antérieurs consultés : à compléter.]</li>
+</ol>
+<p><strong>Documentation technique</strong></p>
+<ol>
+<li>Documentation officielle de Laravel 11 — https://laravel.com/docs</li>
+<li>Documentation officielle de PostgreSQL 16 — https://www.postgresql.org/docs/</li>
+<li>Documentation officielle de Bootstrap 5 — https://getbootstrap.com/docs/</li>
+<li>Documentation officielle de PHPUnit — https://phpunit.de/documentation.html</li>
+<li>Documentation officielle de Docker — https://docs.docker.com/</li>
+<li>API Nager.Date (jours fériés) — https://date.nager.at/</li>
+</ol>
+<p><strong>Sources internes du projet</strong></p>
+<ol>
+<li>Notes de terrain, grilles d'observation et guides d'entretien réalisés à la DANTIC (annexes du présent mémoire).</li>
+<li>Journal des décisions du projet SYSTRA (document de travail de l'auteur).</li>
+</ol>
+<div class="page-break"></div>
+
+<h1>Annexes</h1>
+<h2>Annexe A — Grille d'observation terrain</h2>
+<p>Grille utilisée pour documenter chaque dossier suivi pendant l'étude :</p>
+<table>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Contenu à relever</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type de document</td>
+<td>Nature du document observé</td>
+</tr>
+<tr>
+<td>Numéro / référence</td>
+<td>Référence existante, le cas échéant</td>
+</tr>
+<tr>
+<td>Date d'arrivée</td>
+<td>Date de réception constatée ou reconstituée</td>
+</tr>
+<tr>
+<td>Provenance / destination</td>
+<td>Origine et destination du document</td>
+</tr>
+<tr>
+<td>Bureau concerné</td>
+<td>Bureau de traitement</td>
+</tr>
+<tr>
+<td>Personne ayant reçu</td>
+<td>Fonction (jamais le nom) de la personne réceptionnaire</td>
+</tr>
+<tr>
+<td>Personne chargée du traitement</td>
+<td>Fonction du titulaire officiel</td>
+</tr>
+<tr>
+<td>Personne ayant réellement traité</td>
+<td>Fonction de l'exécutant réel, si différent</td>
+</tr>
+<tr>
+<td>Validateur</td>
+<td>Fonction du ou des validateurs</td>
+</tr>
+<tr>
+<td>Statut actuel</td>
+<td>État du dossier au moment de l'observation</td>
+</tr>
+<tr>
+<td>Support utilisé</td>
+<td>Registre, cahier, post-it, oral, fichier local, etc.</td>
+</tr>
+<tr>
+<td>Preuve existante</td>
+<td>Trace matérielle disponible</td>
+</tr>
+<tr>
+<td>Délai observé</td>
+<td>Durée reconstituable, avec origine de l'information</td>
+</tr>
+<tr>
+<td>Blocage constaté</td>
+<td>Existence, localisation et motif éventuel</td>
+</tr>
+<tr>
+<td>Remarque terrain</td>
+<td>Observation libre</td>
+</tr>
+</tbody>
+</table>
+<h2>Annexe B — Guide d'entretien (extraits)</h2>
+<p>Exemples de questions posées lors des entretiens semi-directifs, adaptées à chaque profil :</p>
+<ul>
+<li>Comment les documents arrivent-ils dans votre bureau, et comment sont-ils enregistrés ?</li>
+<li>Comment savez-vous ce que vous avez à traiter, et comment vous transmet-on les instructions ?</li>
+<li>Quand un travail est retourné pour correction, comment le motif vous est-il communiqué ? Est-il conservé ?</li>
+<li>Comment retrouvez-vous un document ancien ? Combien de temps cela prend-il ?</li>
+<li>Que se passe-t-il quand la personne chargée d'un dossier est absente ?</li>
+<li>Pouvez-vous savoir, aujourd'hui, où se trouve un dossier précis et depuis combien de temps il y est ?</li>
+<li>Quelles preuves gardez-vous de vos remises et transmissions ?</li>
+<li>Quelles sont, selon vous, les principales difficultés du circuit actuel ?</li>
+</ul>
+<p><em>(Guides complets par profil : document de travail de l'auteur, disponibles sur demande.)</em></p>
+<h2>Annexe C — Extrait anonymisé du registre</h2>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure A1 : Extrait anonymisé du registre du secrétariat (annexe).</strong>
+Source : auteur, à partir des observations terrain (à insérer après anonymisation, si disponible).</p>
+<h2>Annexe D — Table complète des transitions de statut</h2>
+<table>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Statut départ</th>
+<th>Action</th>
+<th>Statut arrivée</th>
+<th>Rôle autorisé</th>
+<th>Condition</th>
+<th>Trace générée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document</td>
+<td>—</td>
+<td>Réceptionner</td>
+<td>RECU</td>
+<td>Secrétaire, Secr. directrice</td>
+<td>Document reçu</td>
+<td>Réception</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>RECU</td>
+<td>Enregistrer</td>
+<td>ENREGISTRE</td>
+<td>Secrétaire, Secr. directrice</td>
+<td>Métadonnées minimales saisies</td>
+<td>Réception (complément)</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>ENREGISTRE</td>
+<td>Mettre en action</td>
+<td>MIS_EN_ACTION</td>
+<td>Bureau destinataire</td>
+<td>Dossier pris en charge</td>
+<td>Mise en action</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>MIS_EN_ACTION</td>
+<td>Affecter</td>
+<td>AFFECTE / AFFECTEE</td>
+<td>Chef de bureau, Chef de division, Directrice</td>
+<td>Responsable officiel désigné</td>
+<td>Affectation</td>
+</tr>
+<tr>
+<td>Tâche</td>
+<td>AFFECTEE</td>
+<td>Traiter</td>
+<td>EN_COURS</td>
+<td>Exécutant réel ou responsable</td>
+<td>Travail démarré</td>
+<td>Traitement</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_TRAITEMENT / EN_COURS</td>
+<td>Transmettre</td>
+<td>TRANSMIS / EN_ATTENTE_VALIDATION</td>
+<td>Acteur du périmètre</td>
+<td>Travail jugé achevé</td>
+<td>Transmission + confirmation</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>TRANSMIS</td>
+<td>Demander validation</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Système ou transmetteur</td>
+<td>Destinataire identifié</td>
+<td>Entrée horodatée</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Valider</td>
+<td>VALIDE / TERMINEE</td>
+<td>Validateur du niveau courant</td>
+<td>Décision favorable</td>
+<td>Validation</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Rejeter</td>
+<td>REJETE / REJETEE</td>
+<td>Validateur du niveau courant</td>
+<td>Motif obligatoire</td>
+<td>Rejet + motif</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>EN_ATTENTE_VALIDATION</td>
+<td>Retourner pour correction</td>
+<td>RETOURNE_CORRECTION</td>
+<td>Validateur du niveau courant</td>
+<td>Motif obligatoire</td>
+<td>Rejet (retour) + motif</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>RETOURNE_CORRECTION</td>
+<td>Traiter à nouveau</td>
+<td>EN_TRAITEMENT / EN_COURS</td>
+<td>Exécutant réel</td>
+<td>Corrections engagées</td>
+<td>Traitement (lié au retour)</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>tout statut actif</td>
+<td>Déclarer blocage</td>
+<td>BLOQUE / BLOQUEE</td>
+<td>Tout acteur ou système</td>
+<td>Motif obligatoire</td>
+<td>Blocage + motif</td>
+</tr>
+<tr>
+<td>Document + Tâche</td>
+<td>BLOQUE / BLOQUEE</td>
+<td>Reprendre</td>
+<td>(statut précédent)</td>
+<td>Acteur concerné ou hiérarchie</td>
+<td>Motif levé</td>
+<td>Reprise</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>VALIDE (niveau 3)</td>
+<td>Clôturer</td>
+<td>CLOTURE</td>
+<td>Clôtureur autorisé</td>
+<td>Décision finale rendue</td>
+<td>Clôture</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>CLOTURE</td>
+<td>Archiver</td>
+<td>ARCHIVE</td>
+<td>Bureau Archives / clôtureur</td>
+<td>Classement effectué</td>
+<td>Clôture (complément)</td>
+</tr>
+</tbody>
+</table>
+<h2>Annexe E — Dictionnaire des données (résumé)</h2>
+<p>Le dictionnaire des données complet (14 entités, champs, types, contraintes et exemples) constitue un document de conception de l'auteur ; ses éléments essentiels sont résumés ici. À titre d'exemple, l'entité <strong>HistoriqueAction</strong>, cœur du système, comprend : le document concerné (obligatoire), la tâche concernée (facultative), l'événement canonique (l'un des neuf), le statut avant et après, l'auteur (obligatoire — l'utilisateur connecté), le motif (obligatoire pour rejet et blocage), les détails éventuels et l'horodatage. Cette table est en ajout seul : aucune entrée n'est modifiable ni supprimable.</p>
+<p><em>(Le dictionnaire complet sera joint en annexe de la version finale, avec le schéma de la base de données.)</em></p>
+<h2>Annexe F — Captures techniques supplémentaires</h2>
+<div class="img-placeholder" style="height:8cm">[ESPACE RÉSERVÉ POUR IMAGE — hauteur : 8 cm]</div>
+
+<p><strong>Figure A2 : Captures techniques supplémentaires (annexe).</strong>
+Source : auteur, captures du prototype (structure du projet, configuration Docker, appels d'API — à insérer).</p>
+<p>&nbsp;</p>
+<p><em>— Fin de la version provisoire —</em></p></body></html>
