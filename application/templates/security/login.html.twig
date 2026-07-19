@@ -1,0 +1,35 @@
+{% extends 'public_base.html.twig' %}
+{% block title %}Connexion — SYSTRA{% endblock %}
+{% block body %}
+<section class="login-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5">
+                <div class="card border-0 shadow-lg login-card">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="text-center mb-4">
+                            <img class="login-emblem" src="{{ asset('images/branding/embleme-systra.png') }}" alt="Emblème SYSTRA">
+                            <h1 class="h3 mt-3 mb-1">Connexion à SYSTRA</h1>
+                            <p class="text-secondary mb-0">Accès réservé au personnel autorisé</p>
+                        </div>
+                        {% if error %}<div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}
+                        <form method="post">
+                            <div class="mb-3">
+                                <label class="form-label" for="username">Adresse électronique</label>
+                                <input class="form-control form-control-lg" type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="password">Mot de passe</label>
+                                <input class="form-control form-control-lg" type="password" id="password" name="_password" autocomplete="current-password" required>
+                            </div>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                            <button class="btn btn-primary btn-lg w-100">Se connecter</button>
+                        </form>
+                        <p class="small text-secondary mt-4 mb-0">Les tentatives et les actions sensibles peuvent être journalisées à des fins de sécurité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

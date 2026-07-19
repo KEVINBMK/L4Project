@@ -1,0 +1,7 @@
+.git
+.env.local
+.env.*.local
+.phpunit.cache
+compose.override.yaml
+var
+vendor

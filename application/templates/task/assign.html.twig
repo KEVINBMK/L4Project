@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Affecter une tâche — SYSTRA{% endblock %}
+{% block body %}
+<div class="page-heading mb-4">
+    <span class="eyebrow">Affectation</span>
+    <h1 class="h2">Affecter une tâche</h1>
+    <p class="text-secondary">{{ document.reference }} — {{ document.designation }}</p>
+</div>
+<div class="card border-0 shadow-sm">
+<div class="card-body p-4">
+{{ form_start(form) }}
+<div class="row g-3">
+    <div class="col-12">{{ form_row(form.titre) }}</div>
+    <div class="col-12">{{ form_row(form.description) }}</div>
+    <div class="col-md-6">{{ form_row(form.responsableOfficiel) }}</div>
+    <div class="col-md-6">{{ form_row(form.executantReel) }}</div>
+    <div class="col-md-4">{{ form_row(form.motifEcart) }}</div>
+    <div class="col-md-4">{{ form_row(form.priorite) }}</div>
+    <div class="col-md-4">{{ form_row(form.echeance) }}</div>
+</div>
+<div class="d-flex justify-content-end gap-2 mt-4">
+    <a class="btn btn-outline-secondary" href="{{ path('app_documents_show',{publicId:document.publicId}) }}">Annuler</a>
+    <button class="btn btn-primary">Affecter</button>
+</div>
+{{ form_end(form) }}
+</div>
+</div>
+{% endblock %}

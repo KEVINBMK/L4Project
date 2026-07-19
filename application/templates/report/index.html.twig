@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+{% block title %}Rapports — SYSTRA{% endblock %}
+{% block body %}
+<div class="page-heading mb-4">
+    <span class="eyebrow">Analyse et restitution</span>
+    <h1 class="h2">Rapports</h1>
+    <p class="text-secondary mb-0">Consultez les indicateurs, filtrez les dossiers, puis exportez explicitement en PDF ou CSV.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="metric-card">
+            <span class="metric-label">Documents filtrés</span>
+            <strong class="metric-value text-primary">{{ total }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="metric-card">
+            <span class="metric-label">En validation</span>
+            <strong class="metric-value text-warning">{{ counts['EN_ATTENTE_VALIDATION']|default(0) }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="metric-card">
+            <span class="metric-label">Bloqués</span>
+            <strong class="metric-value text-danger">{{ counts['BLOQUE']|default(0) }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="metric-card">
+            <span class="metric-label">Clôturés</span>
+            <strong class="metric-value text-success">{{ counts['CLOTURE']|default(0) }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form class="row g-3" method="get" action="{{ path('app_rapport_index') }}">
+            <div class="col-md-3">
+                <label class="form-label" for="du">Période du</label>
+                <input class="form-control" type="date" id="du" name="du" value="{{ filters.du ? filters.du|date('Y-m-d') : '' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="au">au</label>
+                <input class="form-control" type="date" id="au" name="au" value="{{ filters.au ? filters.au|date('Y-m-d') : '' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="bureau">Bureau</label>
+                <select class="form-select" id="bureau" name="bureau">
+                    <option value="">Tous les bureaux</option>
+                    {% for bureau in bureaux %}
+                        <option value="{{ bureau.publicId }}" {{ filters.bureau == bureau.publicId ? 'selected' }}>{{ bureau.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="type">Type de document</label>
+                <select class="form-select" id="type" name="type">
+                    <option value="">Tous les types</option>
+                    {% for type in types %}
+                        <option value="{{ type.code }}" {{ filters.type == type.code ? 'selected' }}>{{ type.libelle }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="statut">Statut</label>
+                <select class="form-select" id="statut" name="statut">
+                    <option value="">Tous les statuts</option>
+                    {% for status in statuses %}
+                        <option value="{{ status.value }}" {{ filters.statut == status.value ? 'selected' }}>{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-9 d-flex align-items-end gap-2 flex-wrap">
+                <button class="btn btn-outline-primary" type="submit">Appliquer les filtres</button>
+                <a class="btn btn-outline-secondary" href="{{ path('app_rapport_index') }}">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-primary" href="{{ path('app_rapport_export_pdf', app.request.query.all) }}">Exporter en PDF</a>
+    <a class="btn btn-outline-primary" href="{{ path('app_rapport_export_csv', app.request.query.all) }}">Exporter en CSV</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white">
+        <h2 class="h5 mb-0">Aperçu des résultats</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Désignation</th>
+                    <th>Type</th>
+                    <th>Bureau</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for document in documents %}
+                <tr>
+                    <td><a href="{{ path('app_documents_show', {publicId: document.publicId}) }}">{{ document.reference }}</a></td>
+                    <td>{{ document.designation }}</td>
+                    <td>{{ document.typeDocument ? document.typeDocument.libelle : '—' }}</td>
+                    <td>{{ document.bureauCourant ? document.bureauCourant.nom : '—' }}</td>
+                    <td><span class="badge {{ document.statutCourant.badgeClass }}">{{ document.statutCourant.label }}</span></td>
+                    <td>{{ document.dateReception|date('d/m/Y') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-secondary">Aucun document ne correspond aux critères.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

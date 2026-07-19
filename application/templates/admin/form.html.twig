@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ title }} — SYSTRA{% endblock %}
+{% block body %}
+<div class="page-heading mb-4">
+    <span class="eyebrow">Administration</span>
+    <h1 class="h2">{{ title }}</h1>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a class="btn btn-outline-secondary" href="{{ path(cancel_route|default('app_admin_index'), cancel_params|default({})) }}">Annuler</a>
+            <button class="btn btn-primary">Enregistrer</button>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

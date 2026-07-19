@@ -1,0 +1,65 @@
+<footer class="institutional-footer">
+    {% include 'components/tricolor_bar.html.twig' %}
+    <div class="institutional-footer__decor" aria-hidden="true">
+        <img class="institutional-footer__lines" src="{{ asset('images/backgrounds/footer-lines.svg') }}" alt="">
+        <img class="institutional-footer__watermark" src="{{ asset('images/branding/armoiries-rdc-watermark.png') }}" alt="" data-parallax-speed="-0.018">
+    </div>
+    <div class="container-xxl institutional-footer__content">
+        <div class="row g-4 g-xl-5">
+            <div class="col-lg-4 col-xl-4">
+                <div class="footer-logo-panel">
+                    <img src="{{ asset('images/branding/logo-systra-officiel.png') }}" alt="Logo officiel SYSTRA" class="footer-logo">
+                </div>
+                <p class="footer-address mt-3 mb-0">
+                    République Démocratique du Congo<br>
+                    Ministère du Plan — DANTIC<br>
+                    Kinshasa / Gombe
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h2 class="footer-title">Accès rapide</h2>
+                <ul class="footer-links">
+                    {% if app.user %}
+                        <li><a href="{{ path('app_dashboard') }}">Tableau de bord</a></li>
+                        {% if is_granted('ROLE_ADMIN') and app.user.roles|length == 2 %}
+                            <li><a href="{{ path('app_admin_index') }}">Administration</a></li>
+                            <li><a href="{{ path('app_notifications_index') }}">Notifications</a></li>
+                        {% else %}
+                            <li><a href="{{ path('app_documents_index') }}">Documents</a></li>
+                            <li><a href="{{ path('app_tasks_index') }}">Tâches</a></li>
+                            <li><a href="{{ path('app_validations_index') }}">Validations</a></li>
+                            <li><a href="{{ path('app_rapport_index') }}">Rapports</a></li>
+                        {% endif %}
+                    {% else %}
+                        <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                        <li><a href="{{ path('app_home') }}#presentation">Présentation</a></li>
+                        <li><a href="{{ path('app_home') }}#fonctionnalites">Fonctionnalités</a></li>
+                        <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h2 class="footer-title">Assistance</h2>
+                <ul class="footer-links">
+                    <li><a href="{{ path('api_v1_health') }}">État du système</a></li>
+                    {% if app.user %}<li><a href="{{ path('app_notifications_index') }}">Notifications</a></li>{% endif %}
+                    <li><span>Guide d’utilisation</span></li>
+                    <li><span>Support technique DANTIC</span></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h2 class="footer-title">Informations système</h2>
+                <dl class="footer-system-info">
+                    <div><dt>Application</dt><dd>SYSTRA</dd></div>
+                    <div><dt>Architecture</dt><dd>Symfony / Twig</dd></div>
+                    <div><dt>API</dt><dd>Version 1</dd></div>
+                    <div><dt>Accès</dt><dd>Personnel autorisé</dd></div>
+                </dl>
+            </div>
+        </div>
+        <div class="institutional-footer__bottom">
+            <span>Tous droits réservés © Ministère du Plan | {{ 'now'|date('Y') }}</span>
+            <span>SYSTRA — Mémoire administrative et contrôle des processus</span>
+        </div>
+    </div>
+</footer>

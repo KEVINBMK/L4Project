@@ -1,0 +1,3 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ action_title }} — SYSTRA{% endblock %}
+{% block body %}<div class="page-heading mb-4"><span class="eyebrow">Action sur le dossier</span><h1 class="h2">{{ action_title }}</h1><p class="text-secondary">{{ document.reference }} — {{ document.designation }}</p></div><div class="card border-0 shadow-sm"><div class="card-body p-4">{{ form_start(form) }}{{ form_widget(form) }}<div class="d-flex justify-content-end gap-2 mt-4"><a class="btn btn-outline-secondary" href="{{ path('app_documents_show',{publicId:document.publicId}) }}">Annuler</a><button class="btn btn-primary">Confirmer</button></div>{{ form_end(form) }}</div></div>{% endblock %}

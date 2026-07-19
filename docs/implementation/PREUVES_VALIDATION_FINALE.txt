@@ -1,0 +1,247 @@
+# Validation finale SYSTRA
+2026-07-19 00:21:27 UTC
+
+## JSON
+composer.json et composer.lock : JSON valides
+
+## Lint PHP
+No syntax errors detected in src/Kernel.php
+No syntax errors detected in src/Shared/Presentation/Web/HomeController.php
+No syntax errors detected in src/Shared/Presentation/Api/HealthController.php
+No syntax errors detected in src/Shared/Dto/Output/HealthResponse.php
+No syntax errors detected in src/Shared/Domain/Enum/DocumentStatus.php
+No syntax errors detected in src/Shared/Domain/Enum/TaskStatus.php
+No syntax errors detected in src/Shared/Domain/Enum/EventType.php
+No syntax errors detected in src/Shared/Domain/Enum/ValidationDecision.php
+No syntax errors detected in src/Shared/Domain/Enum/Priority.php
+No syntax errors detected in src/Shared/Domain/Enum/DeviationReason.php
+No syntax errors detected in src/Shared/Domain/Enum/TransitionAction.php
+No syntax errors detected in src/Shared/Domain/Exception/BusinessRuleViolation.php
+No syntax errors detected in src/Shared/Infrastructure/Doctrine/Traits/EntityIdentityTrait.php
+No syntax errors detected in src/Shared/Infrastructure/Doctrine/Traits/TimestampableTrait.php
+No syntax errors detected in src/Module/Organisation/Domain/Entity/Bureau.php
+No syntax errors detected in src/Module/Organisation/Domain/Entity/Permission.php
+No syntax errors detected in src/Module/Organisation/Domain/Entity/Role.php
+No syntax errors detected in src/Module/Organisation/Domain/Entity/User.php
+No syntax errors detected in src/Module/Organisation/Infrastructure/Persistence/Doctrine/BureauRepository.php
+No syntax errors detected in src/Module/Organisation/Infrastructure/Persistence/Doctrine/PermissionRepository.php
+No syntax errors detected in src/Module/Organisation/Infrastructure/Persistence/Doctrine/RoleRepository.php
+No syntax errors detected in src/Module/Organisation/Infrastructure/Persistence/Doctrine/UserRepository.php
+No syntax errors detected in src/Module/Organisation/Presentation/Web/Form/BureauType.php
+No syntax errors detected in src/Module/Organisation/Presentation/Web/Form/UserType.php
+No syntax errors detected in src/Module/Organisation/Presentation/Web/AdminController.php
+No syntax errors detected in src/Module/Document/Domain/Entity/TypeDocument.php
+No syntax errors detected in src/Module/Document/Domain/Entity/Document.php
+No syntax errors detected in src/Module/Document/Infrastructure/Persistence/Doctrine/TypeDocumentRepository.php
+No syntax errors detected in src/Module/Document/Infrastructure/Persistence/Doctrine/DocumentRepository.php
+No syntax errors detected in src/Module/Document/Infrastructure/External/NagerDateHolidayProvider.php
+No syntax errors detected in src/Module/Document/Application/Service/ReferenceGenerator.php
+No syntax errors detected in src/Module/Document/Application/Service/RegisterDocumentService.php
+No syntax errors detected in src/Module/Document/Application/Service/DocumentTransitionService.php
+No syntax errors detected in src/Module/Document/Application/Service/HolidayProviderInterface.php
+No syntax errors detected in src/Module/Document/Application/Service/BusinessDayCalculator.php
+No syntax errors detected in src/Module/Document/Presentation/Web/Form/DocumentType.php
+No syntax errors detected in src/Module/Document/Presentation/Web/DocumentController.php
+No syntax errors detected in src/Module/Document/Presentation/Web/TransitionController.php
+No syntax errors detected in src/Module/Document/Presentation/Api/DocumentApiController.php
+No syntax errors detected in src/Module/Tache/Domain/Entity/Tache.php
+No syntax errors detected in src/Module/Tache/Infrastructure/Persistence/Doctrine/TacheRepository.php
+No syntax errors detected in src/Module/Tache/Application/Service/AssignTaskService.php
+No syntax errors detected in src/Module/Tache/Presentation/Web/Form/TaskAssignmentType.php
+No syntax errors detected in src/Module/Tache/Presentation/Web/TaskController.php
+No syntax errors detected in src/Module/Validation/Domain/Entity/Validation.php
+No syntax errors detected in src/Module/Validation/Infrastructure/Persistence/Doctrine/ValidationRepository.php
+No syntax errors detected in src/Module/Validation/Presentation/Web/Form/DecisionType.php
+No syntax errors detected in src/Module/Validation/Presentation/Web/ValidationController.php
+No syntax errors detected in src/Module/Tracabilite/Domain/Entity/HistoriqueAction.php
+No syntax errors detected in src/Module/Tracabilite/Infrastructure/Persistence/Doctrine/HistoriqueActionRepository.php
+No syntax errors detected in src/Module/Tracabilite/Infrastructure/Doctrine/HistoriqueActionImmutableListener.php
+No syntax errors detected in src/Module/Tracabilite/Application/Service/HistoryFactory.php
+No syntax errors detected in src/Module/Tracabilite/Presentation/Web/HistoryController.php
+No syntax errors detected in src/Module/Notification/Domain/Entity/Notification.php
+No syntax errors detected in src/Module/Notification/Infrastructure/Persistence/Doctrine/NotificationRepository.php
+No syntax errors detected in src/Module/Notification/Application/Service/NotificationService.php
+No syntax errors detected in src/Module/Notification/Presentation/Web/NotificationController.php
+No syntax errors detected in src/Module/Security/Domain/Service/RolePolicy.php
+No syntax errors detected in src/Module/Security/Infrastructure/Security/ActiveUserChecker.php
+No syntax errors detected in src/Module/Security/Infrastructure/Security/DocumentVoter.php
+No syntax errors detected in src/Module/Security/Infrastructure/Security/ApplicationAuthenticationEntryPoint.php
+No syntax errors detected in src/Module/Security/Presentation/Web/SecurityController.php
+No syntax errors detected in src/Module/Administration/Infrastructure/Command/DetectOverdueTasksCommand.php
+No syntax errors detected in src/Module/Administration/Presentation/Web/DashboardController.php
+No syntax errors detected in src/Module/Administration/Presentation/Web/ReportController.php
+No syntax errors detected in tests/bootstrap.php
+No syntax errors detected in tests/Functional/HomeControllerTest.php
+No syntax errors detected in tests/Functional/HealthControllerTest.php
+No syntax errors detected in tests/Functional/DatabaseConnectionTest.php
+No syntax errors detected in tests/Functional/LoginPageTest.php
+No syntax errors detected in tests/Functional/ApiAuthenticationTest.php
+No syntax errors detected in tests/Unit/Document/ReferenceGeneratorTest.php
+No syntax errors detected in tests/Unit/Document/BusinessDayCalculatorTest.php
+No syntax errors detected in tests/Unit/Security/RolePolicyTest.php
+No syntax errors detected in tests/Unit/Workflow/DocumentWorkflowTest.php
+No syntax errors detected in migrations/Version20260718230000.php
+No syntax errors detected in migrations/Version20260719010000.php
+No syntax errors detected in bin/console
+No syntax errors detected in bin/phpunit
+No syntax errors detected in bin/smoke-tests.php
+
+## Symfony
+ -------------------- --------------------------------- 
+  Symfony                                               
+ -------------------- --------------------------------- 
+  Version              v7.4.14                          
+  Long-Term Support    Yes                              
+  End of maintenance   11/2028 (in +865 days)           
+  End of life          11/2029 (in +1230 days)          
+ -------------------- --------------------------------- 
+  Kernel                                                
+ -------------------- --------------------------------- 
+  Type                 App\Kernel                       
+  Environment          dev                              
+  Debug                true                             
+  Charset              UTF-8                            
+  Cache directory      ./var/cache/dev (4.7 MiB)        
+  Build directory      ./var/cache/dev (4.7 MiB)        
+  Share directory      ./var/share/dev (n/a)            
+  Log directory        ./var/log (n/a)                  
+ -------------------- --------------------------------- 
+  PHP                                                   
+ -------------------- --------------------------------- 
+  Version              8.4.16                           
+  Architecture         64 bits                          
+  Intl locale          n/a                              
+  Timezone             UTC (2026-07-19T00:21:31+00:00)  
+  OPcache              Enabled                          
+  APCu                 Not installed                    
+  Xdebug               Not installed                    
+ -------------------- --------------------------------- 
+
+
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+
+
+ [OK] All 17 Twig files contain valid syntax.                                   
+
+ --------------------------- ---------- ------------------------------------------- 
+  Name                        Method     Path                                       
+ --------------------------- ---------- ------------------------------------------- 
+  _preview_error              ANY        /_error/{code}.{_format}                   
+  app_home                    GET        /                                          
+  api_v1_health               GET        /api/v1/health                             
+  app_dashboard               GET        /tableau-de-bord                           
+  app_reports_documents_csv   GET        /rapports/documents.csv                    
+  api_v1_documents_index      GET        /api/v1/documents                          
+  api_v1_documents_show       GET        /api/v1/documents/{publicId}               
+  api_v1_documents_history    GET        /api/v1/documents/{publicId}/historique    
+  app_documents_index         GET        /documents                                 
+  app_documents_new           GET|POST   /documents/nouveau                         
+  app_documents_show          GET        /documents/{publicId}                      
+  app_documents_transition    GET|POST   /documents/{publicId}/transition/{action}  
+  app_notifications_index     GET        /notifications                             
+  app_notifications_read      POST       /notifications/{publicId}/lire             
+  app_admin_index             GET        /administration                            
+  app_admin_bureau_new        GET|POST   /administration/bureaux/nouveau            
+  app_admin_user_new          GET|POST   /administration/utilisateurs/nouveau       
+  app_login                   GET|POST   /connexion                                 
+  app_logout                  POST       /deconnexion                               
+  app_tasks_index             GET        /taches                                    
+  app_tasks_assign            GET|POST   /taches/affecter/{documentPublicId}        
+  app_history_index           GET        /historique                                
+  app_validations_index       GET        /validations                               
+ --------------------------- ---------- ------------------------------------------- 
+
+
+## Doctrine
+ Found 10 mapped entities:
+
+ [OK]   App\Module\Organisation\Domain\Entity\Bureau
+ [OK]   App\Module\Organisation\Domain\Entity\Permission
+ [OK]   App\Module\Organisation\Domain\Entity\Role
+ [OK]   App\Module\Organisation\Domain\Entity\User
+ [OK]   App\Module\Document\Domain\Entity\TypeDocument
+ [OK]   App\Module\Document\Domain\Entity\Document
+ [OK]   App\Module\Tache\Domain\Entity\Tache
+ [OK]   App\Module\Validation\Domain\Entity\Validation
+ [OK]   App\Module\Tracabilite\Domain\Entity\HistoriqueAction
+ [OK]   App\Module\Notification\Domain\Entity\Notification
+
+Mapping
+-------
+
+ [OK] The mapping files are correct.                                            
+
+Database
+--------
+
+ [SKIPPED] The database was not checked for synchronicity.
+CREATE TABLE bureaux (code VARCHAR(30) NOT NULL, nom VARCHAR(150) NOT NULL, actif TINYINT DEFAULT 1 NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, UNIQUE INDEX UNIQ_10C37FF477153098 (code), UNIQUE INDEX UNIQ_10C37FF4B5B48B91 (public_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE permissions (code VARCHAR(80) NOT NULL, libelle VARCHAR(150) NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, UNIQUE INDEX UNIQ_2DEDCC6F77153098 (code), UNIQUE INDEX UNIQ_2DEDCC6FB5B48B91 (public_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE roles (code VARCHAR(60) NOT NULL, libelle VARCHAR(120) NOT NULL, niveau_validation INT DEFAULT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, UNIQUE INDEX UNIQ_B63E2EC777153098 (code), UNIQUE INDEX UNIQ_B63E2EC7B5B48B91 (public_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE roles_permissions (role_id INT NOT NULL, permission_id INT NOT NULL, INDEX IDX_CEC2E043D60322AC (role_id), INDEX IDX_CEC2E043FED90CCA (permission_id), PRIMARY KEY (role_id, permission_id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE utilisateurs (email VARCHAR(180) NOT NULL, password VARCHAR(255) NOT NULL, nom VARCHAR(80) NOT NULL, prenom VARCHAR(80) NOT NULL, fonction VARCHAR(140) DEFAULT NULL, actif TINYINT DEFAULT 1 NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, bureau_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_497B315EE7927C74 (email), UNIQUE INDEX UNIQ_497B315EB5B48B91 (public_id), INDEX IDX_497B315E32516FE2 (bureau_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE utilisateurs_roles (user_id INT NOT NULL, role_id INT NOT NULL, INDEX IDX_55B6AB38A76ED395 (user_id), INDEX IDX_55B6AB38D60322AC (role_id), PRIMARY KEY (user_id, role_id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE types_documents (code VARCHAR(40) NOT NULL, libelle VARCHAR(150) NOT NULL, validation_requise TINYINT DEFAULT 1 NOT NULL, actif TINYINT DEFAULT 1 NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, UNIQUE INDEX UNIQ_7EA918A077153098 (code), UNIQUE INDEX UNIQ_7EA918A0B5B48B91 (public_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE documents (reference VARCHAR(60) NOT NULL, designation VARCHAR(255) NOT NULL, provenance VARCHAR(180) NOT NULL, destination VARCHAR(180) NOT NULL, date_reception DATE NOT NULL, statut_courant VARCHAR(40) NOT NULL, statut_avant_blocage VARCHAR(40) DEFAULT NULL, niveau_validation INT DEFAULT 0 NOT NULL, cloture_le DATETIME DEFAULT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, type_document_id INT NOT NULL, bureau_courant_id INT NOT NULL, cree_par_id INT NOT NULL, UNIQUE INDEX UNIQ_A2B07288AEA34913 (reference), UNIQUE INDEX UNIQ_A2B07288B5B48B91 (public_id), INDEX IDX_A2B072888826AFA6 (type_document_id), INDEX IDX_A2B0728857DD9F15 (bureau_courant_id), INDEX IDX_A2B07288FC29C013 (cree_par_id), INDEX idx_document_reference (reference), INDEX idx_document_statut (statut_courant), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE taches (motif_ecart VARCHAR(30) DEFAULT NULL, priorite VARCHAR(20) NOT NULL, echeance DATETIME DEFAULT NULL, statut VARCHAR(40) NOT NULL, demarree_le DATETIME DEFAULT NULL, transmise_le DATETIME DEFAULT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, document_id INT NOT NULL, responsable_officiel_id INT NOT NULL, executant_reel_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_3BF2CD98B5B48B91 (public_id), UNIQUE INDEX UNIQ_3BF2CD98C33F7837 (document_id), INDEX IDX_3BF2CD98B8FC6926 (responsable_officiel_id), INDEX IDX_3BF2CD98692BF28 (executant_reel_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE validations (niveau INT NOT NULL, decision VARCHAR(20) NOT NULL, motif LONGTEXT DEFAULT NULL, created_at DATETIME NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, document_id INT NOT NULL, validateur_id INT NOT NULL, UNIQUE INDEX UNIQ_B1122F0FB5B48B91 (public_id), INDEX IDX_B1122F0FC33F7837 (document_id), INDEX IDX_B1122F0FE57AEF2F (validateur_id), INDEX idx_validation_document_niveau (document_id, niveau), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE historique_actions (type_evenement VARCHAR(40) NOT NULL, action VARCHAR(80) NOT NULL, ancien_statut VARCHAR(40) DEFAULT NULL, nouveau_statut VARCHAR(40) NOT NULL, motif LONGTEXT DEFAULT NULL, observation LONGTEXT DEFAULT NULL, adresse_ip VARCHAR(45) DEFAULT NULL, user_agent VARCHAR(255) DEFAULT NULL, created_at DATETIME NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, document_id INT NOT NULL, tache_id INT DEFAULT NULL, acteur_id INT NOT NULL, UNIQUE INDEX UNIQ_675CAE90B5B48B91 (public_id), INDEX IDX_675CAE90C33F7837 (document_id), INDEX IDX_675CAE90D2235D39 (tache_id), INDEX IDX_675CAE90DA6F574A (acteur_id), INDEX idx_historique_document_date (document_id, created_at), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE notifications (titre VARCHAR(160) NOT NULL, message LONGTEXT NOT NULL, type VARCHAR(30) NOT NULL, lue_le DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, id INT AUTO_INCREMENT NOT NULL, public_id VARCHAR(32) NOT NULL, destinataire_id INT NOT NULL, UNIQUE INDEX UNIQ_6000B0D3B5B48B91 (public_id), INDEX IDX_6000B0D3A4F84F6E (destinataire_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+ALTER TABLE roles_permissions ADD CONSTRAINT FK_CEC2E043D60322AC FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE CASCADE;
+ALTER TABLE roles_permissions ADD CONSTRAINT FK_CEC2E043FED90CCA FOREIGN KEY (permission_id) REFERENCES permissions (id) ON DELETE CASCADE;
+ALTER TABLE utilisateurs ADD CONSTRAINT FK_497B315E32516FE2 FOREIGN KEY (bureau_id) REFERENCES bureaux (id) ON DELETE SET NULL;
+ALTER TABLE utilisateurs_roles ADD CONSTRAINT FK_55B6AB38A76ED395 FOREIGN KEY (user_id) REFERENCES utilisateurs (id) ON DELETE CASCADE;
+ALTER TABLE utilisateurs_roles ADD CONSTRAINT FK_55B6AB38D60322AC FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE CASCADE;
+ALTER TABLE documents ADD CONSTRAINT FK_A2B072888826AFA6 FOREIGN KEY (type_document_id) REFERENCES types_documents (id) ON DELETE RESTRICT;
+ALTER TABLE documents ADD CONSTRAINT FK_A2B0728857DD9F15 FOREIGN KEY (bureau_courant_id) REFERENCES bureaux (id) ON DELETE RESTRICT;
+ALTER TABLE documents ADD CONSTRAINT FK_A2B07288FC29C013 FOREIGN KEY (cree_par_id) REFERENCES utilisateurs (id) ON DELETE RESTRICT;
+ALTER TABLE taches ADD CONSTRAINT FK_3BF2CD98C33F7837 FOREIGN KEY (document_id) REFERENCES documents (id) ON DELETE CASCADE;
+ALTER TABLE taches ADD CONSTRAINT FK_3BF2CD98B8FC6926 FOREIGN KEY (responsable_officiel_id) REFERENCES utilisateurs (id) ON DELETE RESTRICT;
+ALTER TABLE taches ADD CONSTRAINT FK_3BF2CD98692BF28 FOREIGN KEY (executant_reel_id) REFERENCES utilisateurs (id) ON DELETE SET NULL;
+ALTER TABLE validations ADD CONSTRAINT FK_B1122F0FC33F7837 FOREIGN KEY (document_id) REFERENCES documents (id) ON DELETE CASCADE;
+ALTER TABLE validations ADD CONSTRAINT FK_B1122F0FE57AEF2F FOREIGN KEY (validateur_id) REFERENCES utilisateurs (id) ON DELETE RESTRICT;
+ALTER TABLE historique_actions ADD CONSTRAINT FK_675CAE90C33F7837 FOREIGN KEY (document_id) REFERENCES documents (id) ON DELETE CASCADE;
+ALTER TABLE historique_actions ADD CONSTRAINT FK_675CAE90D2235D39 FOREIGN KEY (tache_id) REFERENCES taches (id) ON DELETE SET NULL;
+ALTER TABLE historique_actions ADD CONSTRAINT FK_675CAE90DA6F574A FOREIGN KEY (acteur_id) REFERENCES utilisateurs (id) ON DELETE RESTRICT;
+ALTER TABLE notifications ADD CONSTRAINT FK_6000B0D3A4F84F6E FOREIGN KEY (destinataire_id) REFERENCES utilisateurs (id) ON DELETE CASCADE;
+
+## Smoke tests
+[1] OK — génération de référence
+[2] OK — calcul des jours ouvrés
+[3] OK — séparation administrateur/décision métier
+[4] OK — auditeur strictement en lecture seule
+[5] OK — séparation administration technique/dossiers métier
+[6] OK — workflow centralisé
+
+RÉSULTAT: 6 contrôles réussis.
+
+## Production cache
+
+ // Clearing the cache for the prod environment with debug false                
+
+ [OK] Cache for the "prod" environment (debug=false) was successfully cleared.  
+
+
+ // Warming up the cache for the prod environment with debug false              
+
+ [OK] Cache for the "prod" environment (debug=false) was successfully warmed.   
+
+
+## Contrôles HTTP
+/ | HTTP 200 | text/html; charset=UTF-8 | sans redirection
+/connexion | HTTP 200 | text/html; charset=UTF-8 | sans redirection
+/api/v1/health | HTTP 200 | application/json | sans redirection
+{"status":"UP","application":"SYSTRA","apiVersion":"v1"}
+/documents | HTTP 302 | text/html; charset=utf-8 | /connexion
+/api/v1/documents | HTTP 401 | application/json | sans redirection
+{"error":{"code":"AUTHENTICATION_REQUIRED","message":"Une authentification est requise pour acc\u00e9der \u00e0 cette ressource."}}
+
+## YAML et scripts
+compose.yaml: YAML valide
+compose.override.yaml: YAML valide
+config/packages/security.yaml: YAML valide
+config/packages/workflow.yaml: YAML valide
+config/packages/doctrine.yaml: YAML valide
+-rwxr-xr-x 1 root root  433 Jul 19 00:04 /mnt/data/KMB_v1_work/KMB/application/bin/backup-database.sh
+-rwxr-xr-x 1 root root 3568 Jul 19 00:17 /mnt/data/KMB_v1_work/KMB/application/bin/smoke-tests.php

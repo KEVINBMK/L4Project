@@ -1,0 +1,110 @@
+{% extends 'public_base.html.twig' %}
+{% block title %}SYSTRA — Traçabilité administrative{% endblock %}
+{% block body %}
+<section class="hero-section" id="presentation">
+    <div class="container-xxl">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-copy reveal-left">
+                    <span class="hero-kicker">Application interne de la DANTIC</span>
+                    <h1>Système de traçabilité <span>administrative</span></h1>
+                    <p class="hero-lead mt-4">
+                        SYSTRA suit les documents, les tâches, les validations, les retours et les blocages tout en distinguant la responsabilité officielle de l’exécution réelle.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg px-4">Accéder à SYSTRA</a>
+                        <a href="#fonctionnalites" class="btn btn-outline-primary btn-lg px-4">Découvrir le système</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4 mt-4 small text-secondary">
+                        <span>✓ Traçabilité minimale</span>
+                        <span>✓ Validations hiérarchiques</span>
+                        <span>✓ Historique append-only</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-identity-card reveal-right" data-parallax-speed="-0.012">
+                    <img class="hero-official-logo" src="{{ asset('images/branding/logo-systra-officiel.png') }}" alt="Logo officiel de SYSTRA">
+                    <div class="hero-status">
+                        <span class="d-flex align-items-center gap-2"><i class="hero-status__dot"></i> Plateforme disponible</span>
+                        <strong>API v1</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell section-shell--white" id="fonctionnalites">
+    <div class="container-xxl">
+        <div class="section-heading">
+            <span class="eyebrow">Fonctions essentielles</span>
+            <h2>Une mémoire administrative simple, visible et exploitable</h2>
+            <p>SYSTRA enregistre les informations utiles sans imposer la numérisation complète des documents papier.</p>
+        </div>
+        <div class="row g-4">
+            {% set features = [
+                ['images/decor/document-outline.svg','Traçabilité documentaire','Chaque dossier possède une référence, un bureau courant, un statut et un parcours reconstituable.'],
+                ['images/decor/workflow-outline.svg','Suivi des validations','Les décisions du Chef de Bureau, du Chef de Division et de la Direction restent clairement identifiables.'],
+                ['images/decor/folder-outline.svg','Responsabilités réelles','Le responsable officiel et l’exécutant réel sont distingués sans transformer le système en outil d’accusation.']
+            ] %}
+            {% for feature in features %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="feature-card">
+                        <span class="feature-card__icon"><img src="{{ asset(feature[0]) }}" alt="" aria-hidden="true"></span>
+                        <h3>{{ feature[1] }}</h3>
+                        <p class="mb-0">{{ feature[2] }}</p>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-shell section-shell--blue" id="institution">
+    <div class="container-xxl position-relative" style="z-index:2">
+        <div class="section-heading">
+            <span class="eyebrow text-info">Circuit de référence</span>
+            <h2>Du document reçu à la décision finale</h2>
+            <p>Le parcours reste lisible à chaque étape et chaque action importante laisse une trace datée.</p>
+        </div>
+        <div class="process-strip">
+            {% for number, item in {
+                1:['Réception','Le document est enregistré avec ses métadonnées.'],
+                2:['Affectation','Une tâche est confiée au bureau ou à l’agent compétent.'],
+                3:['Traitement','L’exécutant réel renseigne l’avancement.'],
+                4:['Validation','Les niveaux hiérarchiques examinent le dossier.'],
+                5:['Clôture','La décision et le parcours restent consultables.']
+            } %}
+                <article class="process-step">
+                    <span class="process-step__number">{{ number }}</span>
+                    <h3>{{ item[0] }}</h3>
+                    <p>{{ item[1] }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-shell section-shell--white">
+    <div class="container-xxl">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="section-heading mb-0 reveal-left">
+                    <span class="eyebrow">Cadre institutionnel</span>
+                    <h2>Conçu pour la DANTIC du Ministère du Plan</h2>
+                    <p class="mb-0">L’interface reprend une identité ministérielle sobre, les couleurs nationales et une navigation adaptée au travail administratif interne.</p>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="institution-card p-4 reveal-right">
+                    <strong class="d-block text-primary mb-2">République Démocratique du Congo</strong>
+                    <span class="d-block">Ministère du Plan</span>
+                    <span class="d-block mt-1">Direction des Archives et des Nouvelles Technologies de l’Information et de la Communication</span>
+                    <a href="{{ path('app_login') }}" class="btn btn-primary mt-4">Connexion sécurisée</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

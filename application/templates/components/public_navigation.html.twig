@@ -1,0 +1,6 @@
+<nav class="institutional-nav" aria-label="Navigation publique">
+    <a class="institutional-nav__link {{ app.request.attributes.get('_route') == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a>
+    <a class="institutional-nav__link" href="{{ path('app_home') }}#presentation">Présentation</a>
+    <a class="institutional-nav__link" href="{{ path('app_home') }}#fonctionnalites">Fonctionnalités</a>
+    <a class="institutional-nav__link" href="{{ path('app_home') }}#institution">Institution</a>
+</nav>

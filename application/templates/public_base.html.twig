@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SYSTRA — Système de traçabilité administrative de la DANTIC">
+    <meta name="theme-color" content="#0b4f9c">
+    <title>{% block title %}SYSTRA{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/branding/systra-mark-192.png') }}">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+</head>
+<body class="public-shell">
+{% include 'components/decorative_background.html.twig' %}
+<header class="institutional-header sticky-header" data-sticky-header>
+    {% include 'components/tricolor_bar.html.twig' %}
+    <div class="container-xxl institutional-header__main">
+        <button class="mobile-menu-button d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#publicMobileMenu" aria-controls="publicMobileMenu" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        {% include 'components/brand_lockup.html.twig' with {href: path('app_home')} %}
+        <div class="institutional-header__nav d-none d-lg-flex">
+            {% include 'components/public_navigation.html.twig' %}
+        </div>
+        <div class="public-header-action">
+            {% if app.user %}
+                <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-sm">Tableau de bord</a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-primary btn-sm">Connexion</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<div class="offcanvas offcanvas-start app-mobile-menu" tabindex="-1" id="publicMobileMenu" aria-labelledby="publicMobileMenuLabel">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title h5" id="publicMobileMenuLabel">SYSTRA</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+    </div>
+    <div class="offcanvas-body">
+        {% include 'components/public_navigation.html.twig' %}
+        <a href="{{ app.user ? path('app_dashboard') : path('app_login') }}" class="btn btn-primary w-100 mt-4">{{ app.user ? 'Tableau de bord' : 'Se connecter' }}</a>
+    </div>
+</div>
+
+<main class="public-main page-transition">{% block body %}{% endblock %}</main>
+{% include 'components/institutional_footer.html.twig' %}
+<button class="back-to-top" type="button" aria-label="Revenir en haut" data-back-to-top>↑</button>
+<script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/app.js') }}" defer></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

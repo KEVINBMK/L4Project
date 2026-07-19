@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ document.reference }} — SYSTRA{% endblock %}
+
+{% block body %}
+{% set status = document.statutCourant.value %}
+{% set is_hierarchy = is_granted('ROLE_CHEF_BUREAU') or is_granted('ROLE_CHEF_DIVISION') or is_granted('ROLE_DIRECTRICE') %}
+{% set is_secretary = is_granted('ROLE_SECRETARIAT') or is_granted('ROLE_SECRETAIRE_DIRECTION') %}
+{% set is_auditor = is_granted('ROLE_AUDITEUR') %}
+{% set is_admin = is_granted('ROLE_ADMIN') %}
+{% set is_assignee = task and (
+    is_granted('ROLE_DIRECTRICE')
+    or app.user.publicId == task.responsableOfficiel.publicId
+    or (task.executantReel and app.user.publicId == task.executantReel.publicId)
+) %}
+{% set next_validation_level = document.niveauValidation + 1 %}
+{% set can_validate =
+    (next_validation_level == 1 and is_granted('ROLE_CHEF_BUREAU'))
+    or (next_validation_level == 2 and is_granted('ROLE_CHEF_DIVISION'))
+    or (next_validation_level == 3 and is_granted('ROLE_DIRECTRICE'))
+%}
+{% set can_block = not is_auditor and not is_admin %}
+{% set can_close = is_secretary or is_granted('ROLE_CHEF_BUREAU') or is_granted('ROLE_DIRECTRICE') %}
+
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Dossier administratif</span>
+        <h1 class="h2 mb-1">{{ document.reference }}</h1>
+        <p class="text-secondary mb-0">{{ document.designation }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        {% if is_granted('DOCUMENT_EDIT', document) %}
+            <a class="btn btn-outline-primary" href="{{ path('app_documents_edit', {publicId: document.publicId}) }}">Modifier</a>
+        {% endif %}
+        <span class="badge fs-6 {{ document.statutCourant.badgeClass }}">{{ document.statutCourant.label }}</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Informations générales</h2></div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6"><span class="field-label">Provenance</span><strong>{{ document.provenance }}</strong></div>
+                    <div class="col-md-6"><span class="field-label">Destination</span><strong>{{ document.destination }}</strong></div>
+                    <div class="col-md-4"><span class="field-label">Type</span><strong>{{ document.typeDocument.libelle }}</strong></div>
+                    <div class="col-md-4"><span class="field-label">Bureau courant</span><strong>{{ document.bureauCourant.nom }}</strong></div>
+                    <div class="col-md-4"><span class="field-label">Bureau d’origine</span><strong>{{ document.bureauOrigine ? document.bureauOrigine.nom : '—' }}</strong></div>
+                    <div class="col-md-4"><span class="field-label">Confidentialité</span><strong>{{ document.niveauConfidentialite.label }}</strong></div>
+                    <div class="col-md-4"><span class="field-label">Niveau de validation</span><strong>{{ document.niveauValidation }}/3</strong></div>
+                    <div class="col-md-4"><span class="field-label">Créateur</span><strong>{{ document.creePar.nomComplet }}</strong></div>
+                    {% if document.observation %}
+                    <div class="col-12"><span class="field-label">Observation</span><strong>{{ document.observation }}</strong></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">Tâche et responsabilités</h2>
+                {% if task %}<a class="btn btn-sm btn-outline-primary" href="{{ path('app_tasks_show', {publicId: task.publicId}) }}">Fiche tâche</a>{% endif %}
+            </div>
+            <div class="card-body">
+                {% if task %}
+                    <div class="row g-3">
+                        <div class="col-md-6"><span class="field-label">Responsable officiel</span><strong>{{ task.responsableOfficiel.nomComplet }}</strong></div>
+                        <div class="col-md-6"><span class="field-label">Exécutant réel</span><strong>{{ task.executantReel ? task.executantReel.nomComplet : task.responsableOfficiel.nomComplet }}</strong></div>
+                        <div class="col-md-4"><span class="field-label">Priorité</span><strong>{{ task.priorite.label }}</strong></div>
+                        <div class="col-md-4"><span class="field-label">Échéance</span><strong>{{ task.echeance ? task.echeance|date('d/m/Y H:i') : 'Non définie' }}</strong></div>
+                        <div class="col-md-4"><span class="field-label">Statut tâche</span><strong>{{ task.statut.label }}</strong></div>
+                    </div>
+                {% else %}
+                    <p class="text-secondary mb-0">Aucune tâche n’a encore été affectée.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Historique chronologique</h2></div>
+            <div class="card-body">
+                <div class="timeline">
+                    {% for event in history %}
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div>
+                                <div class="d-flex flex-wrap gap-2 align-items-center">
+                                    <strong>{{ event.action }}</strong>
+                                    <span class="small text-secondary">{{ event.createdAt|date('d/m/Y H:i') }}</span>
+                                </div>
+                                <p class="mb-1">{{ event.acteur.nomComplet }} — {{ event.ancienStatut ?: 'Début' }} → {{ event.nouveauStatut }}</p>
+                                {% if can_view_confidential and event.motif %}<p class="small text-danger mb-0">Motif : {{ event.motif }}</p>{% endif %}
+                                {% if can_view_confidential and event.observation %}<p class="small text-secondary mb-0">Observation : {{ event.observation }}</p>{% endif %}
+                                {% if not can_view_confidential and (event.motif or event.observation) %}<p class="small text-secondary mb-0">Éléments confidentiels masqués.</p>{% endif %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary mb-0">Aucune trace disponible.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Actions disponibles</h2></div>
+            <div class="card-body d-grid gap-2">
+                {% if is_auditor %}
+                    <div class="alert alert-info mb-0">Mode consultation : aucune décision métier n’est autorisée.</div>
+                {% else %}
+                    {% if status == 'ENREGISTRE' and is_hierarchy %}
+                        <a class="btn btn-outline-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'mettre-en-action'}) }}">Mettre en action</a>
+                    {% endif %}
+                    {% if status in ['MIS_EN_ACTION', 'AFFECTE'] and is_hierarchy %}
+                        <a class="btn btn-primary" href="{{ path('app_tasks_assign', {documentPublicId: document.publicId}) }}">Affecter la tâche</a>
+                    {% endif %}
+                    {% if task and status in ['AFFECTE', 'RETOURNE_CORRECTION'] and is_assignee %}
+                        <a class="btn btn-outline-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: status == 'RETOURNE_CORRECTION' ? 'corriger' : 'demarrer'}) }}">
+                            {{ status == 'RETOURNE_CORRECTION' ? 'Reprendre les corrections' : 'Démarrer le traitement' }}
+                        </a>
+                    {% endif %}
+                    {% if task and status == 'EN_TRAITEMENT' and is_assignee %}
+                        <a class="btn btn-outline-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'transmettre'}) }}">Transmettre</a>
+                    {% endif %}
+                    {% if task and status == 'TRANSMIS' and is_assignee %}
+                        <a class="btn btn-warning" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'demander-validation'}) }}">Demander la validation</a>
+                    {% endif %}
+                    {% if status == 'EN_ATTENTE_VALIDATION' and can_validate %}
+                        <a class="btn btn-success" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'valider'}) }}">Valider</a>
+                        <a class="btn btn-outline-info" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'retourner'}) }}">Retourner pour correction</a>
+                        <a class="btn btn-outline-danger" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'rejeter'}) }}">Rejeter</a>
+                    {% endif %}
+                    {% if status in ['MIS_EN_ACTION', 'AFFECTE', 'EN_TRAITEMENT', 'TRANSMIS', 'EN_ATTENTE_VALIDATION', 'RETOURNE_CORRECTION'] and can_block %}
+                        <a class="btn btn-outline-danger" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'bloquer'}) }}">Déclarer un blocage</a>
+                    {% endif %}
+                    {% if status == 'BLOQUE' %}
+                        {% set previous_status = document.statutAvantBlocage ? document.statutAvantBlocage.value : null %}
+                        {% set can_resume =
+                            (previous_status in ['MIS_EN_ACTION', 'AFFECTE'] and is_hierarchy)
+                            or (previous_status in ['EN_TRAITEMENT', 'RETOURNE_CORRECTION'] and is_assignee)
+                            or (previous_status in ['TRANSMIS', 'EN_ATTENTE_VALIDATION'] and can_validate)
+                        %}
+                        {% if can_resume %}<a class="btn btn-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'reprendre'}) }}">Reprendre le circuit</a>{% endif %}
+                    {% endif %}
+                    {% if status in ['VALIDE', 'REJETE'] and can_close %}
+                        <a class="btn btn-dark" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'cloturer'}) }}">Clôturer</a>
+                    {% endif %}
+                    {% if status == 'CLOTURE' and can_close %}
+                        <a class="btn btn-dark" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'archiver'}) }}">Archiver</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Validations</h2></div>
+            <div class="card-body">
+                {% for validation in validations %}
+                    <div class="border-start border-3 ps-3 mb-3">
+                        <strong>Niveau {{ validation.niveau }}</strong>
+                        <div>{{ validation.decision.value }}</div>
+                        <small class="text-secondary">{{ validation.validateur.nomComplet }} — {{ validation.createdAt|date('d/m/Y H:i') }}</small>
+                        {% if can_view_confidential and validation.motif %}<div class="small mt-1">Motif : {{ validation.motif }}</div>{% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-secondary mb-0">Aucune validation enregistrée.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

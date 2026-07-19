@@ -1,0 +1,8 @@
+<div class="sidebar-inner">
+    <div class="sidebar-title">Navigation</div>
+    {% include 'components/app_navigation.html.twig' %}
+    <div class="sidebar-context mt-auto">
+        <span class="d-block small text-uppercase text-secondary">Bureau</span>
+        <strong>{{ app.user.bureau ? app.user.bureau.nom : 'Direction' }}</strong>
+    </div>
+</div>

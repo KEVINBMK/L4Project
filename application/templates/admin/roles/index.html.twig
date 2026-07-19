@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% block title %}Rôles — Administration{% endblock %}
+{% block body %}
+<div class="page-heading mb-4">
+    <span class="eyebrow">Administration</span>
+    <h1 class="h2">Rôles fonctionnels</h1>
+    <p class="text-secondary">Les rôles ne sont pas créés par utilisateur : ils sont partagés et attribués.</p>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Libellé</th>
+                    <th>Niveau de validation</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for role in roles %}
+                <tr>
+                    <td><code>{{ role.code }}</code></td>
+                    <td>{{ role.libelle }}</td>
+                    <td>{{ role.niveauValidation ?: '—' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="mt-3"><a href="{{ path('app_admin_index') }}">← Retour administration</a></p>
+{% endblock %}

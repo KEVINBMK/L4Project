@@ -1,0 +1,17 @@
+parameters:
+    systra.holiday_cache_dir: '%kernel.cache_dir%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+
+    App\Module\Document\Application\Service\HolidayProviderInterface:
+        alias: App\Module\Document\Infrastructure\External\NagerDateHolidayProvider
+
+    App\Module\Document\Infrastructure\External\NagerDateHolidayProvider:
+        arguments:
+            $cacheDir: '%systra.holiday_cache_dir%'
