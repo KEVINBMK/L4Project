@@ -66,7 +66,14 @@ final class DashboardScopeService
             $tasks,
             static fn ($task): bool => $task->getEcheance() !== null
                 && $task->getEcheance() < $now
-                && \in_array($task->getStatut(), [TaskStatus::AFFECTEE, TaskStatus::EN_COURS, TaskStatus::EN_ATTENTE_VALIDATION], true),
+                && \in_array($task->getStatut(), [
+                    TaskStatus::AFFECTEE,
+                    TaskStatus::EN_COURS,
+                    TaskStatus::EN_ATTENTE_VALIDATION,
+                    TaskStatus::EN_VALIDATION_BUREAU,
+                    TaskStatus::EN_VALIDATION_DIVISION,
+                    TaskStatus::EN_DECISION_DIRECTION,
+                ], true),
         ));
         $toStart = array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::AFFECTEE));
         $returned = array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::RETOURNEE_CORRECTION));
@@ -96,7 +103,8 @@ final class DashboardScopeService
             'documents_total' => array_sum($counts),
             'bureau_documents' => $this->documents->latestForUser($user, 10),
             'unassigned_hint' => $this->documents->countByStatusForUser($user, DocumentStatus::MIS_EN_ACTION),
-            'validation_level1' => $this->documents->countByStatusForUser($user, DocumentStatus::EN_ATTENTE_VALIDATION),
+            'validation_level1' => ($counts[DocumentStatus::EN_ATTENTE_VALIDATION_BUREAU->value] ?? 0)
+                + ($counts[DocumentStatus::EN_ATTENTE_VALIDATION->value] ?? 0),
             'returned' => $counts[DocumentStatus::RETOURNE_CORRECTION->value] ?? 0,
             'blocked' => $counts[DocumentStatus::BLOQUE->value] ?? 0,
             'tasks_in_progress' => array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::EN_COURS)),
@@ -115,7 +123,8 @@ final class DashboardScopeService
             'counts' => $counts,
             'documents_total' => array_sum($counts),
             'blocked' => $this->documents->searchVisible($user, null, DocumentStatus::BLOQUE->value, null, 10),
-            'validation_level2' => $this->documents->countByStatusForUser($user, DocumentStatus::EN_ATTENTE_VALIDATION),
+            'validation_level2' => ($counts[DocumentStatus::EN_ATTENTE_VALIDATION_DIVISION->value] ?? 0)
+                + ($counts[DocumentStatus::EN_ATTENTE_VALIDATION->value] ?? 0),
             'returned' => $counts[DocumentStatus::RETOURNE_CORRECTION->value] ?? 0,
             'by_bureau' => $this->documentsByBureau($user),
             'latest_documents' => $this->documents->latestForUser($user, 8),
@@ -131,7 +140,8 @@ final class DashboardScopeService
             'role_key' => 'directrice',
             'partial' => 'dashboard/_directrice.html.twig',
             'counts' => $counts,
-            'final_validations' => $this->documents->countByStatusForUser($user, DocumentStatus::EN_ATTENTE_VALIDATION),
+            'final_validations' => ($counts[DocumentStatus::EN_ATTENTE_DECISION_DIRECTION->value] ?? 0)
+                + ($counts[DocumentStatus::EN_ATTENTE_VALIDATION->value] ?? 0),
             'blocked' => $this->documents->searchVisible($user, null, DocumentStatus::BLOQUE->value, null, 10),
             'rejected' => $counts[DocumentStatus::REJETE->value] ?? 0,
             'closed' => $counts[DocumentStatus::CLOTURE->value] ?? 0,

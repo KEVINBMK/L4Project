@@ -13,11 +13,20 @@
     or app.user.publicId == task.responsableOfficiel.publicId
     or (task.executantReel and app.user.publicId == task.executantReel.publicId)
 ) %}
+{% set awaiting_validation = status in [
+    'EN_ATTENTE_VALIDATION',
+    'EN_ATTENTE_VALIDATION_BUREAU',
+    'EN_ATTENTE_VALIDATION_DIVISION',
+    'EN_ATTENTE_DECISION_DIRECTION'
+] %}
 {% set next_validation_level = document.niveauValidation + 1 %}
 {% set can_validate =
-    (next_validation_level == 1 and is_granted('ROLE_CHEF_BUREAU'))
-    or (next_validation_level == 2 and is_granted('ROLE_CHEF_DIVISION'))
-    or (next_validation_level == 3 and is_granted('ROLE_DIRECTRICE'))
+    (next_validation_level == 1 and is_granted('ROLE_CHEF_BUREAU') and status in ['EN_ATTENTE_VALIDATION', 'EN_ATTENTE_VALIDATION_BUREAU'])
+    or (next_validation_level == 2 and is_granted('ROLE_CHEF_DIVISION') and status in ['EN_ATTENTE_VALIDATION', 'EN_ATTENTE_VALIDATION_DIVISION'])
+    or (next_validation_level == 3 and is_granted('ROLE_DIRECTRICE') and status in ['EN_ATTENTE_VALIDATION', 'EN_ATTENTE_DECISION_DIRECTION'])
+    or (status == 'EN_ATTENTE_VALIDATION_BUREAU' and is_granted('ROLE_CHEF_BUREAU'))
+    or (status == 'EN_ATTENTE_VALIDATION_DIVISION' and is_granted('ROLE_CHEF_DIVISION'))
+    or (status == 'EN_ATTENTE_DECISION_DIRECTION' and is_granted('ROLE_DIRECTRICE'))
 %}
 {% set can_block = not is_auditor and not is_admin %}
 {% set can_close = is_secretary or is_granted('ROLE_CHEF_BUREAU') or is_granted('ROLE_DIRECTRICE') %}
@@ -125,14 +134,14 @@
                         <a class="btn btn-outline-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'transmettre'}) }}">Transmettre</a>
                     {% endif %}
                     {% if task and status == 'TRANSMIS' and is_assignee %}
-                        <a class="btn btn-warning" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'demander-validation'}) }}">Demander la validation</a>
+                        <a class="btn btn-warning" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'demander-validation'}) }}">Soumettre à la validation bureau</a>
                     {% endif %}
-                    {% if status == 'EN_ATTENTE_VALIDATION' and can_validate %}
+                    {% if awaiting_validation and can_validate %}
                         <a class="btn btn-success" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'valider'}) }}">Valider</a>
                         <a class="btn btn-outline-info" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'retourner'}) }}">Retourner pour correction</a>
                         <a class="btn btn-outline-danger" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'rejeter'}) }}">Rejeter</a>
                     {% endif %}
-                    {% if status in ['MIS_EN_ACTION', 'AFFECTE', 'EN_TRAITEMENT', 'TRANSMIS', 'EN_ATTENTE_VALIDATION', 'RETOURNE_CORRECTION'] and can_block %}
+                    {% if status in ['MIS_EN_ACTION', 'AFFECTE', 'EN_TRAITEMENT', 'TRANSMIS', 'EN_ATTENTE_VALIDATION', 'EN_ATTENTE_VALIDATION_BUREAU', 'EN_ATTENTE_VALIDATION_DIVISION', 'EN_ATTENTE_DECISION_DIRECTION', 'RETOURNE_CORRECTION'] and can_block %}
                         <a class="btn btn-outline-danger" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'bloquer'}) }}">Déclarer un blocage</a>
                     {% endif %}
                     {% if status == 'BLOQUE' %}
@@ -140,11 +149,11 @@
                         {% set can_resume =
                             (previous_status in ['MIS_EN_ACTION', 'AFFECTE'] and is_hierarchy)
                             or (previous_status in ['EN_TRAITEMENT', 'RETOURNE_CORRECTION'] and is_assignee)
-                            or (previous_status in ['TRANSMIS', 'EN_ATTENTE_VALIDATION'] and can_validate)
+                            or (previous_status in ['TRANSMIS', 'EN_ATTENTE_VALIDATION', 'EN_ATTENTE_VALIDATION_BUREAU', 'EN_ATTENTE_VALIDATION_DIVISION', 'EN_ATTENTE_DECISION_DIRECTION'] and can_validate)
                         %}
                         {% if can_resume %}<a class="btn btn-primary" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'reprendre'}) }}">Reprendre le circuit</a>{% endif %}
                     {% endif %}
-                    {% if status in ['VALIDE', 'REJETE'] and can_close %}
+                    {% if status == 'VALIDE' and can_close %}
                         <a class="btn btn-dark" href="{{ path('app_documents_transition', {publicId: document.publicId, action: 'cloturer'}) }}">Clôturer</a>
                     {% endif %}
                     {% if status == 'CLOTURE' and can_close %}

@@ -120,5 +120,13 @@ class Tache
     public function demarrer(): void { $this->demarreeLe ??= new DateTimeImmutable(); $this->statut = TaskStatus::EN_COURS; }
     public function getTransmiseLe(): ?DateTimeImmutable { return $this->transmiseLe; }
     public function transmettre(): void { $this->transmiseLe = new DateTimeImmutable(); $this->statut = TaskStatus::TRANSMISE; }
-    public function demanderValidation(): void { $this->transmiseLe ??= new DateTimeImmutable(); $this->statut = TaskStatus::EN_ATTENTE_VALIDATION; }
+    public function demanderValidation(): void
+    {
+        $this->markSubmittedForValidation();
+        $this->statut = TaskStatus::EN_VALIDATION_BUREAU;
+    }
+    public function markSubmittedForValidation(): void
+    {
+        $this->transmiseLe ??= new DateTimeImmutable();
+    }
 }

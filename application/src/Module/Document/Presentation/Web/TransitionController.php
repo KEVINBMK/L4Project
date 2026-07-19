@@ -6,6 +6,7 @@ namespace App\Module\Document\Presentation\Web;
 
 use App\Module\Document\Application\Service\DocumentTransitionService;
 use App\Module\Document\Domain\Entity\Document;
+use App\Module\Document\Domain\Workflow\WorkflowStatusCorrespondence;
 use App\Module\Document\Infrastructure\Persistence\Doctrine\DocumentRepository;
 use App\Module\Organisation\Domain\Entity\User;
 use App\Module\Security\Infrastructure\Security\DocumentVoter;
@@ -22,6 +23,10 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/documents/{publicId}/transition')]
 final class TransitionController extends AbstractController
 {
+    public function __construct(private readonly WorkflowStatusCorrespondence $correspondence)
+    {
+    }
+
     #[Route('/{action}', name: 'app_documents_transition', methods: ['GET', 'POST'])]
     public function __invoke(
         string $publicId,
@@ -39,7 +44,7 @@ final class TransitionController extends AbstractController
         $this->denyAccessUnlessGranted(DocumentVoter::TRANSITION, $document);
         $task = $tasks->findOneBy(['document' => $document]);
         $transition = $this->resolveAction($action, $document);
-        $requiredMotif = \in_array($transition, [TransitionAction::RETOURNER_CORRECTION, TransitionAction::REJETER, TransitionAction::BLOQUER], true);
+        $requiredMotif = $transition->requiresMotif();
         $data = ['motif' => null, 'observation' => null];
         $form = $this->createForm(DecisionType::class, $data, ['motif_required' => $requiredMotif]);
         $form->handleRequest($request);
@@ -49,6 +54,7 @@ final class TransitionController extends AbstractController
                 $payload = $form->getData();
                 $transitionService->apply($document, $transition, $user, $task, $payload['motif'] ?? null, $payload['observation'] ?? null);
                 $this->addFlash('success', 'Action enregistrée : '.$this->titleFor($action).'.');
+
                 return $this->redirectToRoute('app_documents_show', ['publicId' => $publicId]);
             } catch (BusinessRuleViolation $exception) {
                 $this->addFlash('danger', $exception->getMessage());
@@ -69,11 +75,11 @@ final class TransitionController extends AbstractController
             'mettre-en-action' => TransitionAction::METTRE_EN_ACTION,
             'demarrer' => TransitionAction::DEMARRER_TRAITEMENT,
             'transmettre' => TransitionAction::TRANSMETTRE,
-            'demander-validation' => TransitionAction::DEMANDER_VALIDATION,
-            'valider' => $document->getNiveauValidation() >= 2 ? TransitionAction::VALIDER_FINAL : TransitionAction::VALIDER_INTERMEDIAIRE,
-            'retourner' => TransitionAction::RETOURNER_CORRECTION,
+            'demander-validation' => TransitionAction::SOUMETTRE_VALIDATION_BUREAU,
+            'valider' => $this->correspondence->resolveValidateAction($document->getStatutCourant(), $document->getNiveauValidation()),
+            'retourner' => $this->correspondence->resolveReturnAction($document->getStatutCourant(), $document->getNiveauValidation()),
             'corriger' => TransitionAction::CORRIGER,
-            'rejeter' => TransitionAction::REJETER,
+            'rejeter' => $this->correspondence->resolveRejectAction($document->getStatutCourant(), $document->getNiveauValidation()),
             'bloquer' => TransitionAction::BLOQUER,
             'reprendre' => match ($document->getStatutAvantBlocage()) {
                 DocumentStatus::AFFECTE, DocumentStatus::MIS_EN_ACTION => TransitionAction::REPRENDRE_AFFECTATION,
@@ -92,7 +98,7 @@ final class TransitionController extends AbstractController
             'mettre-en-action' => 'Mettre en action',
             'demarrer' => 'Démarrer le traitement',
             'transmettre' => 'Transmettre',
-            'demander-validation' => 'Demander la validation',
+            'demander-validation' => 'Soumettre à la validation bureau',
             'valider' => 'Valider',
             'retourner' => 'Retourner pour correction',
             'corriger' => 'Reprendre les corrections',

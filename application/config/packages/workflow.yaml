@@ -16,6 +16,9 @@ framework:
                 - EN_TRAITEMENT
                 - TRANSMIS
                 - EN_ATTENTE_VALIDATION
+                - EN_ATTENTE_VALIDATION_BUREAU
+                - EN_ATTENTE_VALIDATION_DIVISION
+                - EN_ATTENTE_DECISION_DIRECTION
                 - RETOURNE_CORRECTION
                 - REJETE
                 - BLOQUE
@@ -27,18 +30,47 @@ framework:
                 affecter: { from: [MIS_EN_ACTION, AFFECTE], to: AFFECTE }
                 demarrer_traitement: { from: AFFECTE, to: EN_TRAITEMENT }
                 transmettre: { from: EN_TRAITEMENT, to: TRANSMIS }
-                demander_validation: { from: TRANSMIS, to: EN_ATTENTE_VALIDATION }
-                valider_intermediaire: { from: EN_ATTENTE_VALIDATION, to: EN_ATTENTE_VALIDATION }
-                valider_final: { from: EN_ATTENTE_VALIDATION, to: VALIDE }
-                retourner_correction: { from: EN_ATTENTE_VALIDATION, to: RETOURNE_CORRECTION }
+
+                # Phase 3 — circuit hiérarchique
+                soumettre_validation_bureau: { from: TRANSMIS, to: EN_ATTENTE_VALIDATION_BUREAU }
+                demander_validation: { from: TRANSMIS, to: EN_ATTENTE_VALIDATION_BUREAU }
+                valider_bureau: { from: EN_ATTENTE_VALIDATION_BUREAU, to: EN_ATTENTE_VALIDATION_DIVISION }
+                retourner_bureau: { from: EN_ATTENTE_VALIDATION_BUREAU, to: RETOURNE_CORRECTION }
+                rejeter_bureau: { from: EN_ATTENTE_VALIDATION_BUREAU, to: REJETE }
+                valider_division: { from: EN_ATTENTE_VALIDATION_DIVISION, to: EN_ATTENTE_DECISION_DIRECTION }
+                retourner_division: { from: EN_ATTENTE_VALIDATION_DIVISION, to: RETOURNE_CORRECTION }
+                rejeter_division: { from: EN_ATTENTE_VALIDATION_DIVISION, to: REJETE }
+                soumettre_direction: { from: EN_ATTENTE_VALIDATION_DIVISION, to: EN_ATTENTE_DECISION_DIRECTION }
+                valider_direction: { from: EN_ATTENTE_DECISION_DIRECTION, to: VALIDE }
+                retourner_direction: { from: EN_ATTENTE_DECISION_DIRECTION, to: RETOURNE_CORRECTION }
+                rejeter_direction: { from: EN_ATTENTE_DECISION_DIRECTION, to: REJETE }
+
+                # Legacy Phase 2 (données EN_ATTENTE_VALIDATION encore présentes)
+                valider_intermediaire:
+                    from: [EN_ATTENTE_VALIDATION, EN_ATTENTE_VALIDATION_BUREAU]
+                    to: EN_ATTENTE_VALIDATION_DIVISION
+                valider_division_legacy:
+                    from: EN_ATTENTE_VALIDATION
+                    to: EN_ATTENTE_DECISION_DIRECTION
+                valider_final:
+                    from: [EN_ATTENTE_VALIDATION, EN_ATTENTE_VALIDATION_DIVISION, EN_ATTENTE_DECISION_DIRECTION]
+                    to: VALIDE
+                retourner_correction:
+                    from: [EN_ATTENTE_VALIDATION, EN_ATTENTE_VALIDATION_BUREAU, EN_ATTENTE_VALIDATION_DIVISION, EN_ATTENTE_DECISION_DIRECTION]
+                    to: RETOURNE_CORRECTION
+                rejeter:
+                    from: [EN_ATTENTE_VALIDATION, EN_ATTENTE_VALIDATION_BUREAU, EN_ATTENTE_VALIDATION_DIVISION, EN_ATTENTE_DECISION_DIRECTION]
+                    to: REJETE
+
                 corriger: { from: RETOURNE_CORRECTION, to: EN_TRAITEMENT }
-                rejeter: { from: EN_ATTENTE_VALIDATION, to: REJETE }
                 bloquer_depuis_mise_en_action: { from: MIS_EN_ACTION, to: BLOQUE }
                 bloquer_depuis_affecte: { from: AFFECTE, to: BLOQUE }
                 bloquer_depuis_traitement: { from: [EN_TRAITEMENT, RETOURNE_CORRECTION], to: BLOQUE }
-                bloquer_depuis_validation: { from: [TRANSMIS, EN_ATTENTE_VALIDATION], to: BLOQUE }
+                bloquer_depuis_validation:
+                    from: [TRANSMIS, EN_ATTENTE_VALIDATION, EN_ATTENTE_VALIDATION_BUREAU, EN_ATTENTE_VALIDATION_DIVISION, EN_ATTENTE_DECISION_DIRECTION]
+                    to: BLOQUE
                 reprendre_affectation: { from: BLOQUE, to: AFFECTE }
                 reprendre_traitement: { from: BLOQUE, to: EN_TRAITEMENT }
-                reprendre_validation: { from: BLOQUE, to: EN_ATTENTE_VALIDATION }
-                cloturer: { from: [VALIDE, REJETE], to: CLOTURE }
+                reprendre_validation: { from: BLOQUE, to: EN_ATTENTE_VALIDATION_BUREAU }
+                cloturer: { from: VALIDE, to: CLOTURE }
                 archiver: { from: CLOTURE, to: ARCHIVE }

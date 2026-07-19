@@ -79,7 +79,14 @@ final class TacheRepository extends ServiceEntityRepository
             ->andWhere('t.echeance < :now')
             ->andWhere('t.statut IN (:active)')
             ->setParameter('now', $now)
-            ->setParameter('active', [TaskStatus::AFFECTEE->value, TaskStatus::EN_COURS->value, TaskStatus::EN_ATTENTE_VALIDATION->value])
+            ->setParameter('active', [
+                TaskStatus::AFFECTEE->value,
+                TaskStatus::EN_COURS->value,
+                TaskStatus::EN_ATTENTE_VALIDATION->value,
+                TaskStatus::EN_VALIDATION_BUREAU->value,
+                TaskStatus::EN_VALIDATION_DIVISION->value,
+                TaskStatus::EN_DECISION_DIRECTION->value,
+            ])
             ->getQuery()->getResult();
     }
 }
