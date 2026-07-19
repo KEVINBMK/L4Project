@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SYSTRA — Système de traçabilité administrative">
+    <meta name="theme-color" content="#0b4f9c">
+    <title>{% block title %}SYSTRA{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/branding/systra-mark-192.png') }}">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+</head>
+<body class="app-body">
+{% include 'components/decorative_background.html.twig' %}
+<header class="institutional-header sticky-header" data-sticky-header>
+    {% include 'components/tricolor_bar.html.twig' %}
+    <div class="container-fluid px-3 px-xl-4 institutional-header__main">
+        <button class="mobile-menu-button d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appMobileMenu" aria-controls="appMobileMenu" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        {% include 'components/brand_lockup.html.twig' with {href: path('app_dashboard'), compact: true} %}
+        <div class="institutional-header__nav d-none d-xl-flex">
+            {% include 'components/app_navigation.html.twig' %}
+        </div>
+        <div class="user-toolbar">
+            <a class="notification-button" href="{{ path('app_notifications_index') }}" aria-label="Consulter les notifications" title="Notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </a>
+            <div class="user-toolbar__identity d-none d-md-block">
+                <strong>{{ app.user.nomComplet }}</strong>
+                <small>{{ app.user.fonction ?: app.user.roles|first }}</small>
+            </div>
+            <form method="post" action="{{ path('app_logout') }}" class="d-inline">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                <button class="btn btn-sm btn-systra-outline" type="submit">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<div class="offcanvas offcanvas-start app-mobile-menu" tabindex="-1" id="appMobileMenu" aria-labelledby="appMobileMenuLabel">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title h5" id="appMobileMenuLabel">Navigation SYSTRA</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+    </div>
+    <div class="offcanvas-body">
+        {% include 'components/app_navigation.html.twig' %}
+        <div class="mobile-context mt-4">
+            <small>Bureau</small>
+            <strong>{{ app.user.bureau ? app.user.bureau.nom : 'Direction' }}</strong>
+        </div>
+    </div>
+</div>
+
+<main class="app-main page-transition">
+    <div class="container-xxl px-3 px-lg-4 py-4 py-lg-5">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </div>
+</main>
+
+{% include 'components/institutional_footer.html.twig' %}
+<button class="back-to-top" type="button" aria-label="Revenir en haut" data-back-to-top>↑</button>
+<script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/app.js') }}" defer></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Détection quotidienne des dossiers bloqués à 07h00
+0 7 * * * cd /chemin/vers/application && docker compose exec -T app php bin/console systra:detecter-blocages
+
+# Sauvegarde quotidienne de la base à 22h00
+0 22 * * * cd /chemin/vers/application && ./bin/backup-database.sh

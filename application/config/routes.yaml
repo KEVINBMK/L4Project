@@ -1,0 +1,11 @@
+shared_web_controllers:
+    resource: ../src/Shared/Presentation/Web/
+    type: attribute
+
+shared_api_controllers:
+    resource: ../src/Shared/Presentation/Api/
+    type: attribute
+
+module_controllers:
+    resource: ../src/Module/
+    type: attribute

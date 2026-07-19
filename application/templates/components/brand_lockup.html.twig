@@ -1,0 +1,13 @@
+{% set href = href|default(path(app.user ? 'app_dashboard' : 'app_home')) %}
+{% set compact = compact|default(false) %}
+<a href="{{ href }}" class="systra-brand {{ compact ? 'systra-brand--compact' : '' }}" aria-label="SYSTRA — Accueil">
+    <img class="systra-brand__seal" src="{{ asset('images/branding/embleme-systra.png') }}" alt="" aria-hidden="true">
+    <span class="systra-brand__divider" aria-hidden="true">
+        <i></i><i></i><i></i>
+    </span>
+    <span class="systra-brand__copy">
+        <strong>SYSTRA</strong>
+        <small>Système de traçabilité administrative</small>
+        <em>Ministère du Plan — DANTIC</em>
+    </span>
+</a>

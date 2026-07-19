@@ -1,0 +1,31 @@
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Dossiers DANTIC</span><strong class="metric-value text-primary">{{ total }}</strong></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Décisions à prendre</span><strong class="metric-value text-warning">{{ final_validations }}</strong></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Bloqués</span><strong class="metric-value text-danger">{{ blocked|length }}</strong></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Clôturés</span><strong class="metric-value text-success">{{ closed }}</strong></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Dossiers sensibles / bloqués</h2></div>
+            <ul class="list-group list-group-flush">
+                {% for document in blocked %}
+                    <li class="list-group-item"><a href="{{ path('app_documents_show', {publicId: document.publicId}) }}">{{ document.reference }}</a> — {{ document.designation }}</li>
+                {% else %}
+                    <li class="list-group-item text-secondary">Aucun dossier bloqué.</li>
+                {% endfor %}
+            </ul>
+            <div class="card-body"><a class="btn btn-primary btn-sm" href="{{ path('app_validations_index') }}">Décisions finales</a></div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Indicateurs par bureau</h2></div>
+            <ul class="list-group list-group-flush">
+                {% for row in by_bureau %}
+                    <li class="list-group-item d-flex justify-content-between"><span>{{ row.bureau }}</span><strong>{{ row.total }}</strong></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>

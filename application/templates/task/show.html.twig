@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tâche {{ task.titre }} — SYSTRA{% endblock %}
+{% block body %}
+<div class="page-heading d-flex flex-wrap justify-content-between gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Tâche</span>
+        <h1 class="h2 mb-1">{{ task.titre }}</h1>
+        <p class="text-secondary mb-0">Document {{ document.reference }} — {{ task.statut.label }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-primary" href="{{ path('app_documents_show', {publicId: document.publicId}) }}">Voir le dossier</a>
+        {% if task.statut.value == 'AFFECTEE' and is_granted('TACHE_START', task) %}
+            <form method="post" action="{{ path('app_tasks_start', {publicId: task.publicId}) }}" onsubmit="return confirm('Démarrer le traitement ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('task_start_' ~ task.publicId) }}">
+                <button class="btn btn-primary" type="submit">Commencer</button>
+            </form>
+        {% endif %}
+        {% if task.statut.value == 'EN_COURS' and is_granted('TACHE_TRANSMIT', task) %}
+            <form method="post" action="{{ path('app_tasks_transmit', {publicId: task.publicId}) }}" onsubmit="return confirm('Transmettre le travail ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('task_transmit_' ~ task.publicId) }}">
+                <input type="hidden" name="observation" value="">
+                <button class="btn btn-warning" type="submit">Transmettre</button>
+            </form>
+        {% endif %}
+        {% if is_granted('DOCUMENT_ASSIGN', document) %}
+            <a class="btn btn-outline-secondary" href="{{ path('app_tasks_assign', {documentPublicId: document.publicId}) }}">Réaffecter</a>
+        {% endif %}
+    </div>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Priorité</dt><dd class="col-sm-9">{{ task.priorite.label }}</dd>
+            <dt class="col-sm-3">Échéance</dt><dd class="col-sm-9">{{ task.echeance ? task.echeance|date('d/m/Y H:i') : '—' }}</dd>
+            <dt class="col-sm-3">Responsable officiel</dt><dd class="col-sm-9">{{ task.responsableOfficiel.nomComplet }}</dd>
+            <dt class="col-sm-3">Exécutant réel</dt><dd class="col-sm-9">{{ task.executantReel ? task.executantReel.nomComplet : '—' }}</dd>
+            <dt class="col-sm-3">Motif d’écart</dt><dd class="col-sm-9">{{ task.motifEcart ? task.motifEcart.label : '—' }}</dd>
+            <dt class="col-sm-3">Bureau responsable</dt><dd class="col-sm-9">{{ task.bureauResponsable ? task.bureauResponsable.nom : '—' }}</dd>
+            <dt class="col-sm-3">Instruction</dt><dd class="col-sm-9">{{ task.description ?: '—' }}</dd>
+            <dt class="col-sm-3">Démarrée le</dt><dd class="col-sm-9">{{ task.demarreeLe ? task.demarreeLe|date('d/m/Y H:i') : '—' }}</dd>
+            <dt class="col-sm-3">Transmise le</dt><dd class="col-sm-9">{{ task.transmiseLe ? task.transmiseLe|date('d/m/Y H:i') : '—' }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

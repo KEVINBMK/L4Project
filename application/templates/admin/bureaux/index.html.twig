@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+{% block title %}Bureaux — Administration{% endblock %}
+{% block body %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Administration</span>
+        <h1 class="h2 mb-1">Bureaux</h1>
+    </div>
+    <a class="btn btn-primary" href="{{ path('app_admin_bureau_new') }}">Nouveau bureau</a>
+</div>
+<div class="card border-0 shadow-sm">
+    <ul class="list-group list-group-flush">
+        {% for bureau in bureaux %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span><strong>{{ bureau.code }}</strong> — {{ bureau.nom }}</span>
+                <span class="badge text-bg-{{ bureau.actif ? 'success' : 'secondary' }}">{{ bureau.actif ? 'Actif' : 'Inactif' }}</span>
+            </li>
+        {% else %}
+            <li class="list-group-item text-secondary">Aucun bureau.</li>
+        {% endfor %}
+    </ul>
+</div>
+<p class="mt-3"><a href="{{ path('app_admin_index') }}">← Retour administration</a></p>
+{% endblock %}

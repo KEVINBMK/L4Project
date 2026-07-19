@@ -1,0 +1,4 @@
+Bootstrap is licensed under the MIT License.
+Copyright 2011-2025 The Bootstrap Authors.
+Source: https://getbootstrap.com/
+The full license text is available at https://github.com/twbs/bootstrap/blob/main/LICENSE

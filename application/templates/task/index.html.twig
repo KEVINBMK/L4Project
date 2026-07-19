@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tâches — SYSTRA{% endblock %}
+{% block body %}
+<div class="page-heading mb-4">
+    <span class="eyebrow">Exécution</span>
+    <h1 class="h2">Tâches</h1>
+</div>
+<div class="card border-0 shadow-sm">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead><tr><th>Titre</th><th>Dossier</th><th>Responsable officiel</th><th>Exécutant réel</th><th>Priorité</th><th>Échéance</th><th>Statut</th></tr></thead>
+<tbody>
+{% for task in tasks %}
+<tr>
+<td><a href="{{ path('app_tasks_show', {publicId: task.publicId}) }}">{{ task.titre }}</a></td>
+<td><a href="{{ path('app_documents_show', {publicId: task.document.publicId}) }}">{{ task.document.reference }}</a></td>
+<td>{{ task.responsableOfficiel.nomComplet }}</td>
+<td>{{ task.executantReel ? task.executantReel.nomComplet : task.responsableOfficiel.nomComplet }}</td>
+<td>{{ task.priorite.label }}</td>
+<td>{{ task.echeance ? task.echeance|date('d/m/Y H:i') : '—' }}</td>
+<td><span class="badge text-bg-light">{{ task.statut.label }}</span></td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="text-center py-5 text-secondary">Aucune tâche à afficher.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endblock %}

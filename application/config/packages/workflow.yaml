@@ -1,0 +1,44 @@
+framework:
+    workflows:
+        document_lifecycle:
+            type: state_machine
+            supports:
+                - App\Module\Document\Domain\Entity\Document
+            marking_store:
+                type: method
+                property: workflowStatus
+            initial_marking: ENREGISTRE
+            places:
+                - RECU
+                - ENREGISTRE
+                - MIS_EN_ACTION
+                - AFFECTE
+                - EN_TRAITEMENT
+                - TRANSMIS
+                - EN_ATTENTE_VALIDATION
+                - RETOURNE_CORRECTION
+                - REJETE
+                - BLOQUE
+                - VALIDE
+                - CLOTURE
+                - ARCHIVE
+            transitions:
+                mettre_en_action: { from: ENREGISTRE, to: MIS_EN_ACTION }
+                affecter: { from: [MIS_EN_ACTION, AFFECTE], to: AFFECTE }
+                demarrer_traitement: { from: AFFECTE, to: EN_TRAITEMENT }
+                transmettre: { from: EN_TRAITEMENT, to: TRANSMIS }
+                demander_validation: { from: TRANSMIS, to: EN_ATTENTE_VALIDATION }
+                valider_intermediaire: { from: EN_ATTENTE_VALIDATION, to: EN_ATTENTE_VALIDATION }
+                valider_final: { from: EN_ATTENTE_VALIDATION, to: VALIDE }
+                retourner_correction: { from: EN_ATTENTE_VALIDATION, to: RETOURNE_CORRECTION }
+                corriger: { from: RETOURNE_CORRECTION, to: EN_TRAITEMENT }
+                rejeter: { from: EN_ATTENTE_VALIDATION, to: REJETE }
+                bloquer_depuis_mise_en_action: { from: MIS_EN_ACTION, to: BLOQUE }
+                bloquer_depuis_affecte: { from: AFFECTE, to: BLOQUE }
+                bloquer_depuis_traitement: { from: [EN_TRAITEMENT, RETOURNE_CORRECTION], to: BLOQUE }
+                bloquer_depuis_validation: { from: [TRANSMIS, EN_ATTENTE_VALIDATION], to: BLOQUE }
+                reprendre_affectation: { from: BLOQUE, to: AFFECTE }
+                reprendre_traitement: { from: BLOQUE, to: EN_TRAITEMENT }
+                reprendre_validation: { from: BLOQUE, to: EN_ATTENTE_VALIDATION }
+                cloturer: { from: [VALIDE, REJETE], to: CLOTURE }
+                archiver: { from: CLOTURE, to: ARCHIVE }

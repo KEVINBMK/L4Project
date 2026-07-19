@@ -1,0 +1,53 @@
+{% set route = app.request.attributes.get('_route')|default('') %}
+{% set roles = app.user ? app.user.roles : [] %}
+{% set is_admin_only = is_granted('ROLE_ADMIN') and roles|length == 2 %}
+{% set is_secretariat = is_granted('ROLE_SECRETARIAT') or is_granted('ROLE_SECRETAIRE_DIRECTION') %}
+{% set is_agent = is_granted('ROLE_AGENT') and not is_granted('ROLE_CHEF_BUREAU') and not is_granted('ROLE_CHEF_DIVISION') and not is_granted('ROLE_DIRECTRICE') %}
+{% set is_chef_bureau = is_granted('ROLE_CHEF_BUREAU') and not is_granted('ROLE_CHEF_DIVISION') and not is_granted('ROLE_DIRECTRICE') %}
+{% set is_chef_division = is_granted('ROLE_CHEF_DIVISION') and not is_granted('ROLE_DIRECTRICE') %}
+{% set is_directrice = is_granted('ROLE_DIRECTRICE') %}
+
+<nav class="institutional-nav institutional-nav--app" aria-label="Navigation de l’application">
+    <a class="institutional-nav__link {{ route == 'app_dashboard' ? 'active' }}" href="{{ path('app_dashboard') }}">Tableau de bord</a>
+
+    {% if is_admin_only %}
+        <a class="institutional-nav__link {{ route starts with 'app_admin' ? 'active' }}" href="{{ path('app_admin_index') }}">Administration</a>
+        <a class="institutional-nav__link {{ route == 'app_admin_users_index' ? 'active' }}" href="{{ path('app_admin_users_index') }}">Utilisateurs</a>
+        <a class="institutional-nav__link {{ route == 'app_admin_bureaux_index' ? 'active' }}" href="{{ path('app_admin_bureaux_index') }}">Bureaux</a>
+        <a class="institutional-nav__link {{ route == 'app_admin_roles_index' ? 'active' }}" href="{{ path('app_admin_roles_index') }}">Paramètres</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% elseif is_agent %}
+        <a class="institutional-nav__link {{ route starts with 'app_tasks' ? 'active' }}" href="{{ path('app_tasks_index') }}">Mes tâches</a>
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Mes dossiers</a>
+        <a class="institutional-nav__link {{ route starts with 'app_history' ? 'active' }}" href="{{ path('app_history_index') }}">Historique personnel</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% elseif is_secretariat %}
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Documents</a>
+        <a class="institutional-nav__link {{ route == 'app_documents_new' ? 'active' }}" href="{{ path('app_documents_new') }}">Réception</a>
+        <a class="institutional-nav__link {{ route starts with 'app_history' ? 'active' }}" href="{{ path('app_history_index') }}">Suivi administratif</a>
+        <a class="institutional-nav__link {{ route starts with 'app_rapport' ? 'active' }}" href="{{ path('app_rapport_index') }}">Rapports</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% elseif is_chef_bureau %}
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Dossiers du bureau</a>
+        <a class="institutional-nav__link {{ route starts with 'app_tasks' ? 'active' }}" href="{{ path('app_tasks_index') }}">Affectations</a>
+        <a class="institutional-nav__link {{ route starts with 'app_validations' ? 'active' }}" href="{{ path('app_validations_index') }}">Validations bureau</a>
+        <a class="institutional-nav__link {{ route starts with 'app_rapport' ? 'active' }}" href="{{ path('app_rapport_index') }}">Rapports du bureau</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% elseif is_chef_division %}
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Bureaux supervisés</a>
+        <a class="institutional-nav__link {{ route starts with 'app_validations' ? 'active' }}" href="{{ path('app_validations_index') }}">Validations division</a>
+        <a class="institutional-nav__link {{ route starts with 'app_history' ? 'active' }}" href="{{ path('app_history_index') }}">Blocages</a>
+        <a class="institutional-nav__link {{ route starts with 'app_rapport' ? 'active' }}" href="{{ path('app_rapport_index') }}">Rapports</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% elseif is_directrice %}
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Tous les dossiers</a>
+        <a class="institutional-nav__link {{ route starts with 'app_validations' ? 'active' }}" href="{{ path('app_validations_index') }}">Décisions finales</a>
+        <a class="institutional-nav__link {{ route starts with 'app_rapport' ? 'active' }}" href="{{ path('app_rapport_index') }}">Rapports globaux</a>
+        <a class="institutional-nav__link {{ route == 'app_dashboard' ? 'active' }}" href="{{ path('app_dashboard') }}">Indicateurs</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% else %}
+        <a class="institutional-nav__link {{ route starts with 'app_documents' ? 'active' }}" href="{{ path('app_documents_index') }}">Documents</a>
+        <a class="institutional-nav__link {{ route starts with 'app_tasks' ? 'active' }}" href="{{ path('app_tasks_index') }}">Tâches</a>
+        <a class="institutional-nav__link {{ route == 'app_profile_password' ? 'active' }}" href="{{ path('app_profile_password') }}">Mot de passe</a>
+    {% endif %}
+</nav>
