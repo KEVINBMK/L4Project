@@ -1,0 +1,88 @@
+# Composition de production SYSTRA (autonome — ne remplace pas compose.yaml).
+#
+# Usage :
+#   cp .env.prod.example .env.prod   # puis renseigner les secrets
+#   docker compose -f compose.prod.yaml --env-file .env.prod config
+#   docker compose -f compose.prod.yaml --env-file .env.prod up -d --build
+#
+# Exigences :
+# - APP_ENV=prod / APP_DEBUG=0
+# - pas de bind mount du code source
+# - pas de dépendances de développement dans l’image PHP
+# - MySQL non exposé sur l’hôte
+# - OPcache actif (image production)
+# - logs nginx vers stdout/stderr
+
+name: systra-prod
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - systra_internal
+    healthcheck:
+      test: ["CMD", "php-fpm", "-t"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web_production
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${APP_HTTP_PORT:-8080}:80"
+    networks:
+      - systra_internal
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1/api/v1/health/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  database:
+    image: mysql:8.4.0
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data_prod:/var/lib/mysql
+    networks:
+      - systra_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_data_prod:
+
+networks:
+  systra_internal:
+    driver: bridge

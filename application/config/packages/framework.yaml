@@ -4,9 +4,12 @@ framework:
 
     csrf_protection: true
     session:
+        name: SYSTRASESSID
         cookie_httponly: true
+        # auto : Secure uniquement sur HTTPS (ne casse pas HTTP local / tests)
         cookie_secure: auto
         cookie_samesite: lax
+        cookie_lifetime: 14400
 
     #esi: true
     #fragments: true
@@ -16,3 +19,15 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+
+when@prod:
+    framework:
+        session:
+            name: SYSTRASESSID
+            cookie_httponly: true
+            # Production HTTPS : Secure obligatoire. Dev/test conservent cookie_secure: auto.
+            cookie_secure: true
+            cookie_samesite: lax
+            cookie_lifetime: 14400
+        # Empêche l’indexation moteurs sur l’instance de production.
+        disallow_search_engine_index: true
