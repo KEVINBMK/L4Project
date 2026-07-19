@@ -31,7 +31,7 @@ final class DashboardController extends AbstractController
 
         $dashboard = $dashboardScope->dashboardFor($user);
         $dashboard['unread_notifications'] = $user->getId()
-            ? $notifications->countUnread((int) $user->getId())
+            ? $notifications->countUnreadForUser($user)
             : 0;
 
         return $this->render('dashboard/index.html.twig', $dashboard);

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ report.title }} — Aperçu SYSTRA</title>
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+            .report-sheet { box-shadow: none !important; border: none !important; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; }
+        }
+        .report-sheet { background: #fff; max-width: 960px; margin: 1.5rem auto; padding: 2rem; }
+        .report-identity { border-bottom: 3px solid #0b4f9c; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+<div class="no-print container py-3 text-end">
+    <a class="btn btn-outline-secondary" href="{{ path('app_rapport_index', criteria.toQueryParams) }}">Retour</a>
+    <button class="btn btn-primary" onclick="window.print()">Imprimer</button>
+</div>
+<article class="report-sheet shadow-sm border">
+    <header class="report-identity">
+        <p class="mb-1 text-uppercase small text-secondary">Ministère du Plan — DANTIC</p>
+        <h1 class="h3 mb-1">SYSTRA</h1>
+        <p class="mb-0">Système de traçabilité administrative</p>
+    </header>
+    <h2 class="h4">{{ report.title }}</h2>
+    <p class="text-secondary">{{ report.description }}</p>
+    <dl class="row small">
+        <dt class="col-sm-3">Périmètre</dt><dd class="col-sm-9">{{ report.scope_label }}</dd>
+        <dt class="col-sm-3">Période</dt><dd class="col-sm-9">{{ criteria.du|date('d/m/Y') }} → {{ criteria.au|date('d/m/Y') }}</dd>
+        <dt class="col-sm-3">Généré par</dt><dd class="col-sm-9">{{ report.generated_by }}</dd>
+        <dt class="col-sm-3">Date de génération</dt><dd class="col-sm-9">{{ report.generated_at|date('d/m/Y H:i') }}</dd>
+    </dl>
+
+    {% set ind = report.indicators %}
+    {% if ind.documents %}
+    <h3 class="h5 mt-4">Indicateurs</h3>
+    <ul>
+        <li>Documents visibles : {{ ind.documents.total }}</li>
+        <li>Tâches en retard : {{ ind.taches.en_retard }}</li>
+        <li>Bloqués : {{ ind.documents.bloques }} — Rejetés : {{ ind.documents.rejetes }}</li>
+        <li>Délai moyen enregistrement → mise en action :
+            {% if ind.delais_heures.enregistrement_mise_en_action is not null %}
+                {{ ind.delais_heures.enregistrement_mise_en_action|number_format(1, ',', ' ') }} h
+            {% else %}Non disponible{% endif %}
+        </li>
+    </ul>
+    {% elseif ind.technique %}
+    <h3 class="h5 mt-4">Indicateurs techniques</h3>
+    <ul>
+        <li>Utilisateurs actifs : {{ ind.technique.utilisateurs_actifs }}</li>
+        <li>Utilisateurs désactivés : {{ ind.technique.utilisateurs_desactives }}</li>
+        <li>Bureaux actifs : {{ ind.technique.bureaux_actifs }}</li>
+    </ul>
+    {% endif %}
+
+    <h3 class="h5 mt-4">Tableau principal</h3>
+    <table class="table table-sm table-bordered">
+        <thead><tr>{% for h in report.document_headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in report.document_rows %}
+            <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% else %}
+            <tr><td colspan="{{ report.document_headers|length }}">Aucun résultat.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</article>
+</body>
+</html>

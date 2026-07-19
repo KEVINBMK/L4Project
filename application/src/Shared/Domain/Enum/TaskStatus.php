@@ -49,4 +49,31 @@ enum TaskStatus: string
             self::EN_DECISION_DIRECTION,
         ], true);
     }
+
+    public function isTerminal(): bool
+    {
+        return \in_array($this, [
+            self::TERMINEE,
+            self::CLOTUREE,
+            self::REJETEE,
+        ], true);
+    }
+
+    /** Statuts encore suivis pour le calcul des retards. */
+    public static function nonTerminalCases(): array
+    {
+        return array_values(array_filter(
+            self::cases(),
+            static fn (self $status): bool => !$status->isTerminal(),
+        ));
+    }
+
+    /** @return list<string> */
+    public static function nonTerminalValues(): array
+    {
+        return array_map(
+            static fn (self $status): string => $status->value,
+            self::nonTerminalCases(),
+        );
+    }
 }

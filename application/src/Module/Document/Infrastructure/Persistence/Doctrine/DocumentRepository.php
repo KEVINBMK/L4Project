@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Module\Document\Infrastructure\Persistence\Doctrine;
 
+use App\Module\Document\Application\Dto\DocumentSearchCriteria;
 use App\Module\Document\Domain\Entity\Document;
 use App\Module\Organisation\Domain\Entity\User;
 use App\Module\Tache\Domain\Entity\Tache;
@@ -39,6 +40,38 @@ final class DocumentRepository extends ServiceEntityRepository
         $this->applyReportFilters($qb, $status, $bureauPublicId, null, null, null, $query);
 
         return $qb->getQuery()->getResult();
+    }
+
+    /**
+     * @return array{items: list<Document>, total: int, page: int, pages: int, perPage: int}
+     */
+    public function searchAdvanced(User $user, DocumentSearchCriteria $criteria): array
+    {
+        $qb = $this->visibleQueryBuilder($user);
+        $this->applyAdvancedFilters($qb, $criteria);
+
+        $total = (int) (clone $qb)
+            ->select('COUNT(DISTINCT d.id)')
+            ->resetDQLPart('orderBy')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $pages = max(1, (int) ceil($total / $criteria->perPage));
+        $page = min($criteria->page, $pages);
+        $items = $qb
+            ->orderBy('d.createdAt', 'DESC')
+            ->setFirstResult(($page - 1) * $criteria->perPage)
+            ->setMaxResults($criteria->perPage)
+            ->getQuery()
+            ->getResult();
+
+        return [
+            'items' => $items,
+            'total' => $total,
+            'page' => $page,
+            'pages' => $pages,
+            'perPage' => $criteria->perPage,
+        ];
     }
 
     /** @return list<Document> */
@@ -147,6 +180,22 @@ final class DocumentRepository extends ServiceEntityRepository
             ->getQuery()->getSingleScalarResult();
     }
 
+    /** @return list<array{bureau: string, total: int}> */
+    public function countByBureauForUser(User $user): array
+    {
+        $rows = $this->visibleQueryBuilder($user)
+            ->select('b.nom AS bureau, COUNT(DISTINCT d.id) AS total')
+            ->groupBy('b.id, b.nom')
+            ->orderBy('b.nom', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_map(
+            static fn (array $row): array => ['bureau' => (string) $row['bureau'], 'total' => (int) $row['total']],
+            $rows,
+        );
+    }
+
     /** @deprecated Use countsForUser */
     public function dashboardCounts(): array
     {
@@ -242,6 +291,77 @@ final class DocumentRepository extends ServiceEntityRepository
         }
         if ($to) {
             $qb->andWhere('d.dateReception <= :to')->setParameter('to', $to);
+        }
+    }
+
+    private function applyAdvancedFilters(QueryBuilder $qb, DocumentSearchCriteria $criteria): void
+    {
+        if (!$criteria->includeArchives && !in_array($criteria->quickFilter, ['archives', 'archives_seules'], true)) {
+            $qb->andWhere('d.statutCourant != :archiveStatus')->setParameter('archiveStatus', DocumentStatus::ARCHIVE);
+        }
+
+        if ($criteria->reference !== null) {
+            $qb->andWhere('LOWER(d.reference) LIKE :reference')
+                ->setParameter('reference', '%'.mb_strtolower($criteria->reference).'%');
+        }
+        if ($criteria->objet !== null) {
+            $qb->andWhere('LOWER(d.designation) LIKE :objet')
+                ->setParameter('objet', '%'.mb_strtolower($criteria->objet).'%');
+        }
+        if ($criteria->query !== null) {
+            $qb->andWhere('LOWER(d.reference) LIKE :query OR LOWER(d.designation) LIKE :query OR LOWER(d.provenance) LIKE :query OR LOWER(d.destination) LIKE :query')
+                ->setParameter('query', '%'.mb_strtolower($criteria->query).'%');
+        }
+        if ($criteria->typeCode !== null) {
+            $qb->andWhere('t.code = :typeCode')->setParameter('typeCode', strtoupper($criteria->typeCode));
+        }
+        if (($statuses = $criteria->resolvedStatuses()) !== null) {
+            $qb->andWhere('d.statutCourant IN (:statuses)')
+                ->setParameter('statuses', array_map(static fn (DocumentStatus $status): string => $status->value, $statuses));
+        }
+        if ($criteria->bureauOriginePublicId !== null) {
+            $qb->leftJoin('d.bureauOrigine', 'bo')->addSelect('bo')
+                ->andWhere('bo.publicId = :bureauOrigine')->setParameter('bureauOrigine', $criteria->bureauOriginePublicId);
+        }
+        if ($criteria->bureauCourantPublicId !== null) {
+            $qb->andWhere('b.publicId = :bureauCourant')->setParameter('bureauCourant', $criteria->bureauCourantPublicId);
+        }
+        foreach (['provenance' => 'provenance', 'destination' => 'destination'] as $field => $property) {
+            if ($criteria->{$field} !== null) {
+                $qb->andWhere(sprintf('LOWER(d.%s) LIKE :%s', $property, $field))
+                    ->setParameter($field, '%'.mb_strtolower($criteria->{$field}).'%');
+            }
+        }
+        if (($confidentiality = $criteria->resolvedConfidentiality()) !== null) {
+            $qb->andWhere('d.niveauConfidentialite = :confidentiality')->setParameter('confidentiality', $confidentiality);
+        }
+        if ($criteria->dateReceptionMin !== null) {
+            $qb->andWhere('d.dateReception >= :dateReceptionMin')->setParameter('dateReceptionMin', $criteria->dateReceptionMin);
+        }
+        if ($criteria->dateReceptionMax !== null) {
+            $qb->andWhere('d.dateReception <= :dateReceptionMax')->setParameter('dateReceptionMax', $criteria->dateReceptionMax);
+        }
+        if ($criteria->dateEnregistrement !== null) {
+            $nextDay = $criteria->dateEnregistrement->modify('+1 day');
+            $qb->andWhere('d.createdAt >= :dateEnregistrement AND d.createdAt < :dateEnregistrementEnd')
+                ->setParameter('dateEnregistrement', $criteria->dateEnregistrement)
+                ->setParameter('dateEnregistrementEnd', $nextDay);
+        }
+        if ($criteria->createurPublicId !== null) {
+            $qb->andWhere('creator.publicId = :createur')->setParameter('createur', $criteria->createurPublicId);
+        }
+        if ($criteria->responsablePublicId !== null || $criteria->executantPublicId !== null) {
+            $qb->leftJoin(Tache::class, 'filterTask', 'WITH', 'filterTask.document = d');
+            if ($criteria->responsablePublicId !== null) {
+                $qb->leftJoin('filterTask.responsableOfficiel', 'filterResponsable')
+                    ->andWhere('filterResponsable.publicId = :responsable')
+                    ->setParameter('responsable', $criteria->responsablePublicId);
+            }
+            if ($criteria->executantPublicId !== null) {
+                $qb->leftJoin('filterTask.executantReel', 'filterExecutant')
+                    ->andWhere('filterExecutant.publicId = :executant')
+                    ->setParameter('executant', $criteria->executantPublicId);
+            }
         }
     }
 }

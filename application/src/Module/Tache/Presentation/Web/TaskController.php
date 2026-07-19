@@ -6,14 +6,19 @@ namespace App\Module\Tache\Presentation\Web;
 
 use App\Module\Document\Infrastructure\Persistence\Doctrine\DocumentRepository;
 use App\Module\Organisation\Domain\Entity\User;
+use App\Module\Organisation\Infrastructure\Persistence\Doctrine\BureauRepository;
+use App\Module\Organisation\Infrastructure\Persistence\Doctrine\UserRepository;
 use App\Module\Security\Infrastructure\Security\DocumentVoter;
 use App\Module\Security\Infrastructure\Security\TaskVoter;
+use App\Module\Tache\Application\Dto\TaskSearchCriteria;
 use App\Module\Tache\Application\Handler\AffecterTacheHandler;
 use App\Module\Tache\Application\Handler\DemarrerTraitementHandler;
 use App\Module\Tache\Application\Handler\TransmettreTacheHandler;
 use App\Module\Tache\Domain\Entity\Tache;
 use App\Module\Tache\Infrastructure\Persistence\Doctrine\TacheRepository;
 use App\Module\Tache\Presentation\Web\Form\TaskAssignmentType;
+use App\Shared\Domain\Enum\Priority;
+use App\Shared\Domain\Enum\TaskStatus;
 use App\Shared\Domain\Exception\BusinessRuleViolation;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,14 +29,30 @@ use Symfony\Component\Routing\Attribute\Route;
 final class TaskController extends AbstractController
 {
     #[Route('', name: 'app_tasks_index', methods: ['GET'])]
-    public function index(TacheRepository $tasks): Response
+    public function index(
+        Request $request,
+        TacheRepository $tasks,
+        BureauRepository $bureaux,
+        UserRepository $users,
+    ): Response
     {
         $user = $this->getUser();
         if (!$user instanceof User || $user->getId() === null) {
             throw $this->createAccessDeniedException();
         }
 
-        return $this->render('task/index.html.twig', ['tasks' => $tasks->findVisibleForUser($user)]);
+        $criteria = TaskSearchCriteria::fromRequest($request);
+        $result = $tasks->searchAdvanced($user, $criteria);
+
+        return $this->render('task/index.html.twig', [
+            'tasks' => $result['items'],
+            'statuses' => TaskStatus::cases(),
+            'priorities' => Priority::cases(),
+            'bureaux' => $bureaux->findBy(['actif' => true], ['nom' => 'ASC']),
+            'users' => $users->findActiveUsers(),
+            'criteria' => $criteria,
+            'pagination' => $result,
+        ]);
     }
 
     #[Route('/{publicId}', name: 'app_tasks_show', methods: ['GET'], priority: -10)]

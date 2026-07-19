@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Module\Administration\Application\Service;
 
 use App\Module\Document\Infrastructure\Persistence\Doctrine\DocumentRepository;
+use App\Module\Notification\Infrastructure\Persistence\Doctrine\NotificationRepository;
 use App\Module\Organisation\Domain\Entity\User;
 use App\Module\Organisation\Infrastructure\Persistence\Doctrine\BureauRepository;
 use App\Module\Organisation\Infrastructure\Persistence\Doctrine\UserRepository;
 use App\Module\Security\Domain\Service\DocumentVisibilityService;
+use App\Module\Tache\Application\Dto\TaskSearchCriteria;
 use App\Module\Tache\Infrastructure\Persistence\Doctrine\TacheRepository;
 use App\Shared\Domain\Enum\DocumentStatus;
 use App\Shared\Domain\Enum\TaskStatus;
@@ -22,6 +24,8 @@ final class DashboardScopeService
         private readonly TacheRepository $tasks,
         private readonly UserRepository $users,
         private readonly BureauRepository $bureaux,
+        private readonly AdministrativeIndicatorService $indicators,
+        private readonly NotificationRepository $notifications,
     ) {
     }
 
@@ -54,39 +58,27 @@ final class DashboardScopeService
             'to_transmit' => ($counts[DocumentStatus::ENREGISTRE->value] ?? 0) + ($counts[DocumentStatus::MIS_EN_ACTION->value] ?? 0),
             'pending_transmission' => $this->documents->searchVisible($user, null, DocumentStatus::ENREGISTRE->value, null, 10),
             'latest_documents' => $this->documents->latestForUser($user, 8),
+            'unread_notifications' => $this->unread($user),
+            'indicators' => $this->indicators->indicatorsFor($user),
         ];
     }
 
     /** @return array<string, mixed> */
     private function agentDashboard(User $user): array
     {
-        $tasks = $user->getId() ? $this->tasks->findVisibleForUser($user) : [];
         $now = new DateTimeImmutable();
-        $overdue = array_values(array_filter(
-            $tasks,
-            static fn ($task): bool => $task->getEcheance() !== null
-                && $task->getEcheance() < $now
-                && \in_array($task->getStatut(), [
-                    TaskStatus::AFFECTEE,
-                    TaskStatus::EN_COURS,
-                    TaskStatus::EN_ATTENTE_VALIDATION,
-                    TaskStatus::EN_VALIDATION_BUREAU,
-                    TaskStatus::EN_VALIDATION_DIVISION,
-                    TaskStatus::EN_DECISION_DIRECTION,
-                ], true),
-        ));
-        $toStart = array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::AFFECTEE));
-        $returned = array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::RETOURNEE_CORRECTION));
 
         return [
             'role_key' => 'agent',
             'partial' => 'dashboard/_agent.html.twig',
-            'tasks' => array_slice($tasks, 0, 10),
-            'overdue_tasks' => $overdue,
-            'tasks_to_start' => $toStart,
-            'returned_tasks' => $returned,
+            'tasks' => $this->tasks->searchAdvanced($user, new TaskSearchCriteria(perPage: 10))['items'],
+            'overdue_tasks' => $this->tasks->findOverdueForUser($user, $now, 10),
+            'tasks_to_start' => $this->tasks->searchAdvanced($user, new TaskSearchCriteria(statut: TaskStatus::AFFECTEE->value, perPage: 10))['items'],
+            'returned_tasks' => $this->tasks->searchAdvanced($user, new TaskSearchCriteria(quickFilter: 'retournee', perPage: 10))['items'],
             'latest_documents' => $this->documents->latestForUser($user, 8),
             'counts' => $this->documents->countsForUser($user),
+            'indicators' => $this->indicators->indicatorsFor($user),
+            'unread_notifications' => $this->unread($user),
         ];
     }
 
@@ -94,7 +86,6 @@ final class DashboardScopeService
     private function chefBureauDashboard(User $user): array
     {
         $counts = $this->documents->countsForUser($user);
-        $tasks = $this->tasks->findVisibleForUser($user);
 
         return [
             'role_key' => 'chef_bureau',
@@ -107,8 +98,11 @@ final class DashboardScopeService
                 + ($counts[DocumentStatus::EN_ATTENTE_VALIDATION->value] ?? 0),
             'returned' => $counts[DocumentStatus::RETOURNE_CORRECTION->value] ?? 0,
             'blocked' => $counts[DocumentStatus::BLOQUE->value] ?? 0,
-            'tasks_in_progress' => array_values(array_filter($tasks, static fn ($task): bool => $task->getStatut() === TaskStatus::EN_COURS)),
+            'tasks_in_progress' => $this->tasks->searchAdvanced($user, new TaskSearchCriteria(quickFilter: 'en_cours', perPage: 10))['items'],
+            'overdue_tasks' => $this->tasks->findOverdueForUser($user, new DateTimeImmutable(), 10),
             'latest_documents' => $this->documents->latestForUser($user, 8),
+            'indicators' => $this->indicators->indicatorsFor($user),
+            'unread_notifications' => $this->unread($user),
         ];
     }
 
@@ -128,6 +122,8 @@ final class DashboardScopeService
             'returned' => $counts[DocumentStatus::RETOURNE_CORRECTION->value] ?? 0,
             'by_bureau' => $this->documentsByBureau($user),
             'latest_documents' => $this->documents->latestForUser($user, 8),
+            'indicators' => $this->indicators->indicatorsFor($user),
+            'unread_notifications' => $this->unread($user),
         ];
     }
 
@@ -135,6 +131,7 @@ final class DashboardScopeService
     private function directriceDashboard(User $user): array
     {
         $counts = $this->documents->countsForUser($user);
+        $ind = $this->indicators->indicatorsFor($user);
 
         return [
             'role_key' => 'directrice',
@@ -148,44 +145,41 @@ final class DashboardScopeService
             'total' => array_sum($counts),
             'latest_documents' => $this->documents->latestForUser($user, 8),
             'by_bureau' => $this->documentsByBureau($user),
+            'indicators' => $ind,
+            'global_delay' => $ind['delais_heures']['global_validation'] ?? null,
+            'unread_notifications' => $this->unread($user),
         ];
     }
 
     /** @return array<string, mixed> */
     private function adminDashboard(User $user): array
     {
-        $allUsers = $this->users->findBy([], ['nom' => 'ASC']);
-        $active = count(array_filter($allUsers, static fn (User $u): bool => $u->isActif()));
-        $inactive = count($allUsers) - $active;
+        $tech = $this->indicators->indicatorsFor($user);
 
         return [
             'role_key' => 'administrateur',
             'partial' => 'dashboard/_administrateur.html.twig',
-            'users_active' => $active,
-            'users_inactive' => $inactive,
-            'bureaux_count' => count($this->bureaux->findBy(['actif' => true])),
+            'users_active' => $tech['technique']['utilisateurs_actifs'] ?? 0,
+            'users_inactive' => $tech['technique']['utilisateurs_desactives'] ?? 0,
+            'bureaux_count' => $tech['technique']['bureaux_actifs'] ?? 0,
+            'types_count' => $tech['technique']['types_documents_actifs'] ?? 0,
             'latest_logins' => array_slice(array_values(array_filter(
-                $allUsers,
+                $this->users->findBy([], ['nom' => 'ASC']),
                 static fn (User $u): bool => $u->getDerniereConnexion() !== null,
             )), 0, 8),
             'viewer' => $user,
+            'indicators' => $tech,
         ];
     }
 
     /** @return list<array{bureau: string, total: int}> */
     private function documentsByBureau(User $user): array
     {
-        $docs = $this->documents->latestForUser($user, 200);
-        $map = [];
-        foreach ($docs as $document) {
-            $name = $document->getBureauCourant()?->getNom() ?? '—';
-            $map[$name] = ($map[$name] ?? 0) + 1;
-        }
-        $rows = [];
-        foreach ($map as $bureau => $total) {
-            $rows[] = ['bureau' => $bureau, 'total' => $total];
-        }
+        return $this->documents->countByBureauForUser($user);
+    }
 
-        return $rows;
+    private function unread(User $user): int
+    {
+        return $user->getId() ? $this->notifications->countUnreadForUser($user) : 0;
     }
 }

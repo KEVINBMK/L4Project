@@ -23,8 +23,12 @@
             {% include 'components/app_navigation.html.twig' %}
         </div>
         <div class="user-toolbar">
-            <a class="notification-button" href="{{ path('app_notifications_index') }}" aria-label="Consulter les notifications" title="Notifications">
+            {% set unread_notifications = systra_unread_notification_count() %}
+            <a class="notification-button {{ unread_notifications > 0 ? 'notification-button--active' }}" href="{{ path('app_notifications_index', unread_notifications > 0 ? {filtre: 'unread'} : {}) }}" aria-label="Consulter les notifications{{ unread_notifications > 0 ? ' (' ~ unread_notifications ~ ' non lues)' : '' }}" title="Notifications">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                {% if unread_notifications > 0 %}
+                    <span class="notification-button__badge" aria-hidden="true">{{ unread_notifications > 99 ? '99+' : unread_notifications }}</span>
+                {% endif %}
             </a>
             <div class="user-toolbar__identity d-none d-md-block">
                 <strong>{{ app.user.nomComplet }}</strong>

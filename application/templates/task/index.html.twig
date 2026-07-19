@@ -5,6 +5,23 @@
     <span class="eyebrow">Exécution</span>
     <h1 class="h2">Tâches</h1>
 </div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body">
+<form class="row g-3" method="get">
+    <div class="col-md-4"><label class="form-label">Titre</label><input class="form-control" name="titre" value="{{ criteria.titre|default('') }}" placeholder="Intitulé de la tâche"></div>
+    <div class="col-md-3"><label class="form-label">Référence du dossier</label><input class="form-control" name="reference" value="{{ criteria.documentReference|default('') }}"></div>
+    <div class="col-md-3"><label class="form-label">Identifiant du dossier</label><input class="form-control" name="document" value="{{ criteria.documentPublicId|default('') }}"></div>
+    <div class="col-md-2"><label class="form-label">Statut</label><select class="form-select" name="statut"><option value="">Tous</option>{% for status in statuses %}<option value="{{ status.value }}" {{ criteria.statut == status.value ? 'selected' }}>{{ status.label }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Priorité</label><select class="form-select" name="priorite"><option value="">Toutes</option>{% for priority in priorities %}<option value="{{ priority.value }}" {{ criteria.priorite == priority.value ? 'selected' }}>{{ priority.label }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Vue rapide</label><select class="form-select" name="filtre"><option value="">Aucune</option><option value="non_affectee" {{ criteria.quickFilter == 'non_affectee' ? 'selected' }}>Non affectées</option><option value="en_cours" {{ criteria.quickFilter == 'en_cours' ? 'selected' }}>En cours</option><option value="en_validation" {{ criteria.quickFilter == 'en_validation' ? 'selected' }}>En validation</option><option value="terminee" {{ criteria.quickFilter == 'terminee' ? 'selected' }}>Terminées</option><option value="en_retard" {{ criteria.quickFilter == 'en_retard' ? 'selected' }}>En retard</option></select></div>
+    <div class="col-md-3"><label class="form-label">Bureau</label><select class="form-select" name="bureau"><option value="">Tous</option>{% for bureau in bureaux %}<option value="{{ bureau.publicId }}" {{ criteria.bureauPublicId == bureau.publicId ? 'selected' }}>{{ bureau.nom }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Responsable officiel</label><select class="form-select" name="responsable"><option value="">Tous</option>{% for filterUser in users %}<option value="{{ filterUser.publicId }}" {{ criteria.responsablePublicId == filterUser.publicId ? 'selected' }}>{{ filterUser.nomComplet }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Exécutant réel</label><select class="form-select" name="executant"><option value="">Tous</option>{% for filterUser in users %}<option value="{{ filterUser.publicId }}" {{ criteria.executantPublicId == filterUser.publicId ? 'selected' }}>{{ filterUser.nomComplet }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Créateur</label><select class="form-select" name="createur"><option value="">Tous</option>{% for filterUser in users %}<option value="{{ filterUser.publicId }}" {{ criteria.createurPublicId == filterUser.publicId ? 'selected' }}>{{ filterUser.nomComplet }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Échéance du</label><input type="date" class="form-control" name="echeance_min" value="{{ criteria.echeanceMin ? criteria.echeanceMin|date('Y-m-d') : '' }}"></div>
+    <div class="col-md-2"><label class="form-label">Échéance au</label><input type="date" class="form-control" name="echeance_max" value="{{ criteria.echeanceMax ? criteria.echeanceMax|date('Y-m-d') : '' }}"></div>
+    <div class="col-md-3 d-flex align-items-end gap-3"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="en_retard" value="1" id="en-retard" {{ criteria.enRetard ? 'checked' }}><label class="form-check-label" for="en-retard">En retard</label></div><button class="btn btn-primary">Rechercher</button><a class="btn btn-outline-secondary" href="{{ path('app_tasks_index') }}">Réinitialiser</a></div>
+</form>
+</div></div>
 <div class="card border-0 shadow-sm">
 <div class="table-responsive">
 <table class="table table-hover align-middle mb-0">
@@ -27,4 +44,5 @@
 </table>
 </div>
 </div>
+{% if pagination.pages > 1 %}<nav class="mt-4" aria-label="Pagination des tâches"><ul class="pagination justify-content-center mb-0">{% for page in 1..pagination.pages %}<li class="page-item {{ page == pagination.page ? 'active' }}"><a class="page-link" href="{{ path('app_tasks_index', criteria.toQueryParams|merge({page: page})) }}">{{ page }}</a></li>{% endfor %}</ul></nav>{% endif %}
 {% endblock %}

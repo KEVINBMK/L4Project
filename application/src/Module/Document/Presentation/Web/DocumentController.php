@@ -4,21 +4,24 @@ declare(strict_types=1);
 
 namespace App\Module\Document\Presentation\Web;
 
+use App\Module\Document\Application\Dto\DocumentSearchCriteria;
 use App\Module\Document\Application\Handler\EnregistrerDocumentHandler;
 use App\Module\Document\Application\Handler\ModifierDocumentHandler;
 use App\Module\Document\Domain\Entity\Document;
 use App\Module\Document\Infrastructure\Persistence\Doctrine\DocumentRepository;
+use App\Module\Document\Infrastructure\Persistence\Doctrine\TypeDocumentRepository;
 use App\Module\Document\Presentation\Web\Form\DocumentType;
-use App\Module\Organisation\Domain\Entity\Bureau;
 use App\Module\Organisation\Domain\Entity\User;
+use App\Module\Organisation\Infrastructure\Persistence\Doctrine\BureauRepository;
+use App\Module\Organisation\Infrastructure\Persistence\Doctrine\UserRepository;
 use App\Module\Security\Domain\Service\RolePolicy;
 use App\Module\Security\Infrastructure\Security\DocumentVoter;
 use App\Module\Tache\Infrastructure\Persistence\Doctrine\TacheRepository;
 use App\Module\Tracabilite\Infrastructure\Persistence\Doctrine\HistoriqueActionRepository;
 use App\Module\Validation\Infrastructure\Persistence\Doctrine\ValidationRepository;
 use App\Shared\Domain\Enum\DocumentStatus;
+use App\Shared\Domain\Enum\ConfidentialityLevel;
 use App\Shared\Domain\Exception\BusinessRuleViolation;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,7 +31,14 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DocumentController extends AbstractController
 {
     #[Route('', name: 'app_documents_index', methods: ['GET'])]
-    public function index(Request $request, DocumentRepository $documents, EntityManagerInterface $entityManager, RolePolicy $rolePolicy): Response
+    public function index(
+        Request $request,
+        DocumentRepository $documents,
+        BureauRepository $bureaux,
+        TypeDocumentRepository $types,
+        UserRepository $users,
+        RolePolicy $rolePolicy,
+    ): Response
     {
         $user = $this->getUser();
         if (!$user instanceof User) {
@@ -39,18 +49,18 @@ final class DocumentController extends AbstractController
         } catch (BusinessRuleViolation $exception) {
             throw $this->createAccessDeniedException($exception->getMessage());
         }
-        $bureaux = $entityManager->getRepository(Bureau::class)->findBy(['actif' => true], ['nom' => 'ASC']);
+        $criteria = DocumentSearchCriteria::fromRequest($request);
+        $result = $documents->searchAdvanced($user, $criteria);
 
         return $this->render('document/index.html.twig', [
-            'documents' => $documents->searchVisible(
-                $user,
-                $request->query->getString('q') ?: null,
-                $request->query->getString('statut') ?: null,
-                $request->query->getString('bureau') ?: null,
-            ),
+            'documents' => $result['items'],
             'statuses' => DocumentStatus::cases(),
-            'bureaux' => $bureaux,
-            'filters' => $request->query->all(),
+            'confidentialities' => ConfidentialityLevel::cases(),
+            'bureaux' => $bureaux->findBy(['actif' => true], ['nom' => 'ASC']),
+            'types' => $types->findBy(['actif' => true], ['ordreAffichage' => 'ASC', 'libelle' => 'ASC']),
+            'users' => $users->findActiveUsers(),
+            'criteria' => $criteria,
+            'pagination' => $result,
         ]);
     }
 
