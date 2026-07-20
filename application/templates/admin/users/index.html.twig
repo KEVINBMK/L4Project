@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}Utilisateurs — Administration{% endblock %}
+{% block title %}Utilisateurs | Administration{% endblock %}
 {% block body %}
 <div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
@@ -28,8 +28,8 @@
                 <tr>
                     <td>{{ user.nomComplet }}</td>
                     <td>{{ user.email }}</td>
-                    <td>{{ user.matricule ?: '—' }}</td>
-                    <td>{{ user.bureau ? user.bureau.nom : '—' }}</td>
+                    <td>{{ user.matricule ?: 'Non renseigné' }}</td>
+                    <td>{{ user.bureau ? user.bureau.nom : 'Non renseigné' }}</td>
                     <td>{{ user.roles|filter(r => r != 'ROLE_USER')|join(', ') }}</td>
                     <td>{{ user.actif ? 'Actif' : 'Désactivé' }}</td>
                     <td class="text-end">

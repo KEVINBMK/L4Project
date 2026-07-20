@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}{{ user.nomComplet }} — Administration{% endblock %}
+{% block title %}{{ user.nomComplet }} | Administration{% endblock %}
 {% block body %}
 <div class="page-heading d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
     <div>
@@ -26,11 +26,11 @@
     <div class="card-body">
         <dl class="row mb-0">
             <dt class="col-sm-3">Prénom</dt><dd class="col-sm-9">{{ user.prenom }}</dd>
-            <dt class="col-sm-3">Postnom</dt><dd class="col-sm-9">{{ user.postnom ?: '—' }}</dd>
+            <dt class="col-sm-3">Postnom</dt><dd class="col-sm-9">{{ user.postnom ?: 'Non renseigné' }}</dd>
             <dt class="col-sm-3">Nom</dt><dd class="col-sm-9">{{ user.nom }}</dd>
-            <dt class="col-sm-3">Matricule</dt><dd class="col-sm-9">{{ user.matricule ?: '—' }}</dd>
-            <dt class="col-sm-3">Fonction</dt><dd class="col-sm-9">{{ user.fonction ?: '—' }}</dd>
-            <dt class="col-sm-3">Bureau</dt><dd class="col-sm-9">{{ user.bureau ? user.bureau.nom : '—' }}</dd>
+            <dt class="col-sm-3">Matricule</dt><dd class="col-sm-9">{{ user.matricule ?: 'Non renseigné' }}</dd>
+            <dt class="col-sm-3">Fonction</dt><dd class="col-sm-9">{{ user.fonction ?: 'Non renseigné' }}</dd>
+            <dt class="col-sm-3">Bureau</dt><dd class="col-sm-9">{{ user.bureau ? user.bureau.nom : 'Non renseigné' }}</dd>
             <dt class="col-sm-3">Rôles</dt><dd class="col-sm-9">{{ user.roles|filter(r => r != 'ROLE_USER')|join(', ') }}</dd>
             <dt class="col-sm-3">État</dt><dd class="col-sm-9">{{ user.actif ? 'Actif' : 'Désactivé' }}</dd>
             <dt class="col-sm-3">Créé le</dt><dd class="col-sm-9">{{ user.createdAt|date('d/m/Y H:i') }}</dd>

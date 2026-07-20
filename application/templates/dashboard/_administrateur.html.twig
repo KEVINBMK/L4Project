@@ -1,33 +1,16 @@
-<div class="alert alert-info">Espace technique : aucun dossier métier n’est affiché automatiquement pour ROLE_ADMIN.</div>
 <div class="row g-3 mb-4">
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Utilisateurs actifs</span><strong class="metric-value text-success">{{ users_active }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Utilisateurs désactivés</span><strong class="metric-value text-secondary">{{ users_inactive }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Bureaux actifs</span><strong class="metric-value text-primary">{{ bureaux_count }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">État technique</span><strong class="metric-value">OK</strong></div></div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'Utilisateurs actifs', value: users_active, tone: 'primary', href: path('app_admin_users_index')} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'Bureaux', value: bureaux_count, tone: 'info', href: path('app_admin_bureaux_index')} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'Types actifs', value: types_count, tone: 'secondary', href: path('app_admin_types_index')} %}</div>
 </div>
-<div class="row g-4">
-    <div class="col-xl-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white"><h2 class="h5 mb-0">Dernières connexions</h2></div>
-            <ul class="list-group list-group-flush">
-                {% for u in latest_logins %}
-                    <li class="list-group-item d-flex justify-content-between"><span>{{ u.nomComplet }}</span><span>{{ u.derniereConnexion|date('d/m/Y H:i') }}</span></li>
-                {% else %}
-                    <li class="list-group-item text-secondary">Aucune connexion enregistrée.</li>
-                {% endfor %}
-            </ul>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h2 class="h6">Administration</h2>
+        <p class="text-secondary">Gérez le système sans accéder aux décisions métier.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-touch" href="{{ path('app_admin_index') }}">Ouvrir l’administration</a>
+            <a class="btn btn-outline-secondary btn-touch" href="{{ path('api_v1_health') }}">État du système</a>
         </div>
     </div>
-    <div class="col-xl-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <h2 class="h5">Administration</h2>
-                <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-primary" href="{{ path('app_admin_users_index') }}">Utilisateurs</a>
-                    <a class="btn btn-outline-primary" href="{{ path('app_admin_bureaux_index') }}">Bureaux</a>
-                    <a class="btn btn-outline-primary" href="{{ path('app_admin_roles_index') }}">Rôles</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+</section>

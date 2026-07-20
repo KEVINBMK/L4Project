@@ -1,0 +1,6 @@
+{% set message = message|default('Aucun élément à afficher.') %}
+{% set hint = hint|default(null) %}
+<div class="empty-state text-center py-4 px-3">
+    <p class="mb-1">{{ message }}</p>
+    {% if hint %}<p class="small text-secondary mb-0">{{ hint }}</p>{% endif %}
+</div>

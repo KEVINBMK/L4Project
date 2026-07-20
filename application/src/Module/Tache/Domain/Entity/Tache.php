@@ -88,7 +88,7 @@ class Tache
     {
         $this->document = $document;
         if ($this->titre === '') {
-            $this->titre = 'Traitement — '.$document->getReference();
+            $this->titre = 'Traitement : '.$document->getReference();
         }
         if ($this->bureauResponsable === null) {
             $this->bureauResponsable = $document->getBureauCourant();

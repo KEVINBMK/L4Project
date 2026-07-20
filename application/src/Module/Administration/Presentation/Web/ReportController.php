@@ -98,7 +98,7 @@ final class ReportController extends AbstractController
         $report = $this->reportBuilder->build($user, $criteria);
 
         $title = sprintf(
-            'SYSTRA — %s | %s | %s → %s | Généré par %s',
+            'SYSTRA | %s | %s | %s → %s | Généré par %s',
             $report['title'],
             $report['scope_label'],
             $criteria->du->format('d/m/Y'),

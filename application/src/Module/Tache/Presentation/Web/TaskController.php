@@ -81,7 +81,7 @@ final class TaskController extends AbstractController
         $this->denyAccessUnlessGranted(DocumentVoter::ASSIGN, $document);
         $task = $tasks->findOneBy(['document' => $document]) ?? new Tache();
         if ($task->getTitre() === '') {
-            $task->setTitre('Traitement — '.$document->getReference());
+            $task->setTitre('Traitement : '.$document->getReference());
         }
         $form = $this->createForm(TaskAssignmentType::class, $task);
         $form->handleRequest($request);

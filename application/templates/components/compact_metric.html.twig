@@ -1,0 +1,12 @@
+{% set label = label|default('Indicateur') %}
+{% set value = value|default(0) %}
+{% set tone = tone|default('primary') %}
+{% set href = href|default(null) %}
+<div class="compact-metric compact-metric--{{ tone }}">
+    <span class="compact-metric__label">{{ label }}</span>
+    {% if href %}
+        <a class="compact-metric__value" href="{{ href }}">{{ value }}</a>
+    {% else %}
+        <strong class="compact-metric__value">{{ value }}</strong>
+    {% endif %}
+</div>

@@ -52,9 +52,9 @@ final class ReportBuilderService
                 $documentRows[] = [
                     $document->getReference(),
                     $document->getDesignation(),
-                    $document->getTypeDocument()?->getLibelle() ?? '—',
+                    $document->getTypeDocument()?->getLibelle() ?? 'Non renseigné',
                     $document->getProvenance(),
-                    $document->getBureauCourant()?->getNom() ?? '—',
+                    $document->getBureauCourant()?->getNom() ?? 'Non renseigné',
                     $document->getStatutCourant()->label(),
                     $document->getDateReception()->format('d/m/Y'),
                 ];
@@ -70,11 +70,11 @@ final class ReportBuilderService
             foreach ($tasks as $task) {
                 $taskRows[] = [
                     $task->getTitre(),
-                    $task->getDocument()?->getReference() ?? '—',
+                    $task->getDocument()?->getReference() ?? 'Non renseigné',
                     $task->getStatut()->label(),
                     $task->getPriorite()->label(),
-                    $task->getExecutantReel()?->getNomComplet() ?? '—',
-                    $task->getEcheance()?->format('d/m/Y') ?? '—',
+                    $task->getExecutantReel()?->getNomComplet() ?? 'Non renseigné',
+                    $task->getEcheance()?->format('d/m/Y') ?? 'Non renseigné',
                 ];
             }
         }
@@ -126,7 +126,7 @@ final class ReportBuilderService
             ],
             'directrice' => [
                 'title' => 'Rapport global DANTIC',
-                'scope' => 'Direction DANTIC — Ministère du Plan',
+                'scope' => 'Direction DANTIC, Ministère du Plan',
                 'description' => 'Volume, décisions finales, délais et répartition.',
                 'slug' => 'global-dantic',
             ],

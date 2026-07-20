@@ -57,7 +57,7 @@ final class DocumentVisibilityTest extends WebTestCase
 
         $client->request('GET', '/validations');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'aucun droit de décision');
+        self::assertSelectorTextContains('body', 'Aucun droit de décision');
     }
 
     public function testChefBureauDashboardDiffersFromAgent(): void
@@ -101,8 +101,8 @@ final class DocumentVisibilityTest extends WebTestCase
         $client->followRedirect();
         $crawler = $client->request('GET', '/tableau-de-bord');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Tous les dossiers', $crawler->html());
-        self::assertStringContainsString('Dossiers DANTIC', $crawler->html());
+        self::assertStringContainsString('Dossiers', $crawler->html());
+        self::assertStringContainsString('Décisions finales en attente', $crawler->html());
     }
 
     public function testApiDocumentsRespectVisibilityForAdmin(): void

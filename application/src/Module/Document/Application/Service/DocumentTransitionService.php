@@ -319,7 +319,7 @@ final class DocumentTransitionService
             $this->notificationService->notify(
                 $recipient,
                 'Mise à jour du dossier '.$document->getReference(),
-                $this->labelFor($action).' — '.$document->getDesignation(),
+                $this->labelFor($action).' : '.$document->getDesignation(),
                 $action === TransitionAction::BLOQUER ? 'ALERTE' : 'INFO',
             );
         }

@@ -1,103 +1,78 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Notifications — SYSTRA{% endblock %}
+{% block title %}Notifications | SYSTRA{% endblock %}
 
 {% block body %}
-<div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-start gap-3">
-    <div>
-        <span class="eyebrow">Alertes internes</span>
-        <h1 class="h2 mb-1">Notifications</h1>
-        <p class="text-secondary mb-0">
-            {% if unreadCount > 0 %}
-                {{ unreadCount }} non lue{{ unreadCount > 1 ? 's' : '' }}
-            {% else %}
-                Aucune notification non lue
-            {% endif %}
-        </p>
+{% include 'components/page_header.html.twig' with {
+    eyebrow: 'Alertes',
+    heading: 'Notifications',
+    lead: unreadCount > 0 ? (unreadCount ~ ' non lue' ~ (unreadCount > 1 ? 's' : '')) : 'Aucune notification non lue'
+} %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtres des notifications">
+        <a class="btn btn-sm {{ filter == 'all' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_notifications_index') }}">Toutes</a>
+        <a class="btn btn-sm {{ filter == 'unread' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_notifications_index', {filtre: 'unread'}) }}">Non lues</a>
+        <a class="btn btn-sm {{ filter == 'read' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_notifications_index', {filtre: 'read'}) }}">Lues</a>
     </div>
     {% if unreadCount > 0 %}
         <form method="post" action="{{ path('app_notifications_read_all', {filtre: filter != 'all' ? filter : null, page: pagination.page > 1 ? pagination.page : null}) }}">
             <input type="hidden" name="_token" value="{{ csrf_token('read_all_notifications') }}">
-            <button type="submit" class="btn btn-outline-primary">Tout marquer comme lu</button>
+            <button type="submit" class="btn btn-sm btn-outline-secondary btn-touch">Tout marquer comme lu</button>
         </form>
     {% endif %}
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtres des notifications">
-            <a class="btn btn-sm {{ filter == 'all' ? 'btn-primary' : 'btn-outline-secondary' }}"
-               href="{{ path('app_notifications_index') }}">Toutes</a>
-            <a class="btn btn-sm {{ filter == 'unread' ? 'btn-primary' : 'btn-outline-secondary' }}"
-               href="{{ path('app_notifications_index', {filtre: 'unread'}) }}">Non lues</a>
-            <a class="btn btn-sm {{ filter == 'read' ? 'btn-primary' : 'btn-outline-secondary' }}"
-               href="{{ path('app_notifications_index', {filtre: 'read'}) }}">Lues</a>
-        </div>
-    </div>
-</div>
-
-<div class="row g-3">
-    {% for notification in notifications %}
-        <div class="col-12 col-lg-6">
-            <article class="card border-0 shadow-sm h-100 notification-card {{ notification.estLue ? 'notification-card--read' : 'notification-card--unread' }}">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between gap-3 align-items-start">
-                        <div class="flex-grow-1">
-                            <div class="d-flex flex-wrap gap-2 mb-2">
-                                <span class="badge {{ notification.type.estUrgente ? 'text-bg-danger' : 'text-bg-primary' }}">
-                                    {{ notification.type.label }}
-                                </span>
-                                {% if notification.estLue %}
-                                    <span class="badge text-bg-light text-secondary">Lue</span>
-                                {% else %}
-                                    <span class="badge text-bg-warning">Non lue</span>
-                                {% endif %}
-                            </div>
-                            <h2 class="h5 mt-1">{{ notification.titre }}</h2>
-                            <p class="text-secondary mb-2">{{ notification.message }}</p>
-                            <small class="text-secondary d-block mb-2">
-                                {{ notification.createdAt|date('d/m/Y H:i') }}
-                                {% if notification.estLue and notification.lueLe %}
-                                    · lue le {{ notification.lueLe|date('d/m/Y H:i') }}
-                                {% endif %}
-                            </small>
-                            {% set lien = notification.obtenirLienInterne() %}
+<div class="card border-0 shadow-sm">
+    <ul class="list-group list-group-flush notification-list">
+        {% for notification in notifications %}
+            {% set lien = notification.obtenirLienInterne() %}
+            <li class="list-group-item notification-list__item {{ notification.estLue ? 'notification-list__item--read' : 'notification-list__item--unread' }}">
+                <div class="d-flex align-items-start gap-3">
+                    <span class="notification-list__indicator" aria-hidden="true" title="{{ notification.estLue ? 'Lue' : 'Non lue' }}"></span>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
+                            <strong class="notification-list__title">{{ notification.titre }}</strong>
+                            <small class="text-secondary text-nowrap">{{ notification.createdAt|date('d/m/Y H:i') }}</small>
+                        </div>
+                        <p class="notification-list__text text-secondary mb-2">{{ notification.message|length > 140 ? notification.message|slice(0, 140) ~ '…' : notification.message }}</p>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
                             {% if lien %}
-                                <a class="link-primary" href="{{ lien }}">Ouvrir le dossier ou la tâche</a>
+                                <a class="btn btn-sm btn-outline-primary btn-touch" href="{{ lien }}">Ouvrir</a>
+                            {% endif %}
+                            {% if not notification.estLue %}
+                                <form method="post" action="{{ path('app_notifications_read', {
+                                    publicId: notification.publicId,
+                                    filtre: filter != 'all' ? filter : null,
+                                    page: pagination.page > 1 ? pagination.page : null
+                                }) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('read_notification_' ~ notification.publicId) }}">
+                                    <button type="submit" class="btn btn-sm btn-link px-0">Marquer comme lue</button>
+                                </form>
                             {% endif %}
                         </div>
-                        {% if not notification.estLue %}
-                            <form method="post" action="{{ path('app_notifications_read', {
-                                publicId: notification.publicId,
-                                filtre: filter != 'all' ? filter : null,
-                                page: pagination.page > 1 ? pagination.page : null
-                            }) }}">
-                                <input type="hidden" name="_token" value="{{ csrf_token('read_notification_' ~ notification.publicId) }}">
-                                <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Marquer comme lue</button>
-                            </form>
-                        {% endif %}
                     </div>
                 </div>
-            </article>
-        </div>
-    {% else %}
-        <div class="col-12">
-            <div class="empty-state">
-                {% if filter == 'unread' %}
-                    Aucune notification non lue.
-                {% elseif filter == 'read' %}
-                    Aucune notification lue.
-                {% else %}
-                    Aucune notification.
-                {% endif %}
-            </div>
-        </div>
-    {% endfor %}
+            </li>
+        {% else %}
+            <li class="list-group-item">
+                <div class="empty-state py-4">
+                    {% if filter == 'unread' %}
+                        Aucune notification non lue.
+                    {% elseif filter == 'read' %}
+                        Aucune notification lue.
+                    {% else %}
+                        Aucune notification.
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
 </div>
 
 {% if pagination.pages > 1 %}
     <nav class="mt-4" aria-label="Pagination des notifications">
-        <ul class="pagination justify-content-center flex-wrap">
+        <ul class="pagination justify-content-center flex-wrap mb-0">
             {% for p in 1..pagination.pages %}
                 <li class="page-item {{ p == pagination.page ? 'active' : '' }}">
                     <a class="page-link" href="{{ path('app_notifications_index', {

@@ -1,32 +1,32 @@
 <div class="row g-3 mb-4">
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Périmètre division</span><strong class="metric-value text-primary">{{ documents_total }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Validations N2</span><strong class="metric-value text-warning">{{ validation_level2 }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Bloqués</span><strong class="metric-value text-danger">{{ blocked|length }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Retournés</span><strong class="metric-value text-info">{{ returned }}</strong></div></div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'À valider', value: validation_level2, tone: 'warning', href: path('app_validations_index')} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'Bloqués', value: blocked|length, tone: 'danger', href: path('app_history_index')} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'En retard', value: overdue_tasks|length, tone: 'info'} %}</div>
 </div>
-<div class="row g-4">
-    <div class="col-xl-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white"><h2 class="h5 mb-0">Dossiers bloqués</h2></div>
-            <ul class="list-group list-group-flush">
-                {% for document in blocked %}
-                    <li class="list-group-item"><a href="{{ path('app_documents_show', {publicId: document.publicId}) }}">{{ document.reference }}</a></li>
-                {% else %}
-                    <li class="list-group-item text-secondary">Aucun blocage.</li>
-                {% endfor %}
-            </ul>
+
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h2 class="h6 mb-1">Action principale</h2>
+            <p class="mb-0 text-secondary">Traiter les validations de division.</p>
         </div>
+        <a class="btn btn-primary btn-touch" href="{{ path('app_validations_index') }}">Ouvrir les validations</a>
     </div>
-    <div class="col-xl-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white"><h2 class="h5 mb-0">Répartition par bureau</h2></div>
-            <ul class="list-group list-group-flush">
-                {% for row in by_bureau %}
-                    <li class="list-group-item d-flex justify-content-between"><span>{{ row.bureau }}</span><strong>{{ row.total }}</strong></li>
-                {% else %}
-                    <li class="list-group-item text-secondary">Pas de données.</li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
-</div>
+</section>
+
+{% set items = [] %}
+{% for document in blocked|slice(0, 5) %}
+    {% set items = items|merge([{
+        title: document.reference,
+        meta: 'Dossier bloqué',
+        href: path('app_documents_show', {publicId: document.publicId}),
+        badge: 'Bloqué'
+    }]) %}
+{% endfor %}
+{% include 'components/attention_list.html.twig' with {
+    title: 'Blocages à surveiller',
+    items: items,
+    empty_message: 'Aucun dossier bloqué.',
+    see_all_href: path('app_documents_index'),
+    see_all_label: 'Tous les dossiers'
+} %}

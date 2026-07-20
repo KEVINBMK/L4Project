@@ -1,0 +1,33 @@
+{% set title = title|default('Éléments') %}
+{% set empty_message = empty_message|default('Aucun élément pour le moment.') %}
+{% set see_all_href = see_all_href|default(null) %}
+{% set see_all_label = see_all_label|default('Voir tout') %}
+<section class="attention-list card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h2 class="h6 mb-0">{{ title }}</h2>
+        {% if see_all_href %}<a class="small" href="{{ see_all_href }}">{{ see_all_label }}</a>{% endif %}
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for item in items|default([]) %}
+            <li class="list-group-item d-flex justify-content-between align-items-start gap-2">
+                <div>
+                    {% if item.href is defined %}
+                        <a href="{{ item.href }}" class="fw-semibold">{{ item.title }}</a>
+                    {% else %}
+                        <span class="fw-semibold">{{ item.title }}</span>
+                    {% endif %}
+                    {% if item.meta is defined and item.meta %}
+                        <div class="small text-secondary">{{ item.meta }}</div>
+                    {% endif %}
+                </div>
+                {% if item.badge is defined and item.badge %}
+                    <span class="badge text-bg-light">{{ item.badge }}</span>
+                {% endif %}
+            </li>
+        {% else %}
+            <li class="list-group-item">
+                {% include 'components/empty_state.html.twig' with {message: empty_message} only %}
+            </li>
+        {% endfor %}
+    </ul>
+</section>

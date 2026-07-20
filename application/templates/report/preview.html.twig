@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>{{ report.title }} — Aperçu SYSTRA</title>
+    <title>{{ report.title }} | Aperçu SYSTRA</title>
     <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
     <style>
@@ -24,7 +24,7 @@
 </div>
 <article class="report-sheet shadow-sm border">
     <header class="report-identity">
-        <p class="mb-1 text-uppercase small text-secondary">Ministère du Plan — DANTIC</p>
+        <p class="mb-1 text-uppercase small text-secondary">Ministère du Plan, DANTIC</p>
         <h1 class="h3 mb-1">SYSTRA</h1>
         <p class="mb-0">Système de traçabilité administrative</p>
     </header>
@@ -43,7 +43,7 @@
     <ul>
         <li>Documents visibles : {{ ind.documents.total }}</li>
         <li>Tâches en retard : {{ ind.taches.en_retard }}</li>
-        <li>Bloqués : {{ ind.documents.bloques }} — Rejetés : {{ ind.documents.rejetes }}</li>
+        <li>Bloqués : {{ ind.documents.bloques }} · Rejetés : {{ ind.documents.rejetes }}</li>
         <li>Délai moyen enregistrement → mise en action :
             {% if ind.delais_heures.enregistrement_mise_en_action is not null %}
                 {{ ind.delais_heures.enregistrement_mise_en_action|number_format(1, ',', ' ') }} h

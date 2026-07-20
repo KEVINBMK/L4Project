@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}Bureaux — Administration{% endblock %}
+{% block title %}Bureaux | Administration{% endblock %}
 {% block body %}
 <div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
@@ -12,7 +12,7 @@
     <ul class="list-group list-group-flush">
         {% for bureau in bureaux %}
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><strong>{{ bureau.code }}</strong> — {{ bureau.nom }}</span>
+                <span><strong>{{ bureau.code }}</strong> · {{ bureau.nom }}</span>
                 <span class="badge text-bg-{{ bureau.actif ? 'success' : 'secondary' }}">{{ bureau.actif ? 'Actif' : 'Inactif' }}</span>
             </li>
         {% else %}

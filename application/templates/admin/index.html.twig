@@ -1,45 +1,57 @@
 {% extends 'base.html.twig' %}
-{% block title %}Administration — SYSTRA{% endblock %}
+
+{% block title %}Administration | SYSTRA{% endblock %}
+
 {% block body %}
-<div class="page-heading mb-4">
-    <span class="eyebrow">Backoffice technique</span>
-    <h1 class="h2">Administration</h1>
-    <p class="text-secondary">La gestion technique ne donne aucun droit de décision métier.</p>
-</div>
-<div class="row g-4">
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h2 class="h5">Utilisateurs</h2>
-                <p class="text-secondary">Créer, modifier, activer ou désactiver les comptes.</p>
-                <a class="btn btn-primary" href="{{ path('app_admin_users_index') }}">Gérer les utilisateurs</a>
+{% include 'components/page_header.html.twig' with {
+    eyebrow: 'Backoffice',
+    heading: 'Administration',
+    lead: 'Gestion technique sans droit de décision métier.'
+} %}
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100 admin-hub-card">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h6">Utilisateurs</h2>
+                <p class="text-secondary small flex-grow-1">Comptes, activation et profils.</p>
+                <a class="btn btn-outline-primary btn-touch align-self-start" href="{{ path('app_admin_users_index') }}">Ouvrir</a>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h2 class="h5">Bureaux</h2>
-                <p class="text-secondary">Référentiel organisationnel de la DANTIC.</p>
-                <a class="btn btn-primary" href="{{ path('app_admin_bureaux_index') }}">Gérer les bureaux</a>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100 admin-hub-card">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h6">Bureaux</h2>
+                <p class="text-secondary small flex-grow-1">Référentiel organisationnel.</p>
+                <a class="btn btn-outline-primary btn-touch align-self-start" href="{{ path('app_admin_bureaux_index') }}">Ouvrir</a>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h2 class="h5">Rôles</h2>
-                <p class="text-secondary">Consultation des rôles fonctionnels et niveaux de validation.</p>
-                <a class="btn btn-primary" href="{{ path('app_admin_roles_index') }}">Consulter les rôles</a>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100 admin-hub-card">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h6">Rôles</h2>
+                <p class="text-secondary small flex-grow-1">Rôles fonctionnels et niveaux de validation.</p>
+                <a class="btn btn-outline-primary btn-touch align-self-start" href="{{ path('app_admin_roles_index') }}">Ouvrir</a>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h2 class="h5">Types de documents</h2>
-                <p class="text-secondary">Activer ou désactiver les types (pas de suppression définitive).</p>
-                <a class="btn btn-primary" href="{{ path('app_admin_types_index') }}">Gérer les types</a>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100 admin-hub-card">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h6">Types de documents</h2>
+                <p class="text-secondary small flex-grow-1">Activation et désactivation des types.</p>
+                <a class="btn btn-outline-primary btn-touch align-self-start" href="{{ path('app_admin_types_index') }}">Ouvrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100 admin-hub-card">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h6">État du système</h2>
+                <p class="text-secondary small flex-grow-1">Santé de l'application et des services.</p>
+                <a class="btn btn-outline-primary btn-touch align-self-start" href="{{ path('api_v1_health') }}">Ouvrir</a>
             </div>
         </div>
     </div>

@@ -1,36 +1,45 @@
 <div class="row g-3 mb-4">
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Mes tâches</span><strong class="metric-value text-primary">{{ tasks|length }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">En retard</span><strong class="metric-value text-danger">{{ overdue_tasks|length }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">À commencer</span><strong class="metric-value text-warning">{{ tasks_to_start|length }}</strong></div></div>
-    <div class="col-6 col-xl-3"><div class="metric-card"><span class="metric-label">Retournées</span><strong class="metric-value text-info">{{ returned_tasks|length }}</strong></div></div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'À faire', value: tasks|length, tone: 'primary', href: path('app_tasks_index')} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'En retard', value: overdue_tasks|length, tone: 'danger', href: path('app_tasks_index', {filtre: 'en_retard'})} %}</div>
+    <div class="col-md-4">{% include 'components/compact_metric.html.twig' with {label: 'À corriger', value: returned_tasks|length, tone: 'warning', href: path('app_tasks_index', {filtre: 'retournee'})} %}</div>
 </div>
-<div class="row g-4">
-    <div class="col-xl-7">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white d-flex justify-content-between"><h2 class="h5 mb-0">Mes tâches</h2><a class="small" href="{{ path('app_tasks_index') }}">Voir tout</a></div>
-            <div class="table-responsive"><table class="table mb-0"><thead><tr><th>Document</th><th>Statut</th><th>Échéance</th></tr></thead><tbody>
-            {% for task in tasks %}
-                <tr>
-                    <td><a href="{{ path('app_documents_show', {publicId: task.document.publicId}) }}">{{ task.document.reference }}</a></td>
-                    <td>{{ task.statut.label }}</td>
-                    <td>{{ task.echeance ? task.echeance|date('d/m/Y') : '—' }}</td>
-                </tr>
-            {% else %}
-                <tr><td colspan="3" class="text-secondary text-center py-4">Aucune tâche personnelle.</td></tr>
-            {% endfor %}
-            </tbody></table></div>
-        </div>
+
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h6">Action principale</h2>
+        {% if primary_task %}
+            <p class="mb-2">{{ primary_task.titre }}</p>
+            <p class="small text-secondary mb-3">Dossier {{ primary_task.document.reference }}{% if primary_task.echeance %} · Échéance {{ primary_task.echeance|date('d/m/Y') }}{% else %} · Aucune échéance{% endif %}</p>
+            <a class="btn btn-primary btn-touch" href="{{ path('app_tasks_show', {publicId: primary_task.publicId}) }}">Ouvrir la tâche</a>
+        {% else %}
+            {% include 'components/empty_state.html.twig' with {message: 'Aucune tâche urgente pour le moment.', hint: 'Consultez vos dossiers si besoin.'} only %}
+            <a class="btn btn-outline-primary btn-touch" href="{{ path('app_tasks_index') }}">Voir mes tâches</a>
+        {% endif %}
     </div>
-    <div class="col-xl-5">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white"><h2 class="h5 mb-0">Mes dossiers</h2></div>
-            <ul class="list-group list-group-flush">
-                {% for document in latest_documents %}
-                    <li class="list-group-item"><a href="{{ path('app_documents_show', {publicId: document.publicId}) }}">{{ document.reference }}</a></li>
-                {% else %}
-                    <li class="list-group-item text-secondary">Aucun dossier lié.</li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
-</div>
+</section>
+
+{% set attention_items = [] %}
+{% for task in overdue_tasks|slice(0, 5) %}
+    {% set attention_items = attention_items|merge([{
+        title: task.titre,
+        meta: 'En retard · ' ~ task.document.reference,
+        href: path('app_tasks_show', {publicId: task.publicId}),
+        badge: 'Retard'
+    }]) %}
+{% endfor %}
+{% for task in returned_tasks|slice(0, 5 - attention_items|length) %}
+    {% set attention_items = attention_items|merge([{
+        title: task.titre,
+        meta: 'Correction demandée · ' ~ task.document.reference,
+        href: path('app_tasks_show', {publicId: task.publicId}),
+        badge: 'À corriger'
+    }]) %}
+{% endfor %}
+
+{% include 'components/attention_list.html.twig' with {
+    title: 'À traiter en priorité',
+    items: attention_items,
+    empty_message: 'Rien d’urgent pour l’instant.',
+    see_all_href: path('app_tasks_index'),
+    see_all_label: 'Toutes mes tâches'
+} %}

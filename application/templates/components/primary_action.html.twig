@@ -1,0 +1,7 @@
+{% if action %}
+    {% if action.url is defined %}
+        <a class="btn btn-{{ action.variant|default('primary') }} btn-touch" href="{{ action.url }}">{{ action.label }}</a>
+    {% else %}
+        <a class="btn btn-{{ action.variant|default('primary') }} btn-touch" href="{{ action.href }}">{{ action.label }}</a>
+    {% endif %}
+{% endif %}

@@ -58,7 +58,7 @@ final class NotificationConsultationTest extends WebTestCase
         self::assertStringContainsString('A-read-'.$suffix, $content);
         self::assertStringNotContainsString('S-foreign-'.$suffix, $content);
 
-        $titles = $crawler->filter('.notification-card h2')->each(static fn ($node) => trim($node->text()));
+        $titles = $crawler->filter('.notification-list__title')->each(static fn ($node) => trim($node->text()));
         $unreadPos = array_search('A-unread-'.$suffix, $titles, true);
         $readPos = array_search('A-read-'.$suffix, $titles, true);
         self::assertNotFalse($unreadPos);

@@ -3,64 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="SYSTRA — Système de traçabilité administrative">
+    <meta name="description" content="SYSTRA | Système de traçabilité administrative">
     <meta name="theme-color" content="#0b4f9c">
     <title>{% block title %}SYSTRA{% endblock %}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/branding/systra-mark-192.png') }}">
     <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
 </head>
-<body class="app-body">
-{% include 'components/decorative_background.html.twig' %}
-<header class="institutional-header sticky-header" data-sticky-header>
+{% set menu = systra_navigation() %}
+<body class="app-body app-body--connected">
+<header class="institutional-header institutional-header--connected sticky-header" data-sticky-header>
     {% include 'components/tricolor_bar.html.twig' %}
-    <div class="container-fluid px-3 px-xl-4 institutional-header__main">
-        <button class="mobile-menu-button d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appMobileMenu" aria-controls="appMobileMenu" aria-label="Ouvrir le menu">
+    <div class="container-fluid px-3 px-xl-4 institutional-header__main institutional-header__main--connected">
+        <button class="mobile-menu-button d-xl-none btn-touch" type="button" data-bs-toggle="offcanvas" data-bs-target="#appMobileMenu" aria-controls="appMobileMenu" aria-label="Ouvrir le menu">
             <span></span><span></span><span></span>
         </button>
         {% include 'components/brand_lockup.html.twig' with {href: path('app_dashboard'), compact: true} %}
         <div class="institutional-header__nav d-none d-xl-flex">
-            {% include 'components/app_navigation.html.twig' %}
+            {% include 'components/app_navigation.html.twig' with {menu: menu} %}
         </div>
         <div class="user-toolbar">
             {% set unread_notifications = systra_unread_notification_count() %}
-            <a class="notification-button {{ unread_notifications > 0 ? 'notification-button--active' }}" href="{{ path('app_notifications_index', unread_notifications > 0 ? {filtre: 'unread'} : {}) }}" aria-label="Consulter les notifications{{ unread_notifications > 0 ? ' (' ~ unread_notifications ~ ' non lues)' : '' }}" title="Notifications">
+            <a class="notification-button btn-touch {{ unread_notifications > 0 ? 'notification-button--active' }}" href="{{ path('app_notifications_index', unread_notifications > 0 ? {filtre: 'unread'} : {}) }}" aria-label="Notifications{{ unread_notifications > 0 ? ' (' ~ unread_notifications ~ ' non lues)' : '' }}" title="Notifications">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
                 {% if unread_notifications > 0 %}
                     <span class="notification-button__badge" aria-hidden="true">{{ unread_notifications > 99 ? '99+' : unread_notifications }}</span>
+                    <span class="visually-hidden">{{ unread_notifications }} non lues</span>
                 {% endif %}
             </a>
-            <div class="user-toolbar__identity d-none d-md-block">
-                <strong>{{ app.user.nomComplet }}</strong>
-                <small>{{ app.user.fonction ?: app.user.roles|first }}</small>
+            <div class="dropdown user-menu">
+                <button class="btn btn-sm btn-systra-outline dropdown-toggle user-menu__toggle btn-touch" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="userMenuButton" aria-label="Menu utilisateur">
+                    <span class="user-menu__name d-none d-md-inline">{{ menu ? menu.userDisplayName : app.user.nomComplet }}</span>
+                    <span class="user-menu__short d-md-none" aria-hidden="true">Compte</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton">
+                    {% if menu %}
+                        <li class="dropdown-header">
+                            <strong>{{ menu.userDisplayName }}</strong>
+                            <div class="small text-secondary">{{ menu.userFunctionLabel }}</div>
+                            <div class="small text-secondary">{{ menu.bureauLabel }}</div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                    {% endif %}
+                    <li><a class="dropdown-item" href="{{ path('app_profile_password') }}">Mon profil</a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_profile_password') }}">Changer mon mot de passe</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="post" action="{{ path('app_logout') }}">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                            <button class="dropdown-item text-danger" type="submit">Déconnexion</button>
+                        </form>
+                    </li>
+                </ul>
             </div>
-            <form method="post" action="{{ path('app_logout') }}" class="d-inline">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-                <button class="btn btn-sm btn-systra-outline" type="submit">Déconnexion</button>
-            </form>
         </div>
     </div>
 </header>
 
 <div class="offcanvas offcanvas-start app-mobile-menu" tabindex="-1" id="appMobileMenu" aria-labelledby="appMobileMenuLabel">
     <div class="offcanvas-header">
-        <h2 class="offcanvas-title h5" id="appMobileMenuLabel">Navigation SYSTRA</h2>
+        <h2 class="offcanvas-title h5" id="appMobileMenuLabel">Menu SYSTRA</h2>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
     </div>
     <div class="offcanvas-body">
-        {% include 'components/app_navigation.html.twig' %}
+        {% include 'components/app_navigation.html.twig' with {menu: menu} %}
         <div class="mobile-context mt-4">
             <small>Bureau</small>
-            <strong>{{ app.user.bureau ? app.user.bureau.nom : 'Direction' }}</strong>
+            <strong>{{ menu ? menu.bureauLabel : (app.user.bureau ? app.user.bureau.nom : 'Direction') }}</strong>
+        </div>
+        <div class="mt-3 d-grid gap-2">
+            <a class="btn btn-outline-primary btn-touch" href="{{ path('app_notifications_index') }}">Notifications</a>
+            <a class="btn btn-outline-secondary btn-touch" href="{{ path('app_profile_password') }}">Mon profil</a>
         </div>
     </div>
 </div>
 
-<main class="app-main page-transition">
-    <div class="container-xxl px-3 px-lg-4 py-4 py-lg-5">
+<main class="app-main">
+    <div class="container-xxl px-3 px-lg-4 py-3 py-lg-4">
         {% for label, messages in app.flashes %}
             {% for message in messages %}
-                <div class="alert alert-{{ label }} alert-dismissible fade show shadow-sm" role="alert">
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
                     {{ message }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                 </div>
@@ -70,7 +92,7 @@
     </div>
 </main>
 
-{% include 'components/institutional_footer.html.twig' %}
+{% include 'components/connected_footer.html.twig' %}
 <button class="back-to-top" type="button" aria-label="Revenir en haut" data-back-to-top>↑</button>
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/app.js') }}" defer></script>

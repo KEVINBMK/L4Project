@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
-{% block title %}{{ report.title }} — SYSTRA{% endblock %}
+{% block title %}{{ report.title }} | SYSTRA{% endblock %}
 {% block body %}
 <div class="page-heading mb-4">
     <span class="eyebrow">Pilotage administratif</span>
     <h1 class="h2 mb-1">{{ report.title }}</h1>
-    <p class="text-secondary mb-0">{{ report.description }} — Périmètre : {{ report.scope_label }}</p>
+    <p class="text-secondary mb-0">{{ report.description }} · Périmètre : {{ report.scope_label }}</p>
 </div>
 
 <div class="card border-0 shadow-sm mb-4">

@@ -64,7 +64,7 @@ final class AffecterTacheHandler
                     'Réaffectation : exécutant %s → %s (responsable officiel %s)',
                     $previousActual->getNomComplet(),
                     $assigned->getExecutantReel()->getNomComplet(),
-                    $assigned->getResponsableOfficiel()?->getNomComplet() ?? '—',
+                    $assigned->getResponsableOfficiel()?->getNomComplet() ?? 'Non renseigné',
                 ),
                 $document->getStatutCourant()->value,
                 $document->getStatutCourant()->value,

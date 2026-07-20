@@ -1,0 +1,16 @@
+{% set label = label|default('Actions') %}
+{% set items = items|default([]) %}
+{% if items|length > 0 %}
+<div class="dropdown">
+    <button class="btn btn-outline-secondary btn-sm dropdown-toggle btn-touch" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        {{ label }}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        {% for item in items %}
+            <li>
+                <a class="dropdown-item {{ item.destructive|default(false) ? 'text-danger' }}" href="{{ item.url|default(item.href) }}">{{ item.label }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}

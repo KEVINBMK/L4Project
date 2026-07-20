@@ -7,6 +7,7 @@ namespace App\Module\Document\Presentation\Web;
 use App\Module\Document\Application\Dto\DocumentSearchCriteria;
 use App\Module\Document\Application\Handler\EnregistrerDocumentHandler;
 use App\Module\Document\Application\Handler\ModifierDocumentHandler;
+use App\Module\Document\Application\Service\DocumentPageViewModelFactory;
 use App\Module\Document\Domain\Entity\Document;
 use App\Module\Document\Infrastructure\Persistence\Doctrine\DocumentRepository;
 use App\Module\Document\Infrastructure\Persistence\Doctrine\TypeDocumentRepository;
@@ -98,16 +99,28 @@ final class DocumentController extends AbstractController
         TacheRepository $tasks,
         HistoriqueActionRepository $history,
         ValidationRepository $validations,
+        DocumentPageViewModelFactory $pageFactory,
     ): Response {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
         $document = $documents->findOneByPublicId($publicId) ?? throw $this->createNotFoundException('Document introuvable.');
         $this->denyAccessUnlessGranted(DocumentVoter::VIEW, $document);
+        $task = $tasks->findOneBy(['document' => $document]);
+        $canViewConfidential = $this->isGranted(DocumentVoter::VIEW_CONFIDENTIAL, $document);
+        $historyItems = $history->findByDocumentPublicId($publicId);
 
         return $this->render('document/show.html.twig', [
             'document' => $document,
-            'task' => $tasks->findOneBy(['document' => $document]),
-            'history' => $history->findByDocumentPublicId($publicId),
+            'task' => $task,
+            'history' => array_slice($historyItems, 0, 5),
+            'history_total' => count($historyItems),
+            'history_all' => $historyItems,
             'validations' => $validations->findBy(['document' => $document], ['createdAt' => 'DESC']),
-            'can_view_confidential' => $this->isGranted(DocumentVoter::VIEW_CONFIDENTIAL, $document),
+            'can_view_confidential' => $canViewConfidential,
+            'page' => $pageFactory->create($document, $task, $user, $canViewConfidential),
         ]);
     }
 

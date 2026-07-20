@@ -1,0 +1,15 @@
+{% set heading = heading|default('Page') %}
+{% set lead = lead|default(null) %}
+{% set eyebrow = eyebrow|default(null) %}
+<div class="page-header-simple mb-4">
+    {% if eyebrow %}<p class="page-header-simple__eyebrow mb-1">{{ eyebrow }}</p>{% endif %}
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <h1 class="h3 mb-1">{{ heading }}</h1>
+            {% if lead %}<p class="text-secondary mb-0">{{ lead }}</p>{% endif %}
+        </div>
+        {% if primary_action is defined and primary_action %}
+            {% include 'components/primary_action.html.twig' with {action: primary_action} only %}
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,17 @@
+{% set menu = systra_navigation() %}
+<footer class="connected-footer">
+    <div class="container-xxl px-3 px-lg-4 connected-footer__inner">
+        <div class="connected-footer__brand">
+            <strong>SYSTRA</strong>
+            <span>Ministère du Plan, DANTIC</span>
+        </div>
+        <div class="connected-footer__meta">
+            <span>Version application v1</span>
+            {% if menu and menu.roleKey == 'administrateur' %}
+                <a href="{{ path('api_v1_health') }}">État du système</a>
+            {% else %}
+                <a href="{{ path('app_profile_password') }}">Aide</a>
+            {% endif %}
+        </div>
+    </div>
+</footer>

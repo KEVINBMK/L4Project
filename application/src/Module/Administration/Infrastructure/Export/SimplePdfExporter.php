@@ -18,7 +18,7 @@ final class SimplePdfExporter
         $lines = [$title, '', implode(' | ', $headers), str_repeat('-', 80)];
         foreach ($rows as $row) {
             $lines[] = implode(' | ', array_map(
-                static fn (?string $value): string => self::sanitize((string) ($value ?? '—')),
+                static fn (?string $value): string => self::sanitize((string) ($value ?? 'Non renseigné')),
                 $row,
             ));
         }
